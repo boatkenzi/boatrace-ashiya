@@ -11,7 +11,7 @@ NATIONAL='https://www.boatrace.jp/owpc/pc/race/'
 LANES=set(str(i) for i in range(1,7))
 COMBOS={'-'.join(x) for x in permutations('123456',3)}
 EARLY=('entry','racer_stats','motor_rate','comments','motor_history','motor_previous_evaluation','ability','meeting_results','reporter_prediction','course_last10','course_stats','score_rate','qualification_scenarios')
-LATER=('meeting_st','exhibition_st','entry_order','exhibition_time','lap_time','turn_time','straight_time','tilt','parts','exhibition_weather','start_exhibition_evaluation','pit_report','odds','result','payout','race_weather')
+LATER=('meeting_st','exhibition_st','entry_order','exhibition_time','lap_time','turn_time','straight_time','tilt','parts','exhibition_weather','start_exhibition_evaluation','odds','result','payout','race_weather')
 FREEZE={'comments','score_rate','qualification_scenarios'}
 ALL=EARLY+LATER
 
@@ -252,7 +252,7 @@ def local_later(page,d,day,race,phase,entry):
         d['exhibition_weather']['observation_label']=label
         d['exhibition_weather']['reference_only']=('展示時' not in compact(label))
     except Exception as e: failure(d,['exhibition_weather'],url,phase,e)
-    field(d,'pit_report',None,url,phase,'独立した公式ピットレポート未確認。選手コメントで代用しない','missing')
+
     try:
         pick(page,day,race,'odds_result',ROOT+'.seiseki_area table')
         result={}
@@ -356,6 +356,18 @@ def merge(old,new,phase):
         elif existing.get('status')!='verified' and v.get('value') is not None: old[key]=v
     return old
 
+def sync_pit_report(fields):
+    # User-confirmed Ashiya equivalence. Retain the legacy field as an alias, not a second independent source.
+    comment=fields.get('comments')
+    if comment is None:
+        fields.pop('pit_report',None)
+        return
+    alias=comment.copy()
+    alias['alias_of']='comments'
+    alias['detail']='芦屋では選手コメントをピットレポートとして扱う（ユーザー指定。同一情報は欠損率の分母に重複計上しない）'
+    if alias['status']=='verified': alias['status']='derived'
+    fields['pit_report']=alias
+
 def meeting_status(page, day):
     url=NATIONAL+'index?'+urlencode({'hd':day.replace('-','')})
     page.goto(url,wait_until='domcontentloaded',timeout=30000)
@@ -409,7 +421,7 @@ def main():
                         if k not in new and k in old: new[k]=old[k].copy()
                     national_check(other,new,a.date,race,a.phase,entry)
                 except Exception as e: print(f'{race}R result crosscheck: {str(e)[:180]}')
-            rec['fields']=merge(old,new,a.phase);rec['attempts'].append({'at':now(),'phase':a.phase,'statuses':{k:v['status'] for k,v in new.items()}})
+            rec['fields']=merge(old,new,a.phase);sync_pit_report(rec['fields']);rec['attempts'].append({'at':now(),'phase':a.phase,'statuses':{k:v['status'] for k,v in new.items()}})
             rec['missing']=[k for k in ALL if rec['fields'].get(k,{}).get('status') not in ('verified','derived')]
             rec['missing_rate']=round(len(rec['missing'])/len(ALL),4)
             print(f'{race}R: {len(ALL)-len(rec["missing"])}/{len(ALL)} verified; missing/partial: {", ".join(rec["missing"])}')

@@ -2,11 +2,10 @@ import base64,gzip,re,sys,time
 from playwright.sync_api import sync_playwright
 B='https://www.boatrace-karatsu.jp/sp/index.php?page='
 P={}
-for t in ('syussou','odds','sttenji','tenjitime','comment','waku10','cyokuzenyosou','aiyosou','result'): P[t]=f'yosou-{t}&nthday=20261231&race=12'
-for t in ('syussou','comment','sttenji','tenjitime','aiyosou'): P['n_'+t]=f'yosou-{t}&nthday=20270101&race=1'
-P['course']='raceinfo-racecourse&race=12'
-for t in ('tokutenrank','timerank','zensou','konsetsu','marutoku'): P[t]='raceinfo-'+t
-P['motor']='datafile-motor_hist&motor_no=49'
+for t in ['yosou-motorsoukatsu', 'yosou-nouryoku', 'yosou-tokuhayami', 'yosou-touchi', 'yosou-zenjitsuyosou', 'yosou-zenkoku']:
+    k=t.split('-')[1];P[k]=t+'&nthday=20261231&race=12';P['n_'+k]=t+'&nthday=20270101&race=1'
+for t in ('syussou','comment','waku10','result'): P['q_'+t]=f'yosou-{t}&nthday=20261229&race=9'
+P['q_sttenji']='yosou-sttenji&nthday=20261229&race=9'
 with sync_playwright() as pw:
     b=pw.chromium.launch(channel='chrome');pg=b.new_context(viewport={'width':390,'height':844},locale='ja-JP',timezone_id='Asia/Tokyo').new_page()
     for n,u in P.items():

@@ -1,6 +1,6 @@
 import unittest
 from itertools import permutations
-from collector import number,st,ability_rows,last10_rows,odds_rows,merge,COMBOS
+from collector import number,st,ability_rows,last10_rows,odds_rows,merge,COMBOS,reporter_blocks,national_tables
 
 def c(text='',cls=''): return {'text':str(text),'cls':cls}
 
@@ -31,5 +31,17 @@ class Validation(unittest.TestCase):
         old={'comments':{'phase':'morning','value':'first','status':'verified'},'tilt':{'phase':'archive','value':0,'status':'verified'}}
         merge(old,{'comments':{'phase':'archive','value':'later','status':'verified'},'tilt':{'phase':'night','value':None,'status':'missing'}},'night')
         self.assertEqual(old['comments']['value'],'first');self.assertEqual(old['tilt']['value'],0)
+        old={'payout':{'value':[4110],'status':'verified'}}
+        merge(old,{'payout':{'value':[4110],'status':'local_only'}},'night')
+        self.assertEqual(old['payout']['status'],'verified')
+    def test_reporter_copies(self):
+        b={'heading':'記者予想（前日）','entry':'１２３/４５６','focus2':['４=１','４-６'],'focus3':['４=１-６','４-１-５']}
+        self.assertEqual(reporter_blocks([b,b])['focus_3ren'],['4=1-6','4-1-5'])
+        self.assertRaises(ValueError,reporter_blocks,[b,dict(b,focus3=['4-1-2'])])
+    def test_national_yen_and_finish(self):
+        entry={'1':{'registration':'4544','name':'松田 大志郎'}}
+        t=[{'headers':['着','枠','ボートレーサー','レースタイム'],'rows':[['１','1','4544　松田　大志郎',"1'47\"8"]]}, {'headers':['勝式','組番','払戻金','人気'],'rows':[['3連単','1-4-5','¥4,110','13'],['3連複','1=4=5','¥1,240','5']]}]
+        a,b=national_tables(t,entry);self.assertEqual(a['1']['finish'],'1');self.assertEqual(b,[{'combination':'1-4-5','yen':4110}])
+        t[0]['rows'][0][2]='4545 松田 大志郎';self.assertRaises(ValueError,national_tables,t,entry)
 
 if __name__=='__main__': unittest.main()

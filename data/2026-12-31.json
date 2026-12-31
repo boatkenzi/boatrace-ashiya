@@ -2383,12 +2383,20 @@
           "acceptance_checked_at": "2026-12-31T16:06:36+09:00"
         },
         "pit_report": {
-          "status": "missing",
-          "value": null,
+          "status": "derived",
+          "value": {
+            "1": "出せているが飛び抜けてはいない",
+            "2": "伸びているしターンの感じもいい",
+            "3": "足はバランス型で起こしも問題ない",
+            "4": "足はバランス型。チルト調整する",
+            "5": "下がる感じはないが回り足に違和感",
+            "6": "行き足が良くターン後も進んでいる"
+          },
           "source": "https://www.boatrace-ashiya.com/sp/index.php?page=yosou-yosou",
-          "collected_at": "2026-12-31T15:34:51+09:00",
+          "collected_at": "2026-12-31T15:34:34+09:00",
           "phase": "live",
-          "detail": "独立した公式ピットレポート未確認。選手コメントで代用しない"
+          "alias_of": "comments",
+          "detail": "芦屋では選手コメントをピットレポートとして扱う（ユーザー指定。同一情報は欠損率の分母に重複計上しない）"
         },
         "result": {
           "status": "verified",
@@ -2640,17 +2648,22 @@
           "statuses": {
             "exhibition_weather": "verified"
           }
+        },
+        {
+          "at": "2026-12-31T16:09:44+09:00",
+          "phase": "manual_verification",
+          "statuses": {
+            "pit_report": "derived"
+          }
         }
       ],
-      "missing": [
-        "pit_report"
-      ],
-      "missing_rate": 0.0345
+      "missing": [],
+      "missing_rate": 0
     }
   },
   "not_applicable": {
     "tide": "プール水面のため潮位なし"
   },
   "meeting_status": "held",
-  "updated_at": "2026-12-31T16:06:36+09:00"
+  "updated_at": "2026-12-31T16:09:44+09:00"
 }

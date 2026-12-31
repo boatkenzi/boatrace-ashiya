@@ -201,6 +201,17 @@ def get_weather(rows):
     if any(v in ('','-','--','―') for v in out.values()): raise ValueError('weather unavailable')
     return out
 
+def weather_reference(label,race):
+    # Official weather displayed with start exhibition: previous-race observation is accepted
+    # as the reference, not as an observation made at the actual exhibition instant.
+    label=compact(label)
+    if re.search(r'展示(?:時点|時)(?!点不明|不明)',label):
+        return 'verified','公式展示欄の気象'
+    m=re.search(r'(\d{1,2})R(?:終了)?時点',label)
+    if m and int(m.group(1))==race-1 and race>1:
+        return 'verified','公式展示欄の直前レース時点の気象（実際の展示時刻の測定値とは区別）'
+    return 'partial','観測時点が対象レースの展示前と確認できない'
+
 def local_later(page,d,day,race,phase,entry):
     url=source_url('yosou-yosou')
     pick(page,day,race,'cyokuzen',ROOT+'.oriten table')
@@ -236,7 +247,10 @@ def local_later(page,d,day,race,phase,entry):
         w=get_weather(table_rows(page,ROOT+'table.suimen'))
         label=page.locator(ROOT+'.tenji_content h2').evaluate_all('xs=>xs.map(x=>x.textContent.trim())')
         label=next((x for x in label if '気象' in x),'時点不明')
-        field(d,'exhibition_weather',w,url,phase,detail=label,status='verified' if '展示時' in label else 'partial')
+        status,description=weather_reference(label,race)
+        field(d,'exhibition_weather',w,url,phase,detail=label+'；'+description,status=status)
+        d['exhibition_weather']['observation_label']=label
+        d['exhibition_weather']['reference_only']=('展示時' not in compact(label))
     except Exception as e: failure(d,['exhibition_weather'],url,phase,e)
     field(d,'pit_report',None,url,phase,'独立した公式ピットレポート未確認。選手コメントで代用しない','missing')
     try:

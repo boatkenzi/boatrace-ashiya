@@ -1,6 +1,6 @@
 import unittest
 from itertools import permutations
-from collector import number,st,ability_rows,last10_rows,odds_rows,merge,COMBOS,reporter_blocks,national_tables,weather_reference
+from collector import number,st,ability_rows,last10_rows,odds_rows,merge,COMBOS,reporter_blocks,national_tables,weather_reference,sync_pit_report,ALL
 
 def c(text='',cls=''): return {'text':str(text),'cls':cls}
 
@@ -38,6 +38,19 @@ class Validation(unittest.TestCase):
         b={'heading':'記者予想（前日）','entry':'１２３/４５６','focus2':['４=１','４-６'],'focus3':['４=１-６','４-１-５']}
         self.assertEqual(reporter_blocks([b,b])['focus_3ren'],['4=1-6','4-1-5'])
         self.assertRaises(ValueError,reporter_blocks,[b,dict(b,focus3=['4-1-2'])])
+    def test_pit_alias(self):
+        original={'status':'verified','value':{'1':'ok'},'phase':'morning','collected_at':'08:00','source':'official'}
+        fields={'comments':original}
+        sync_pit_report(fields)
+        self.assertEqual(fields['pit_report']['alias_of'],'comments')
+        self.assertEqual(fields['pit_report']['status'],'derived')
+        self.assertEqual(fields['pit_report']['collected_at'],'08:00')
+        self.assertEqual(fields['pit_report']['value'],original['value'])
+        self.assertNotIn('pit_report',ALL)
+        self.assertEqual(len(ALL),28)
+        fields={'comments':{'status':'missing','value':None}}
+        sync_pit_report(fields)
+        self.assertEqual(fields['pit_report']['status'],'missing')
     def test_weather_reference(self):
         self.assertEqual(weather_reference('水面気象状況（11R終了時点）',12)[0],'verified')
         self.assertEqual(weather_reference('水面気象状況（12R終了時点）',12)[0],'partial')

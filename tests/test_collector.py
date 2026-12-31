@@ -1,6 +1,6 @@
 import unittest
 from itertools import permutations
-from collector import number,st,ability_rows,last10_rows,odds_rows,merge,COMBOS,reporter_blocks,national_tables
+from collector import number,st,ability_rows,last10_rows,odds_rows,merge,COMBOS,reporter_blocks,national_tables,weather_reference
 
 def c(text='',cls=''): return {'text':str(text),'cls':cls}
 
@@ -38,6 +38,11 @@ class Validation(unittest.TestCase):
         b={'heading':'記者予想（前日）','entry':'１２３/４５６','focus2':['４=１','４-６'],'focus3':['４=１-６','４-１-５']}
         self.assertEqual(reporter_blocks([b,b])['focus_3ren'],['4=1-6','4-1-5'])
         self.assertRaises(ValueError,reporter_blocks,[b,dict(b,focus3=['4-1-2'])])
+    def test_weather_reference(self):
+        self.assertEqual(weather_reference('水面気象状況（11R終了時点）',12)[0],'verified')
+        self.assertEqual(weather_reference('水面気象状況（12R終了時点）',12)[0],'partial')
+        self.assertEqual(weather_reference('水面気象状況（展示時点）',12)[0],'verified')
+        self.assertEqual(weather_reference('展示時点不明',12)[0],'partial')
     def test_national_yen_and_finish(self):
         entry={'1':{'registration':'4544','name':'松田 大志郎'}}
         t=[{'headers':['着','枠','ボートレーサー','レースタイム'],'rows':[['１','1','4544　松田　大志郎',"1'47\"8"]]}, {'headers':['勝式','組番','払戻金','人気'],'rows':[['3連単','1-4-5','¥4,110','13'],['3連複','1=4=5','¥1,240','5']]}]

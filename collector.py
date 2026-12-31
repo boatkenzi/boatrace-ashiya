@@ -1,0 +1,377 @@
+"""芦屋公式スマホ優先。未確認値は補完せず、時点と出典を保存する。"""
+import argparse, json, re, unicodedata, time
+from datetime import datetime, timedelta, timezone
+from itertools import permutations
+from pathlib import Path
+from urllib.parse import urlencode, urlparse, parse_qs
+
+JST=timezone(timedelta(hours=9))
+BASE='https://www.boatrace-ashiya.com/sp/index.php'
+NATIONAL='https://www.boatrace.jp/owpc/pc/race/'
+LANES=set(str(i) for i in range(1,7))
+COMBOS={'-'.join(x) for x in permutations('123456',3)}
+EARLY=('entry','racer_stats','motor_rate','comments','motor_history','motor_previous_evaluation','ability','meeting_results','reporter_prediction','course_last10','course_stats','score_rate','qualification_scenarios')
+LATER=('meeting_st','exhibition_st','entry_order','exhibition_time','lap_time','turn_time','straight_time','tilt','parts','exhibition_weather','start_exhibition_evaluation','pit_report','odds','result','payout','race_weather')
+FREEZE={'comments','score_rate','qualification_scenarios'}
+ALL=EARLY+LATER
+
+def now(): return datetime.now(JST).isoformat(timespec='seconds')
+def clean(v): return unicodedata.normalize('NFKC',str(v or '')).strip()
+def compact(v): return re.sub(r'\s+','',clean(v))
+def number(v,low,high):
+    s=compact(v).replace(',','')
+    if not re.fullmatch(r'[+-]?(?:\d+(?:\.\d+)?|\.\d+)',s): return None
+    n=float(s)
+    return n if low<=n<=high else None
+
+def st(v):
+    s=compact(v)
+    if re.fullmatch(r'[FL]\.\d{2}',s): return s
+    n=number(s,0,1)
+    return n
+
+def source_url(page, **q): return BASE+'?'+urlencode({'page':page,**q})
+def national_url(page, day, race): return NATIONAL+page+'?'+urlencode({'hd':day.replace('-',''),'jcd':'21','rno':race})
+def lane_map(rows, index=0):
+    d={}
+    for row in rows:
+        if len(row)>index and row[index]['text'] in LANES:
+            k=row[index]['text']
+            if k in d: raise ValueError('duplicate lane '+k)
+            d[k]=row
+    if set(d)!=LANES: raise ValueError('six lanes not verified')
+    return d
+
+def cell(row,i): return row[i]['text']
+def series(row,i): return row[i]['lines']
+def table_rows(page,sel):
+    loc=page.locator(sel).first
+    loc.wait_for(state='attached',timeout=12000)
+    return loc.evaluate('''t=>Array.from(t.querySelectorAll('tbody tr')).map(r=>Array.from(r.cells).map(c=>({text:c.textContent.trim().normalize('NFKC').replace(/\\s+/g,' ').trim(),lines:c.innerText.trim().normalize('NFKC').split(/\\n+/).map(x=>x.trim()).filter(Boolean),cls:c.className,href:c.querySelector('a')?.getAttribute('href')||'',name:c.querySelector('.com-rname')?.textContent.trim()||'',reg:c.querySelector('.com-toban')?.textContent.trim()||'',items:Array.from(c.querySelectorAll('li')).map(x=>x.textContent.trim()),rowspan:c.rowSpan})))''')
+
+def field(d,name,value,url,phase,detail=None,status='verified'):
+    d[name]={'status':status,'value':value,'source':url,'collected_at':now(),'phase':phase}
+    if detail: d[name]['detail']=detail
+
+def failure(d, names, url, phase, exc):
+    for n in names:
+        if n not in d: field(d,n,None,url,phase,str(exc)[:250],'missing')
+
+def check_names(page, entry, root=''):
+    items=page.locator((root+' ' if root else '')+'li.item_border').evaluate_all("xs=>xs.map(x=>[x.querySelector('.item-tei')?.textContent.trim(),x.querySelector('.item-name')?.textContent.trim()])")
+    pairs={compact(k):compact(v) for k,v in items if k and v}
+    if set(pairs)!=LANES or any(pairs[k]!=compact(entry[k]['name']) for k in LANES): raise ValueError('lane/name mismatch')
+
+def pick(page, day, race, req, table):
+    date=day.replace('-','')
+    page.locator('a.tab_race[data-day][data-race]').first.wait_for(state='attached',timeout=20000)
+    sel=f'a.tab_race[data-day="{date}"][data-race="{race}"]'
+    if page.locator(sel).count()!=1: raise ValueError('requested date/race not on local page; do not substitute')
+    current=page.locator(sel)
+    if 'selected' not in (current.get_attribute('class') or '').split():
+        current.click(force=True)
+        page.locator(sel+'.selected').wait_for(state='attached',timeout=15000)
+    if current.get_attribute('data-req')!=req:
+        page.locator(f'a.par-tab_item[data-day="{date}"][data-race="{race}"][data-req="{req}"]').click(force=True)
+    page.locator(sel+f'.selected[data-req="{req}"]').wait_for(state='attached',timeout=15000)
+    page.locator(table).first.wait_for(state='attached',timeout=15000)
+    # AJAX response updates both the race tabs and the content. Wait for the loading fade to finish.
+    page.wait_for_function("()=>{let e=document.querySelector('#js-ajaxYosouTable');return e&&getComputedStyle(e).opacity==='1'}",timeout=15000)
+    time.sleep(.2)
+    if page.locator(sel+f'.selected[data-req="{req}"]').count()!=1: raise ValueError('local date/race/tab mismatch')
+
+ROOT='#js-ajaxYosouTable '
+
+def parse_entry(page):
+    rows=lane_map(table_rows(page,ROOT+'.syussou1 table'),1)
+    entry={}; stats={}
+    for k,r in rows.items():
+        reg=compact(r[3]['reg']); name=clean(r[3]['name']); href=r[3]['href']
+        if not re.fullmatch(r'\d{4}',reg) or not name or parse_qs(urlparse(href).query).get('toban')!=[reg]: raise ValueError('registration mismatch')
+        entry[k]={'registration':reg,'name':name,'grade':cell(r,2),'early_race':cell(r,8)}
+        # innerText on hidden slider slides can lack line breaks; use HTML-independent text splits via cells' child text nodes below.
+        a=series(r,6); b=series(r,7)
+        if len(a)!=2 or len(b)!=2:
+            a,b=page.locator(ROOT+'.syussou1 table').first.evaluate('''(t,k)=>{let r=Array.from(t.querySelectorAll('tbody tr')).find(x=>x.cells[1]?.textContent.trim()===k);return [6,7].map(i=>Array.from(r.cells[i].childNodes).filter(n=>n.nodeType===3).map(n=>n.textContent.trim()).filter(Boolean))}''',k)
+        if len(a)!=2 or len(b)!=2: raise ValueError('win-rate layout mismatch')
+        stats[k]={'average_st':st(cell(r,5)),'national_win':number(a[0],0,10),'national_2rate':number(a[1],0,100),'local_win':number(b[0],0,10),'local_2rate':number(b[1],0,100),'f_l':cell(r,4)}
+    if len({x['registration'] for x in entry.values()})!=6: raise ValueError('duplicate registration')
+    return entry,stats
+
+def grouped(rows):
+    result={}; lane=None
+    for row in rows:
+        if row and 'waku' in row[0]['cls'].split() and cell(row,0) in LANES:
+            lane=cell(row,0)
+            if lane in result: raise ValueError('duplicate lane')
+            result[lane]=[]
+        if lane: result[lane].append(row)
+    if set(result)!=LANES: raise ValueError('grouped lanes missing')
+    return result
+
+def ability_rows(rows):
+    out={}
+    for lane,r in lane_map(rows).items():
+        v=number(cell(r,1),0,100)
+        if v is None: raise ValueError('ability index missing')
+        bars={}
+        for key,n in [('cpLevel',5),('spLevel',8)]:
+            cells=[c for c in r if key in c['cls'].split()]
+            if len(cells)!=n: raise ValueError('ability bar length')
+            raw=[c['cls'].split() for c in cells]
+            if any(('colored' in x)==('non-colored' in x) for x in raw): raise ValueError('unknown bar class')
+            colors=[next((s for s in x if s.endswith('_color')),None) for x in raw]
+            if any(x is None for x in colors): raise ValueError('unknown color')
+            bars[key]={'filled':sum('colored' in x for x in raw),'max':n,'segments':[{'color':c,'filled':'colored' in x} for c,x in zip(colors,raw)]}
+        out[lane]={'index':v,'lane_compatibility':bars['cpLevel'],'start_power':bars['spLevel']}
+    return out
+
+def last10_rows(rows):
+    out={}
+    for lane,g in grouped(rows).items():
+        if len(g)!=2 or len(g[0])!=14 or len(g[1])!=10: raise ValueError('last10 table layout')
+        runs=[]; a,b=g
+        for i in range(10):
+            finish=cell(b,i); raw_course=cell(a,i+1)
+            if finish in ('','-','--','―','—'): continue
+            if not re.fullmatch(r'[1-6FL欠妨転落沈不失エ]+',finish): raise ValueError('unknown finish symbol '+finish)
+            course=int(raw_course) if raw_course in LANES else (int(lane) if not raw_course and finish!='欠' else None)
+            runs.append({'runs_ago':10-i,'course':course,'finish':finish})
+        out[lane]={'runs':runs,'count':len(runs),'reason':None if len(runs)==10 else 'official table lists fewer than ten; reason for short history unverified','win_rate':number(cell(a,11),0,10),'average_st':st(cell(a,12)),'start_rank':number(cell(a,13),1,6)}
+    return out
+
+def local_early(page,d,day,race,phase):
+    url=source_url('yosou-yosou')
+    pick(page,day,race,'syussou',ROOT+'.syussou1 table')
+    entry,stats=parse_entry(page)
+    field(d,'entry',entry,url,phase);field(d,'racer_stats',stats,url,phase)
+    if any(v is None for row in stats.values() for k,v in row.items() if k!='f_l'): d['racer_stats']['status']='partial'
+    try:
+        motors={};comments={}
+        for k,g in grouped(table_rows(page,ROOT+'.syussou2 table')).items():
+            a,b=g
+            if compact(a[2]['reg'])!=entry[k]['registration']: raise ValueError('motor roster mismatch')
+            motors[k]={'no':number(cell(a,3),1,999),'two_rate':number(cell(b,0),0,100)};comments[k]=cell(a,4)
+        field(d,'motor_rate',motors,url,phase,status='verified' if all(all(v is not None for v in x.values()) for x in motors.values()) else 'partial')
+        field(d,'comments',comments,url,phase,status='verified' if all(v not in ('','-','--') for v in comments.values()) else 'partial')
+    except Exception as e: failure(d,['motor_rate','comments'],url,phase,e)
+    for name,selector,parser in [('motor_history','.motor_history1 table',lambda rows:{k:[[c['text'] for c in x] for x in g] for k,g in grouped(rows).items()}),('motor_previous_evaluation','.motor_history2 table',lambda rows:{k:{'grade':cell(g[0],1),'previous_racer':cell(g[0],2),'previous_results':cell(g[0],3),'evaluation':cell(g[1],0)} for k,g in grouped(rows).items()}),('ability','.nouryoku table',ability_rows),('meeting_results','.setsukan table',lambda rows:{k:[[c['text'] for c in x] for x in g] for k,g in grouped(rows).items()})]:
+        try:
+            value=parser(table_rows(page,ROOT+selector)); field(d,name,value,url,phase)
+        except Exception as e: failure(d,[name],url,phase,e)
+    try:
+        # The official reporter table uses three explicit rows, retain only focus and entry facts, not full article prose.
+        rows=table_rows(page,ROOT+'.syussou1 ~ .zenjitsu_yosou_area .zyosou_area table')
+        vals=[cell(x,0) for x in rows if len(x)==1 and cell(x,0)]
+        if len(vals)<2: raise ValueError('reporter focus unavailable')
+        field(d,'reporter_prediction',{'entry':vals[0],'focus':vals[1]},url,phase)
+    except Exception as e: failure(d,['reporter_prediction'],url,phase,e)
+    try:
+        pick(page,day,race,'waku10',ROOT+'.category-waku10 table'); check_names(page,entry,ROOT.strip())
+        value=last10_rows(table_rows(page,ROOT+'.category-waku10 table'))
+        field(d,'course_last10',value,url,phase,status='verified' if all(v['count']==10 for v in value.values()) else 'partial')
+    except Exception as e: failure(d,['course_last10'],url,phase,e)
+    try:
+        pick(page,day,race,'tokuhayami',ROOT+'.category-tokuten table'); check_names(page,entry,ROOT.strip())
+        rows=lane_map(table_rows(page,ROOT+'.category-tokuten table')); scores={}; scenarios={}
+        for k,r in rows.items():
+            if len(r)!=10: raise ValueError('score table layout')
+            scores[k]={'rate':number(cell(r,1),0,15),'rank':number(cell(r,2),1,100),'early_race':cell(r,9)}
+            scenarios[k]=[{ 'finish':i,'rate':number(cell(r,i+2),0,15),'official_class':r[i+2]['cls']} for i in range(1,7)]
+        field(d,'score_rate',scores,url,phase,status='verified' if all(x['rate'] is not None for x in scores.values()) else 'partial')
+        field(d,'qualification_scenarios',scenarios,url,phase,status='verified' if all(x['rate'] is not None for v in scenarios.values() for x in v) else 'partial')
+    except Exception as e: failure(d,['score_rate','qualification_scenarios'],url,phase,e)
+    return entry
+
+def get_weather(rows):
+    if len(rows)!=1 or len(rows[0])!=6: raise ValueError('weather layout')
+    r=rows[0]; out=dict(zip(('weather','direction','wind','wave','air_temp','water_temp'),[cell(r,i) for i in range(6)]))
+    if any(v in ('','-','--','―') for v in out.values()): raise ValueError('weather unavailable')
+    return out
+
+def local_later(page,d,day,race,phase,entry):
+    url=source_url('yosou-yosou')
+    pick(page,day,race,'cyokuzen',ROOT+'.oriten table')
+    try:
+        r=grouped(table_rows(page,ROOT+'.cyokuzen table'))
+        for k,g in r.items():
+            if compact(g[0][2]['reg'])!=entry[k]['registration']: raise ValueError('exhibition roster mismatch')
+        rows=grouped(table_rows(page,ROOT+'.oriten table'))
+        for name,i,low,high in [('exhibition_time',3,5,9),('lap_time',4,20,60),('turn_time',5,3,15),('straight_time',6,3,15),('tilt',2,-2,4)]:
+            v={k:number(cell(g[0],i),low,high) for k,g in rows.items()}
+            field(d,name,v,url,phase,status='verified' if all(x is not None for x in v.values()) else 'partial')
+    except Exception as e: failure(d,['exhibition_time','lap_time','turn_time','straight_time','tilt'],url,phase,e)
+    try:
+        rows=lane_map(table_rows(page,ROOT+'.zenso table')); field(d,'parts',{k:cell(r,5) or '公式欄空白' for k,r in rows.items()},url,phase)
+    except Exception as e: failure(d,['parts'],url,phase,e)
+    try:
+        groups=table_rows(page,ROOT+'table.tenji'); meeting={}; order=[]
+        for r in groups:
+            if len(r)>=3 and cell(r,0) in LANES and cell(r,1) in LANES:
+                order.append(cell(r,1));meeting[cell(r,1)]={'average_st':st(cell(r,2))}
+        if len(order)!=6 or set(order)!=LANES: raise ValueError('start course order invalid')
+        starts=page.locator(ROOT+'table.tenji').first.evaluate('''t=>Array.from(t.querySelectorAll('td.com-yosou-suimen .suimen_div')).map(x=>[x.querySelector('img.boat')?.getAttribute('src'),x.querySelector('.st_area')?.textContent.trim()])''')
+        values={}
+        for img,raw in starts:
+            m=re.search(r'icon_boat_([1-6])\.png',img or '')
+            if m: values[m.group(1)]=st(raw)
+        if list(values)!=order or any(v is None for v in values.values()): raise ValueError('exhibition lane/ST mismatch')
+        field(d,'meeting_st',meeting,url,phase,status='verified' if all(x['average_st'] is not None for x in meeting.values()) else 'partial')
+        field(d,'entry_order',order,url,phase);field(d,'exhibition_st',values,url,phase)
+        field(d,'start_exhibition_evaluation',{'order':order,'st':values,'method':'official measured data only; no invented grade'},url,phase,status='derived')
+    except Exception as e: failure(d,['meeting_st','entry_order','exhibition_st','start_exhibition_evaluation'],url,phase,e)
+    try:
+        w=get_weather(table_rows(page,ROOT+'table.suimen'))
+        label=page.locator(ROOT+'.tenji_content h2').evaluate_all('xs=>xs.map(x=>x.textContent.trim())')
+        label=next((x for x in label if '気象' in x),'時点不明')
+        field(d,'exhibition_weather',w,url,phase,detail=label,status='verified' if '展示時' in label else 'partial')
+    except Exception as e: failure(d,['exhibition_weather'],url,phase,e)
+    field(d,'pit_report',None,url,phase,'独立した公式ピットレポート未確認。選手コメントで代用しない','missing')
+    try:
+        pick(page,day,race,'odds_result',ROOT+'.seiseki_area table')
+        result={}
+        for r in table_rows(page,ROOT+'.seiseki_area table'):
+            if len(r)<3 or cell(r,1) not in LANES: raise ValueError('result lane')
+            result[cell(r,1)]={'finish':cell(r,0),'name_time':cell(r,2)}
+        if set(result)!=LANES or any(compact(entry[k]['name']) not in compact(v['name_time']) for k,v in result.items()): raise ValueError('result roster mismatch')
+        payouts=[]
+        for r in table_rows(page,ROOT+'.harai_area table'):
+            if len(r)>=3 and compact(cell(r,0))=='3連勝単式':
+                combo=compact(cell(r,1)); amount=number(cell(r,2).replace('円',''),0,100000000)
+                if combo in COMBOS and amount is not None: payouts.append({'combination':combo,'yen':int(amount)})
+        if not payouts: raise ValueError('trifecta payout missing')
+        field(d,'result',result,url,phase,status='local_only');field(d,'payout',payouts,url,phase,status='local_only')
+        field(d,'race_weather',get_weather(table_rows(page,ROOT+'.suimen_area table')),url,phase)
+    except Exception as e: failure(d,['result','payout','race_weather'],url,phase,e)
+
+def course_stats(page,d,day,race,phase,entry):
+    url=source_url('raceinfo-racecourse',race=race)
+    page.goto(url,wait_until='domcontentloaded',timeout=30000)
+    page.locator('.shinnyu table').wait_for(state='attached',timeout=10000)
+    if page.locator('select.par-select01_box').input_value()!=str(race): raise ValueError('course stats race mismatch')
+    if compact(page.locator('dd.day.current .item_day').inner_text())!=str(int(day[-2:])): raise ValueError('course stats date mismatch')
+    check_names(page,entry)
+    groups=table_rows(page,'.shinnyu table'); out={}; k=None
+    for r in groups:
+        if len(r)==10: k=cell(r,0);out[k]=[];r=r[1:]
+        if not k or len(r)!=9 or cell(r,0) not in LANES: raise ValueError('course stats layout')
+        out[k].append({'course':cell(r,0),'entry_rate':number(cell(r,1),0,100),'average_st':st(cell(r,2)),'finish_rates':[number(cell(r,i),0,100) for i in range(3,9)]})
+    if set(out)!=LANES or any(len(v)!=6 for v in out.values()): raise ValueError('course stats incomplete')
+    field(d,'course_stats',out,url,phase,status='verified' if all(x['entry_rate'] is not None and x['average_st'] is not None and all(v is not None for v in x['finish_rates']) for a in out.values() for x in a) else 'partial')
+
+def odds_rows(rows):
+    if len(rows)!=20: raise ValueError('odds rows not 20')
+    out={};second=[]
+    for i,row in enumerate(rows):
+        step=3 if i%4==0 else 2
+        if len(row)!=step*6: raise ValueError('odds matrix shape')
+        if step==3: second=[cell(row,j*step) for j in range(6)]
+        for j in range(6):
+            third=cell(row,j*step+step-2); raw=cell(row,j*step+step-1)
+            k=f'{j+1}-{second[j]}-{third}'
+            if k not in COMBOS or k in out: raise ValueError('odds combination mismatch')
+            out[k]=number(raw,1,100000000)
+    if set(out)!=COMBOS: raise ValueError('odds 120 combinations mismatch')
+    return out
+
+def national_odds(page,d,day,race,phase,entry):
+    url=national_url('odds3t',day,race)
+    page.goto(url,wait_until='domcontentloaded',timeout=30000)
+    if parse_qs(urlparse(page.url).query)!={'hd':[day.replace('-','')],'jcd':['21'],'rno':[str(race)]}: raise ValueError('national odds date/race mismatch')
+    page.locator('table').first.wait_for(state='attached',timeout=12000)
+    candidates=page.locator('table').evaluate_all('''ts=>ts.map((t,i)=>({i,h:t.querySelector('thead')?.textContent.trim()||'',n:t.querySelectorAll('tbody tr').length}))''')
+    matches=[x for x in candidates if x['n']==20 and all(compact(v['name']) in compact(x['h']) for v in entry.values())]
+    if len(matches)!=1: raise ValueError('national odds roster/matrix not unique')
+    rows=page.locator('table').nth(matches[0]['i']).evaluate('''t=>Array.from(t.querySelectorAll('tbody tr')).map(r=>Array.from(r.cells).map(c=>({text:c.textContent.trim().normalize('NFKC').replace(/\\s+/g,' ').trim()})))''')
+    value=odds_rows(rows)
+    closed=page.get_by_text('締切時オッズ',exact=True).count()>0
+    field(d,'odds',{'type':'closing' if closed else 'snapshot','combinations':value},url,phase,detail='全国公式補助。取得時点を記録',status='verified' if all(v is not None for v in value.values()) else 'partial')
+
+def national_check(page,d,day,race,phase):
+    if d.get('payout',{}).get('value') is None: return
+    url=national_url('raceresult',day,race)
+    page.goto(url,wait_until='domcontentloaded',timeout=30000)
+    if parse_qs(urlparse(page.url).query)!={'hd':[day.replace('-','')],'jcd':['21'],'rno':[str(race)]}: raise ValueError('national result date/race mismatch')
+    rows=page.locator('table').evaluate_all('''ts=>ts.flatMap(t=>Array.from(t.querySelectorAll('tbody tr')).map(r=>r.innerText.trim()))''')
+    text=compact(' '.join(rows)).replace(',','')
+    for p in d['payout']['value']:
+        if not re.search(re.escape(p['combination'])+r'[^0-9]{0,20}'+str(p['yen'])+r'円',text): raise ValueError('local/national payout not verified')
+    d['payout']['status']='verified';d['payout']['crosscheck']=url;d['payout']['crosschecked_at']=now()
+    # Without a separately parsed national full placing table, certify only the payout.
+    if 'result' in d: d['result']['crosscheck']=url;d['result']['detail']='三連単払戻の一致を照合。全着順の全国公式突合は未実装'
+
+def merge(old,new,phase):
+    for key,v in new.items():
+        existing=old.get(key,{})
+        # Never erase successfully collected values or morning snapshots with a later failure.
+        if key in FREEZE and existing.get('phase')=='morning': continue
+        if phase=='morning' or v['status'] not in ('missing','partial') or existing.get('value') is None:
+            old[key]=v
+        elif existing.get('status')!='verified' and v.get('value') is not None: old[key]=v
+    return old
+
+def meeting_status(page, day):
+    url=NATIONAL+'index?'+urlencode({'hd':day.replace('-','')})
+    page.goto(url,wait_until='domcontentloaded',timeout=30000)
+    expected=f'{int(day[5:7])}月{int(day[8:10])}日のレース情報'
+    if not page.get_by_text(expected,exact=True).count(): return 'unknown'
+    links=page.locator('a[href*="/race/racelist"]').evaluate_all('xs=>xs.map(x=>x.href)')
+    dates=[parse_qs(urlparse(x).query) for x in links]
+    venues={q['jcd'][0] for q in dates if q.get('hd')==[day.replace('-','')] and q.get('jcd')}
+    return 'held' if '21' in venues else ('not_held' if venues else 'unknown')
+
+def main():
+    from playwright.sync_api import sync_playwright
+    p=argparse.ArgumentParser();p.add_argument('--date',default=datetime.now(JST).date().isoformat());p.add_argument('--phase',choices=['morning','archive','night','live'],default='live');p.add_argument('--race',type=int,choices=range(1,13));a=p.parse_args()
+    datetime.strptime(a.date,'%Y-%m-%d'); path=Path('data')/(a.date+'.json'); path.parent.mkdir(exist_ok=True)
+    doc=json.loads(path.read_text()) if path.exists() else {'schema':1,'venue':'芦屋','venue_code':'21','date':a.date,'races':{},'not_applicable':{'tide':'プール水面のため潮位なし'}}
+    with sync_playwright() as pw:
+        browser=pw.chromium.launch(headless=True); context=browser.new_context(viewport={'width':390,'height':844},locale='ja-JP',timezone_id='Asia/Tokyo');page=context.new_page();other=context.new_page()
+        local_ready=False;url=source_url('yosou-yosou')
+        try: status=meeting_status(other,a.date)
+        except Exception: status='unknown'
+        doc['meeting_status']=status
+        if status=='not_held' and not doc['races']:
+            doc['updated_at']=now();path.write_text(json.dumps(doc,ensure_ascii=False,indent=2));print('非開催日: 欠損率の対象外');browser.close();return
+        if a.phase!='night':
+            try:
+                page.goto(url,wait_until='domcontentloaded',timeout=30000)
+                page.locator('a.tab_race[data-day]').first.wait_for(state='attached',timeout=20000)
+                local_ready=page.locator(f'a.tab_race[data-day="{a.date.replace("-","")}"]').count()==12
+                if local_ready:
+                    # Dismiss the site's informational swipe overlay only if it is visible.
+                    ok=page.get_by_text('OK',exact=True)
+                    if ok.count() and ok.first.is_visible(): ok.first.click(timeout=2000)
+            except Exception as e: print('local init:',str(e)[:200])
+        for race in ([a.race] if a.race else range(1,13)):
+            rec=doc['races'].setdefault(str(race),{'fields':{},'attempts':[]});old=rec['fields'];new={};entry=old.get('entry',{}).get('value')
+            if local_ready:
+                try: entry=local_early(page,new,a.date,race,a.phase)
+                except Exception as e: failure(new,EARLY,url,a.phase,e)
+                if entry:
+                    try: course_stats(other,new,a.date,race,a.phase,entry)
+                    except Exception as e: failure(new,['course_stats'],source_url('raceinfo-racecourse',race=race),a.phase,e)
+                if a.phase!='morning' and entry:
+                    try: local_later(page,new,a.date,race,a.phase,entry)
+                    except Exception as e: failure(new,LATER,url,a.phase,e)
+            elif a.phase!='night': failure(new,EARLY+LATER,url,a.phase,'local current day differs or source unavailable; no substitution')
+            if a.phase!='morning' and entry:
+                try: national_odds(other,new,a.date,race,a.phase,entry)
+                except Exception as e: failure(new,['odds'],national_url('odds3t',a.date,race),a.phase,e)
+                try:
+                    for k in ('result','payout'):
+                        if k not in new and k in old: new[k]=old[k].copy()
+                    national_check(other,new,a.date,race,a.phase)
+                except Exception as e: print(f'{race}R result crosscheck: {str(e)[:180]}')
+            rec['fields']=merge(old,new,a.phase);rec['attempts'].append({'at':now(),'phase':a.phase,'statuses':{k:v['status'] for k,v in new.items()}})
+            rec['missing']=[k for k in ALL if rec['fields'].get(k,{}).get('status') not in ('verified','derived')]
+            rec['missing_rate']=round(len(rec['missing'])/len(ALL),4)
+            print(f'{race}R: {len(ALL)-len(rec["missing"])}/{len(ALL)} verified; missing/partial: {", ".join(rec["missing"])}')
+            doc['updated_at']=now();tmp=path.with_suffix('.tmp');tmp.write_text(json.dumps(doc,ensure_ascii=False,indent=2));tmp.replace(path)
+            time.sleep(.6)
+        browser.close()
+    if not any(r.get('fields',{}).get('entry',{}).get('value') for r in doc['races'].values()):
+        print('No verified roster; do not use this day for predictions.')
+    print(path)
+
+if __name__=='__main__': main()

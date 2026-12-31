@@ -2363,7 +2363,7 @@
           "phase": "live"
         },
         "exhibition_weather": {
-          "status": "partial",
+          "status": "verified",
           "value": {
             "weather": "雨",
             "direction": "南(右横風)",
@@ -2375,9 +2375,12 @@
           "source": "https://www.boatrace-ashiya.com/sp/index.php?page=yosou-yosou",
           "collected_at": "2026-12-31T15:34:51+09:00",
           "phase": "live",
-          "detail": "芦屋公式：11R終了時点。全国公式直前情報も11R時点。展示時点そのものとは断定しない",
+          "detail": "ユーザー指定の芦屋公式スタート展示欄の気象を採用。11R終了時点の観測値であり、12R展示時刻の実測値とは区別する。",
           "crosscheck": "https://www.boatrace.jp/owpc/pc/race/beforeinfo?hd=20261231&jcd=21&rno=12",
-          "crosschecked_at": "2026-12-31T15:49:07+09:00"
+          "crosschecked_at": "2026-12-31T15:49:07+09:00",
+          "observation_label": "水面気象状況（11R終了時点）",
+          "reference_only": true,
+          "acceptance_checked_at": "2026-12-31T16:06:36+09:00"
         },
         "pit_report": {
           "status": "missing",
@@ -2630,18 +2633,24 @@
             "exhibition_weather": "partial",
             "pit_report": "missing"
           }
+        },
+        {
+          "at": "2026-12-31T16:06:36+09:00",
+          "phase": "manual_verification",
+          "statuses": {
+            "exhibition_weather": "verified"
+          }
         }
       ],
       "missing": [
-        "exhibition_weather",
         "pit_report"
       ],
-      "missing_rate": 0.069
+      "missing_rate": 0.0345
     }
   },
   "not_applicable": {
     "tide": "プール水面のため潮位なし"
   },
   "meeting_status": "held",
-  "updated_at": "2026-12-31T15:49:07+09:00"
+  "updated_at": "2026-12-31T16:06:36+09:00"
 }

@@ -47,7 +47,7 @@ class Validation(unittest.TestCase):
         self.assertEqual(fields['pit_report']['collected_at'],'08:00')
         self.assertEqual(fields['pit_report']['value'],original['value'])
         self.assertNotIn('pit_report',ALL)
-        self.assertEqual(len(ALL),32)
+        self.assertEqual(len(ALL),35)
         fields={'comments':{'status':'missing','value':None}}
         sync_pit_report(fields)
         self.assertEqual(fields['pit_report']['status'],'missing')
@@ -132,6 +132,37 @@ class ExtraItemTests(unittest.TestCase):
     def test_roster_mismatch_rejected(self):
         import extras
         with self.assertRaises(ValueError): extras.extra_rates({'program':{'1':{'1':{'registration':'1'}}},'open_api':None},1,{'1':{'registration':'2'}})
+
+
+def api_doc(course=None):
+    ks='123456'
+    return {'programs':{'stadiums':{'21':{'races':{'1':{'racers':{k:{'number':4000+int(k)} for k in ks},'preview':{'racers':{k:{'course_number':int(k),'start_timing_source':'F.01' if k=='2' else '.1'+k,'exhibition_time':6.7,'tilt_adjustment':0,'parts':[]} for k in ks}}}}}}}}
+
+class BackupTests(unittest.TestCase):
+    entry={k:{'registration':str(4000+int(k)),'name':'x'} for k in '123456'}
+    def run_backup(self,f):
+        import collector as c,extras
+        return extras.backup_exhibition(f,{'open_api':api_doc()},1,'archive',c.field,st)
+    def test_fills_only_gaps(self):
+        f={'entry':{'value':self.entry},'exhibition_time':{'status':'verified','value':'公式'},'tilt':{'status':'missing','value':None}}
+        done=self.run_backup(f)
+        self.assertNotIn('exhibition_time',done);self.assertEqual(f['exhibition_time']['value'],'公式')
+        self.assertEqual(f['tilt']['status'],'backup');self.assertEqual(f['exhibition_st']['value']['2'],st('F.01'));self.assertIn('Open API',f['tilt']['detail'])
+    def test_official_value_replaces_backup(self):
+        f={'entry':{'value':self.entry}};self.run_backup(f)
+        merge(f,{'tilt':{'status':'verified','value':'公式','phase':'archive'}},'archive');self.assertEqual(f['tilt']['value'],'公式')
+        merge(f,{'exhibition_time':{'status':'missing','value':None,'phase':'archive'}},'archive');self.assertEqual(f['exhibition_time']['status'],'backup')
+    def test_roster_mismatch_not_used(self):
+        e=dict(self.entry,**{'1':{'registration':'9999','name':'x'}});self.assertEqual(self.run_backup({'entry':{'value':e}}),[])
+    def test_fixed_races(self):
+        import extras
+        t='21BBGN\n　３Ｒ  サンライズＸ          Ｈ１８００ｍ\n　４Ｒ  サンライズＹ 進入固定 Ｈ１８００ｍ\n21BEND'
+        self.assertEqual(extras.fixed_races(t),{'3':False,'4':True})
+    def test_propeller_marks(self):
+        import collector as c
+        rows=[{'reg':str(4000+int(k)),'head':'枠 プロペラ','cells':[k,'','名','52.0kg','6.70','0.0','新' if k=='3' else ' ','','']} for k in '123456']
+        m=c.propeller_marks(rows,self.entry);self.assertEqual([k for k in m if m[k]['mark']=='新'],['3'])
+        with self.assertRaises(ValueError): c.propeller_marks(rows[:5],self.entry)
 
 
 if __name__=='__main__': unittest.main()

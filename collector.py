@@ -356,6 +356,27 @@ def national_check(page,d,day,race,phase,entry):
         d['payout'].update(status='verified',crosscheck=url,crosschecked_at=now(),detail='全国公式の三連単組番・払戻金と一致')
     elif 'payout' in d: d['payout']['crosscheck_note']='全国公式の三連単払戻照合未完了'
 
+def before_info(page,d,day,race,phase,entry):
+    """全国公式の直前情報から、安定板の使用と新プロペラへの交換を読む。"""
+    url=national_url('beforeinfo',day,race)
+    page.goto(url,wait_until='domcontentloaded',timeout=30000)
+    if parse_qs(urlparse(page.url).query)!={'hd':[day.replace('-','')],'jcd':['21'],'rno':[str(race)]}: raise ValueError('beforeinfo date/race mismatch')
+    page.locator('a[href*="toban="]').first.wait_for(state='attached',timeout=12000)
+    rows=page.locator('table tbody').evaluate_all('''bs=>bs.filter(b=>b.querySelector('a[href*="toban="]')).map(b=>({reg:(b.querySelector('a[href*="toban="]').href.match(/toban=(\\d{4})/)||[])[1],head:b.closest('table').querySelector('thead')?.textContent||'',cells:Array.from(b.querySelectorAll('td')).map(c=>c.textContent.trim())}))''')
+    marks=propeller_marks(rows,entry)
+    field(d,'stabilizer','安定板使用' in compact(page.locator('body').text_content()),url,phase,detail='全国公式の直前情報に「安定板使用」の表示があるか')
+    # 展示タイム欄が空なら展示前。空欄を「交換なし」と決めつけない。
+    if any(marks[k]['exhibition'] for k in LANES): field(d,'new_propeller',{k:v['mark']=='新' for k,v in marks.items()},url,phase)
+    else: field(d,'new_propeller',None,url,phase,'展示前のため未確定','missing')
+
+def propeller_marks(rows,entry):
+    regs={e['registration']:k for k,e in entry.items()};out={}
+    for r in rows:
+        if r['reg'] in regs and 'プロペラ' in compact(r['head']) and len(r['cells'])>7:
+            out[regs[r['reg']]]={'exhibition':clean(r['cells'][4]),'mark':clean(r['cells'][6])}
+    if set(out)!=LANES or any(v['mark'] not in ('','新') for v in out.values()): raise ValueError('beforeinfo propeller layout mismatch')
+    return out
+
 def merge(old,new,phase):
     for key,v in new.items():
         existing=old.get(key,{})
@@ -416,7 +437,7 @@ def main():
         if a.phase=='prefetch' and not local_ready:
             print('先取り: 芦屋公式がまだ翌日分に切り替わっていないため保存しない');browser.close();return
         # 追加項目の元データは1回だけ用意する。失敗しても本体の収集は続ける。
-        history=[];venue=None;src={'program':None,'open_api':None}
+        history=[];venue=None;src={'program':None,'fixed':{},'open_api':None}
         try: history=stats.update(datetime.now(JST).date().isoformat());venue=stats.venue_stats(history,a.date)
         except Exception as e: print('統計更新失敗:',str(e)[:200])
         try: src=extras.load_sources(a.date)
@@ -436,6 +457,8 @@ def main():
             if a.phase not in EARLY_PHASES and entry:
                 try: national_odds(other,new,a.date,race,a.phase,entry)
                 except Exception as e: failure(new,['odds'],national_url('odds3t',a.date,race),a.phase,e)
+                try: before_info(other,new,a.date,race,a.phase,entry)
+                except Exception as e: failure(new,['stabilizer','new_propeller'],national_url('beforeinfo',a.date,race),a.phase,e)
                 try:
                     for k in ('result','payout'):
                         if k not in new and k in old: new[k]=old[k].copy()
@@ -444,10 +467,15 @@ def main():
             rec['fields']=merge(old,new,a.phase);sync_pit_report(rec['fields'])
             # 締切前のオッズは、確定オッズで消えないよう別に残す。
             if (new.get('odds',{}).get('value') or {}).get('type')=='snapshot': rec['fields']['odds_before']=new['odds'].copy()
+            try:
+                if a.phase not in EARLY_PHASES:
+                    filled=extras.backup_exhibition(rec['fields'],src,race,a.phase,field,st)
+                    if filled: print(f'{race}R Open APIで補完:',', '.join(filled))
+            except Exception as e: print(f'{race}R 展示の予備: {str(e)[:180]}')
             try: extras.apply(rec['fields'],race,a.phase,src,venue,history,a.date,field)
             except Exception as e: print(f'{race}R 追加項目: {str(e)[:180]}')
             rec['attempts'].append({'at':now(),'phase':a.phase,'statuses':{k:v['status'] for k,v in new.items()}})
-            rec['missing']=[k for k in ALL if rec['fields'].get(k,{}).get('status') not in ('verified','derived')]
+            rec['missing']=[k for k in ALL if rec['fields'].get(k,{}).get('status') not in ('verified','derived','backup')]
             rec['missing_rate']=round(len(rec['missing'])/len(ALL),4)
             print(f'{race}R: {len(ALL)-len(rec["missing"])}/{len(ALL)} verified; missing/partial: {", ".join(rec["missing"])}')
             doc['updated_at']=now();tmp=path.with_suffix('.tmp');tmp.write_text(json.dumps(doc,ensure_ascii=False,indent=2));tmp.replace(path)

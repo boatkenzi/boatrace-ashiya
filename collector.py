@@ -140,6 +140,18 @@ def last10_rows(rows):
         out[lane]={'runs':runs,'count':len(runs),'reason':None if len(runs)==10 else 'official table lists fewer than ten; reason for short history unverified','win_rate':number(cell(a,11),0,10),'average_st':st(cell(a,12)),'start_rank':number(cell(a,13),1,6)}
     return out
 
+def reporter_blocks(blocks):
+    values=[]
+    for b in blocks:
+        entry=compact(b['entry']); f2=[compact(x) for x in b['focus2']]; f3=[compact(x) for x in b['focus3']]
+        if '記者予想' not in b['heading'] or sorted(re.findall(r'[1-6]',entry))!=list('123456') or not f2 or not f3:
+            raise ValueError('reporter section incomplete')
+        if any(not re.fullmatch(r'[1-6][=-][1-6]',x) for x in f2) or any(not re.fullmatch(r'[1-6][=-][1-6][=-][1-6]',x) for x in f3):
+            raise ValueError('unrecognized reporter focus')
+        values.append({'entry':entry,'focus_2ren':f2,'focus_3ren':f3})
+    if not values or any(v!=values[0] for v in values): raise ValueError('reporter section missing or inconsistent copies')
+    return values[0]
+
 def local_early(page,d,day,race,phase):
     url=source_url('yosou-yosou')
     pick(page,day,race,'syussou',ROOT+'.syussou1 table')
@@ -160,11 +172,11 @@ def local_early(page,d,day,race,phase):
             value=parser(table_rows(page,ROOT+selector)); field(d,name,value,url,phase)
         except Exception as e: failure(d,[name],url,phase,e)
     try:
-        # The official reporter table uses three explicit rows, retain only focus and entry facts, not full article prose.
-        rows=table_rows(page,ROOT+'.syussou1 ~ .zenjitsu_yosou_area .zyosou_area table')
-        vals=[cell(x,0) for x in rows if len(x)==1 and cell(x,0)]
-        if len(vals)<2: raise ValueError('reporter focus unavailable')
-        field(d,'reporter_prediction',{'entry':vals[0],'focus':vals[1]},url,phase)
+        # CSS selection is scoped to the heading and classes verified on the official page, not an assumed sibling relationship.
+        loc=page.locator(ROOT+'.zenjitsu_yosou_area .zyosou_area')
+        loc.first.wait_for(state='attached',timeout=12000)
+        blocks=loc.evaluate_all('''xs=>xs.map(x=>({heading:x.querySelector('h4')?.textContent||'',entry:x.querySelector('.z_sinnyu')?.textContent||'',focus2:Array.from(x.querySelectorAll('.z_focus_2ren li')).map(z=>z.textContent),focus3:Array.from(x.querySelectorAll('.z_focus_3ren li')).map(z=>z.textContent)}))''')
+        field(d,'reporter_prediction',reporter_blocks(blocks),url,phase,detail='記者予想（前日）の進入・二連単・三連単フォーカス')
     except Exception as e: failure(d,['reporter_prediction'],url,phase,e)
     try:
         pick(page,day,race,'waku10',ROOT+'.category-waku10 table'); check_names(page,entry,ROOT.strip())
@@ -287,24 +299,44 @@ def national_odds(page,d,day,race,phase,entry):
     closed=page.get_by_text('締切時オッズ',exact=True).count()>0
     field(d,'odds',{'type':'closing' if closed else 'snapshot','combinations':value},url,phase,detail='全国公式補助。取得時点を記録',status='verified' if all(v is not None for v in value.values()) else 'partial')
 
-def national_check(page,d,day,race,phase):
-    if d.get('payout',{}).get('value') is None: return
+def national_tables(tables,entry):
+    finish={}; payouts=[]
+    for table in tables:
+        heads=[compact(x) for x in table['headers']]
+        for row in table['rows']:
+            r=[compact(x) for x in row]
+            if {'着','枠','ボートレーサー','レースタイム'}.issubset(heads) and len(r)>=4 and r[1] in LANES:
+                k=r[1]; e=entry[k]; ident=e['registration']+compact(e['name'])
+                if k in finish or r[2]!=ident or not r[0]: raise ValueError('national result identity mismatch')
+                finish[k]={'finish':r[0],'name_time':compact(e['name'])+r[3]}
+            if {'勝式','組番','払戻金'}.issubset(heads) and len(r)>=3 and r[0]=='3連単':
+                combo=r[1]; amount=re.fullmatch(r'¥?([0-9,]+)円?',r[2])
+                if combo not in COMBOS or amount is None: raise ValueError('national payout layout mismatch')
+                payouts.append({'combination':combo,'yen':int(amount.group(1).replace(',',''))})
+    return finish,payouts
+
+def national_check(page,d,day,race,phase,entry):
+    if not any(d.get(k,{}).get('value') for k in ('result','payout')): return
     url=national_url('raceresult',day,race)
     page.goto(url,wait_until='domcontentloaded',timeout=30000)
     if parse_qs(urlparse(page.url).query)!={'hd':[day.replace('-','')],'jcd':['21'],'rno':[str(race)]}: raise ValueError('national result date/race mismatch')
-    rows=page.locator('table').evaluate_all('''ts=>ts.flatMap(t=>Array.from(t.querySelectorAll('tbody tr')).map(r=>r.innerText.trim()))''')
-    text=compact(' '.join(rows)).replace(',','')
-    for p in d['payout']['value']:
-        if not re.search(re.escape(p['combination'])+r'[^0-9]{0,20}'+str(p['yen'])+r'円',text): raise ValueError('local/national payout not verified')
-    d['payout']['status']='verified';d['payout']['crosscheck']=url;d['payout']['crosschecked_at']=now()
-    # Without a separately parsed national full placing table, certify only the payout.
-    if 'result' in d: d['result']['crosscheck']=url;d['result']['detail']='三連単払戻の一致を照合。全着順の全国公式突合は未実装'
+    tables=page.locator('table').evaluate_all('''ts=>ts.map(t=>({headers:Array.from(t.querySelectorAll('thead th')).map(x=>x.innerText.trim()),rows:Array.from(t.querySelectorAll('tbody tr')).map(r=>Array.from(r.cells).map(c=>c.innerText.trim()))}))''')
+    finishes,payouts=national_tables(tables,entry)
+    local=d.get('result',{}).get('value') or {}
+    if set(finishes)==LANES and set(local)==LANES and all(compact(local[k]['finish'])==finishes[k]['finish'] and compact(local[k]['name_time'])==finishes[k]['name_time'] for k in LANES):
+        d['result'].update(status='verified',crosscheck=url,crosschecked_at=now(),detail='全6艇の艇番・登録番号・氏名・着順・タイムを全国公式と照合')
+    elif 'result' in d: d['result']['crosscheck_note']='全国公式の全着順照合未完了'
+    localp=d.get('payout',{}).get('value') or []
+    if payouts and sorted((p['combination'],p['yen']) for p in payouts)==sorted((p['combination'],p['yen']) for p in localp):
+        d['payout'].update(status='verified',crosscheck=url,crosschecked_at=now(),detail='全国公式の三連単組番・払戻金と一致')
+    elif 'payout' in d: d['payout']['crosscheck_note']='全国公式の三連単払戻照合未完了'
 
 def merge(old,new,phase):
     for key,v in new.items():
         existing=old.get(key,{})
         # Never erase successfully collected values or morning snapshots with a later failure.
         if key in FREEZE and existing.get('phase')=='morning': continue
+        if existing.get('status') in ('verified','derived') and v['status'] in ('missing','partial','local_only'): continue
         if phase=='morning' or v['status'] not in ('missing','partial') or existing.get('value') is None:
             old[key]=v
         elif existing.get('status')!='verified' and v.get('value') is not None: old[key]=v
@@ -361,7 +393,7 @@ def main():
                 try:
                     for k in ('result','payout'):
                         if k not in new and k in old: new[k]=old[k].copy()
-                    national_check(other,new,a.date,race,a.phase)
+                    national_check(other,new,a.date,race,a.phase,entry)
                 except Exception as e: print(f'{race}R result crosscheck: {str(e)[:180]}')
             rec['fields']=merge(old,new,a.phase);rec['attempts'].append({'at':now(),'phase':a.phase,'statuses':{k:v['status'] for k,v in new.items()}})
             rec['missing']=[k for k in ALL if rec['fields'].get(k,{}).get('status') not in ('verified','derived')]

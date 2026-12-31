@@ -3,6 +3,7 @@ on:
   schedule:
     - cron: '0 23 * * *' # 08:00 JST 朝情報固定
     - cron: '0 7 * * *'  # 16:00 JST 現地公式の翌日切替前
+    - cron: '0 10 * * *' # 19:00 JST 翌日分の先取り
     - cron: '0 14 * * *' # 23:00 JST 最終照合
   workflow_dispatch:
     inputs:
@@ -17,7 +18,7 @@ on:
       phase:
         description: '収集モード'
         type: choice
-        options: [live, morning, archive, night]
+        options: [live, prefetch, morning, archive, night]
         default: live
 permissions:
   contents: write
@@ -30,6 +31,8 @@ jobs:
     timeout-minutes: 35
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main # 待たされた回も最新のデータから始め、保存時の衝突を防ぐ
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -48,11 +51,16 @@ jobs:
         run: |
           set -euo pipefail
           phase="${INPUT_PHASE:-live}"
+          # 自動実行は遅れることがあるため、日付をまたいでも対象日がずれないようにする
+          day=''
           case "$EVENT_SCHEDULE" in
             '0 23 * * *') phase=morning ;;
-            '0 7 * * *') phase=archive ;;
-            '0 14 * * *') phase=night ;;
+            '0 7 * * *') phase=archive; day=$(TZ=Asia/Tokyo date -d '6 hours ago' +%F) ;;
+            '0 10 * * *') phase=prefetch; day=$(TZ=Asia/Tokyo date -d '6 hours ago 1 day' +%F) ;;
+            '0 14 * * *') phase=night; day=$(TZ=Asia/Tokyo date -d '6 hours ago' +%F) ;;
           esac
+          if [ -z "$INPUT_DATE" ] && [ "$phase" = prefetch ] && [ -z "$day" ]; then day=$(TZ=Asia/Tokyo date -d tomorrow +%F); fi
+          INPUT_DATE="${INPUT_DATE:-$day}"
           args=(--phase "$phase")
           if [ -n "$INPUT_DATE" ]; then args+=(--date "$INPUT_DATE"); fi
           if [ -n "$INPUT_RACE" ]; then args+=(--race "$INPUT_RACE"); fi
@@ -66,6 +74,10 @@ jobs:
           if [ -d data ]; then git add data; fi
           if ! git diff --cached --quiet; then
             git commit -m '芦屋公式データ収集（JST）'
-            git pull --rebase origin main
-            git push origin HEAD:main
+            for i in 1 2 3; do
+              git pull --rebase origin main
+              if git push origin HEAD:main; then exit 0; fi
+              sleep 5
+            done
+            exit 1
           fi

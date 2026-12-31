@@ -14,6 +14,8 @@ EARLY=('entry','racer_stats','motor_rate','comments','motor_history','motor_prev
 LATER=('meeting_st','exhibition_st','entry_order','exhibition_time','lap_time','turn_time','straight_time','tilt','parts','exhibition_weather','start_exhibition_evaluation','odds','result','payout','race_weather')
 FREEZE={'comments','score_rate','qualification_scenarios'}
 ALL=EARLY+LATER
+# 出走表など朝までに出る項目だけを集めるモード。prefetchは前日の先取りで、朝の値で更新できる。
+EARLY_PHASES=('prefetch','morning')
 
 def now(): return datetime.now(JST).isoformat(timespec='seconds')
 def clean(v): return unicodedata.normalize('NFKC',str(v or '')).strip()
@@ -300,7 +302,15 @@ def odds_rows(rows):
     if set(out)!=COMBOS: raise ValueError('odds 120 combinations mismatch')
     return out
 
-def national_odds(page,d,day,race,phase,entry):
+def national_odds(page,d,day,race,phase,entry,tries=3):
+    # 表の描き替え中に読むと行数が欠けるため、間を置いて読み直す。
+    for attempt in range(tries):
+        try: return read_national_odds(page,d,day,race,phase,entry)
+        except Exception:
+            if attempt==tries-1: raise
+            time.sleep(2*(attempt+1))
+
+def read_national_odds(page,d,day,race,phase,entry):
     url=national_url('odds3t',day,race)
     page.goto(url,wait_until='domcontentloaded',timeout=30000)
     if parse_qs(urlparse(page.url).query)!={'hd':[day.replace('-','')],'jcd':['21'],'rno':[str(race)]}: raise ValueError('national odds date/race mismatch')
@@ -380,7 +390,7 @@ def meeting_status(page, day):
 
 def main():
     from playwright.sync_api import sync_playwright
-    p=argparse.ArgumentParser();p.add_argument('--date',default=datetime.now(JST).date().isoformat());p.add_argument('--phase',choices=['morning','archive','night','live'],default='live');p.add_argument('--race',type=int,choices=range(1,13));a=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument('--date',default=datetime.now(JST).date().isoformat());p.add_argument('--phase',choices=['prefetch','morning','archive','night','live'],default='live');p.add_argument('--race',type=int,choices=range(1,13));a=p.parse_args()
     datetime.strptime(a.date,'%Y-%m-%d'); path=Path('data')/(a.date+'.json'); path.parent.mkdir(exist_ok=True)
     doc=json.loads(path.read_text()) if path.exists() else {'schema':1,'venue':'芦屋','venue_code':'21','date':a.date,'races':{},'not_applicable':{'tide':'プール水面のため潮位なし'}}
     with sync_playwright() as pw:
@@ -401,6 +411,8 @@ def main():
                     ok=page.get_by_text('OK',exact=True)
                     if ok.count() and ok.first.is_visible(): ok.first.click(timeout=2000)
             except Exception as e: print('local init:',str(e)[:200])
+        if a.phase=='prefetch' and not local_ready:
+            print('先取り: 芦屋公式がまだ翌日分に切り替わっていないため保存しない');browser.close();return
         for race in ([a.race] if a.race else range(1,13)):
             rec=doc['races'].setdefault(str(race),{'fields':{},'attempts':[]});old=rec['fields'];new={};entry=old.get('entry',{}).get('value')
             if local_ready:
@@ -409,11 +421,11 @@ def main():
                 if entry:
                     try: course_stats(other,new,a.date,race,a.phase,entry)
                     except Exception as e: failure(new,['course_stats'],source_url('raceinfo-racecourse',race=race),a.phase,e)
-                if a.phase!='morning' and entry:
+                if a.phase not in EARLY_PHASES and entry:
                     try: local_later(page,new,a.date,race,a.phase,entry)
                     except Exception as e: failure(new,LATER,url,a.phase,e)
             elif a.phase!='night': failure(new,EARLY+LATER,url,a.phase,'local current day differs or source unavailable; no substitution')
-            if a.phase!='morning' and entry:
+            if a.phase not in EARLY_PHASES and entry:
                 try: national_odds(other,new,a.date,race,a.phase,entry)
                 except Exception as e: failure(new,['odds'],national_url('odds3t',a.date,race),a.phase,e)
                 try:

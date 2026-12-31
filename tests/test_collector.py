@@ -62,4 +62,28 @@ class Validation(unittest.TestCase):
         a,b=national_tables(t,entry);self.assertEqual(a['1']['finish'],'1');self.assertEqual(b,[{'combination':'1-4-5','yen':4110}])
         t[0]['rows'][0][2]='4545 松田 大志郎';self.assertRaises(ValueError,national_tables,t,entry)
 
+class ReliabilityTests(unittest.TestCase):
+    def test_odds_retry_then_success(self):
+        from unittest import mock
+        import collector as c
+        with mock.patch.object(c,'read_national_odds',side_effect=[ValueError('odds rows not 20'),None]) as m, mock.patch.object(c.time,'sleep'):
+            c.national_odds(None,{},'2026-12-31',1,'live',{})
+        self.assertEqual(m.call_count,2)
+
+    def test_odds_retry_gives_up(self):
+        from unittest import mock
+        import collector as c
+        with mock.patch.object(c,'read_national_odds',side_effect=ValueError('x')) as m, mock.patch.object(c.time,'sleep'):
+            with self.assertRaises(ValueError): c.national_odds(None,{},'2026-12-31',1,'live',{})
+        self.assertEqual(m.call_count,3)
+
+    def test_morning_replaces_prefetch_but_stays_frozen(self):
+        import collector as c
+        v=lambda x,ph:{'status':'verified','value':x,'phase':ph}
+        old=c.merge({'comments':v('先取り','prefetch')},{'comments':v('朝','morning')},'morning')
+        self.assertEqual(old['comments']['value'],'朝')
+        old=c.merge(old,{'comments':v('夕方','archive')},'archive')
+        self.assertEqual(old['comments']['value'],'朝')
+
+
 if __name__=='__main__': unittest.main()

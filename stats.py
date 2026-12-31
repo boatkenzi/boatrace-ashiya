@@ -90,7 +90,7 @@ def venue_stats(rows, target, code='21'):
         f=[r[3+c].split(':')[1] for r in rows if r[3+c]];f=[x for x in f if x not in ('F','L','K')];n=len(f)
         wins=Counter(r[3] for r in rows if r[3+c] and r[3+c].split(':')[1]=='1');w=sum(wins.values())
         out[str(c)]={'starts':n,'win_rate':rate(f.count('1'),n),'top2_rate':rate(sum(x in '12' for x in f),n),'top3_rate':rate(sum(x in '123' for x in f),n),'wins':w,'winning_techniques':{t:wins[t] for t in TECHS if wins[t]}}
-    return {'races':len(rows),'from':rows[0][0] if rows else None,'to':max((r[0] for r in rows),default=None),'courses':out}
+    return {'races':len(rows),'from':min((r[0] for r in rows),default=None),'to':max((r[0] for r in rows),default=None),'courses':out}
 
 def racer_stats(rows, target, regs):
     regs=set(regs);out={g:{} for g in regs}

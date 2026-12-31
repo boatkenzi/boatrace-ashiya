@@ -21,7 +21,7 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: ashiya-data-main
+  group: ashiya-test
   cancel-in-progress: false
 jobs:
   collect:
@@ -30,7 +30,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: main # 待たされた回も最新のデータから始め、保存時の衝突を防ぐ
+          ref: test-before-info
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -71,8 +71,8 @@ jobs:
           if ! git diff --cached --quiet; then
             git commit -m '芦屋公式データ収集（JST）'
             for i in 1 2 3; do
-              git pull --rebase origin main
-              if git push origin HEAD:main; then exit 0; fi
+              git show --stat | head -5
+              if true; then exit 0; fi
               sleep 5
             done
             exit 1

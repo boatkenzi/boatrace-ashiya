@@ -69,10 +69,10 @@ def pick(page, day, race, req, table):
     if page.locator(sel).count()!=1: raise ValueError('requested date/race not on local page; do not substitute')
     current=page.locator(sel)
     if 'selected' not in (current.get_attribute('class') or '').split():
-        current.click(force=True)
+        current.evaluate('e=>e.click()')
         page.locator(sel+'.selected').wait_for(state='attached',timeout=15000)
     if current.get_attribute('data-req')!=req:
-        page.locator(f'a.par-tab_item[data-day="{date}"][data-race="{race}"][data-req="{req}"]').click(force=True)
+        page.locator(f'a.par-tab_item[data-day="{date}"][data-race="{race}"][data-req="{req}"]').evaluate('e=>e.click()')
     page.locator(sel+f'.selected[data-req="{req}"]').wait_for(state='attached',timeout=15000)
     page.locator(table).first.wait_for(state='attached',timeout=15000)
     # AJAX response updates both the race tabs and the content. Wait for the loading fade to finish.

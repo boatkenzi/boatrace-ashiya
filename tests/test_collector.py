@@ -47,7 +47,7 @@ class Validation(unittest.TestCase):
         self.assertEqual(fields['pit_report']['collected_at'],'08:00')
         self.assertEqual(fields['pit_report']['value'],original['value'])
         self.assertNotIn('pit_report',ALL)
-        self.assertEqual(len(ALL),28)
+        self.assertEqual(len(ALL),32)
         fields={'comments':{'status':'missing','value':None}}
         sync_pit_report(fields)
         self.assertEqual(fields['pit_report']['status'],'missing')
@@ -92,6 +92,46 @@ class ReliabilityTests(unittest.TestCase):
         self.assertEqual(old['comments']['value'],'朝')
         old=c.merge(old,{'comments':v('夕方','archive')},'archive')
         self.assertEqual(old['comments']['value'],'朝')
+
+
+K="""21KBGN
+   1R       サンライズＶ                 H1800m  雨　  風  無風　 0m  波　  1cm
+  着 艇 登番 　選　手　名　　ﾓｰﾀｰ ﾎﾞｰﾄ 展示 進入 ｽﾀｰﾄﾀｲﾐﾝｸ ﾚｰｽﾀｲﾑ 差し　　　
+  01  2 4709 岡　村　　将　也 23  120  6.72   2    0.10     1.47.0
+  02  1 5382 山　下　　心　一 51  114  6.82   1    0.18     1.49.2
+  F   3 5271 杉　山　　太　陽 56  125  6.75   3   F0.01      .  . 
+21KEND
+"""
+
+class ExtraItemTests(unittest.TestCase):
+    def test_parse_results_and_techniques(self):
+        import stats
+        rows=stats.parse_results(K,'2026-12-30')
+        self.assertEqual(rows,[['2026-12-30','21','1','差し','5382:2:0.18','4709:1:0.10','5271:F:F0.01','','','']])
+        v=stats.venue_stats(rows,'2026-12-31')
+        self.assertEqual(v['courses']['2']['winning_techniques'],{'差し':1}); self.assertEqual(v['courses']['3']['starts'],0)
+        r=stats.racer_stats(rows,'2026-12-31',['5382','5271'])
+        self.assertEqual(r['5382']['1']['lost_to'],{'差し':1}); self.assertEqual(r['5271']['3']['fl'],1)
+    def test_no_result_lookahead(self):
+        import stats
+        rows=stats.parse_results(K,'2026-12-31')
+        self.assertEqual(stats.venue_stats(rows,'2026-12-31')['races'],0)
+        self.assertEqual(stats.racer_stats(rows,'2026-12-31',['5382']),{'5382':{}})
+    def test_history_round_trip(self):
+        import stats,tempfile
+        rows=stats.parse_results(K,'2026-12-30')
+        with tempfile.TemporaryDirectory() as d:
+            stats.save(rows,d); self.assertEqual(stats.load(d),rows)
+    def test_program_line(self):
+        import extras
+        t='21BBGN\n　１Ｒ  サンライズＶ          Ｈ１８００ｍ\n1 4566塩田北斗39福岡54A1 6.69 43.10 6.77 47.89 40 25.60151 31.33 1 5522      10\n21BEND'
+        self.assertEqual(extras.parse_program(t)['1']['1'],{'registration':'4566','weight':54.0,'motor_no':40,'boat_no':151,'boat_2rate':31.33})
+    def test_rank_ties_and_missing(self):
+        import extras
+        self.assertEqual(extras.rank({'1':6.7,'2':6.6,'3':6.7,'4':None},False),{'1':2,'2':1,'3':2})
+    def test_roster_mismatch_rejected(self):
+        import extras
+        with self.assertRaises(ValueError): extras.extra_rates({'program':{'1':{'1':{'registration':'1'}}},'open_api':None},1,{'1':{'registration':'2'}})
 
 
 if __name__=='__main__': unittest.main()

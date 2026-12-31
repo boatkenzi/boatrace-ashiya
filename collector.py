@@ -4,6 +4,7 @@ from datetime import datetime, timedelta, timezone
 from itertools import permutations
 from pathlib import Path
 from urllib.parse import urlencode, urlparse, parse_qs
+import extras, stats
 
 JST=timezone(timedelta(hours=9))
 BASE='https://www.boatrace-ashiya.com/sp/index.php'
@@ -13,7 +14,7 @@ COMBOS={'-'.join(x) for x in permutations('123456',3)}
 EARLY=('entry','racer_stats','motor_rate','comments','motor_history','motor_previous_evaluation','ability','meeting_results','reporter_prediction','course_last10','course_stats','score_rate','qualification_scenarios')
 LATER=('meeting_st','exhibition_st','entry_order','exhibition_time','lap_time','turn_time','straight_time','tilt','parts','exhibition_weather','start_exhibition_evaluation','odds','result','payout','race_weather')
 FREEZE={'comments','score_rate','qualification_scenarios'}
-ALL=EARLY+LATER
+ALL=EARLY+LATER+extras.EXTRA
 # 出走表など朝までに出る項目だけを集めるモード。prefetchは前日の先取りで、朝の値で更新できる。
 EARLY_PHASES=('prefetch','morning')
 
@@ -414,6 +415,12 @@ def main():
             except Exception as e: print('local init:',str(e)[:200])
         if a.phase=='prefetch' and not local_ready:
             print('先取り: 芦屋公式がまだ翌日分に切り替わっていないため保存しない');browser.close();return
+        # 追加項目の元データは1回だけ用意する。失敗しても本体の収集は続ける。
+        history=[];venue=None;src={'program':None,'open_api':None}
+        try: history=stats.update(datetime.now(JST).date().isoformat());venue=stats.venue_stats(history,a.date)
+        except Exception as e: print('統計更新失敗:',str(e)[:200])
+        try: src=extras.load_sources(a.date)
+        except Exception as e: print('追加データ取得失敗:',str(e)[:200])
         for race in ([a.race] if a.race else range(1,13)):
             rec=doc['races'].setdefault(str(race),{'fields':{},'attempts':[]});old=rec['fields'];new={};entry=old.get('entry',{}).get('value')
             if local_ready:
@@ -434,7 +441,12 @@ def main():
                         if k not in new and k in old: new[k]=old[k].copy()
                     national_check(other,new,a.date,race,a.phase,entry)
                 except Exception as e: print(f'{race}R result crosscheck: {str(e)[:180]}')
-            rec['fields']=merge(old,new,a.phase);sync_pit_report(rec['fields']);rec['attempts'].append({'at':now(),'phase':a.phase,'statuses':{k:v['status'] for k,v in new.items()}})
+            rec['fields']=merge(old,new,a.phase);sync_pit_report(rec['fields'])
+            # 締切前のオッズは、確定オッズで消えないよう別に残す。
+            if (new.get('odds',{}).get('value') or {}).get('type')=='snapshot': rec['fields']['odds_before']=new['odds'].copy()
+            try: extras.apply(rec['fields'],race,a.phase,src,venue,history,a.date,field)
+            except Exception as e: print(f'{race}R 追加項目: {str(e)[:180]}')
+            rec['attempts'].append({'at':now(),'phase':a.phase,'statuses':{k:v['status'] for k,v in new.items()}})
             rec['missing']=[k for k in ALL if rec['fields'].get(k,{}).get('status') not in ('verified','derived')]
             rec['missing_rate']=round(len(rec['missing'])/len(ALL),4)
             print(f'{race}R: {len(ALL)-len(rec["missing"])}/{len(ALL)} verified; missing/partial: {", ".join(rec["missing"])}')

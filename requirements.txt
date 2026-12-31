@@ -1,1 +1,2 @@
 playwright==1.62.0
+lhafile==0.4.1

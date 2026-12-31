@@ -1,10 +1,8 @@
 name: 芦屋公式データ収集
 on:
   schedule:
-    - cron: '0 23 * * *' # 08:00 JST 朝情報固定
-    - cron: '0 7 * * *'  # 16:00 JST 現地公式の翌日切替前
-    - cron: '0 10 * * *' # 19:00 JST 翌日分の先取り
-    - cron: '0 14 * * *' # 23:00 JST 最終照合
+    - cron: '0 12 * * *' # 21:00 JST 翌日分のデータ取り
+    - cron: '0 8 * * *'  # 17:00 JST 当日分の集計
   workflow_dispatch:
     inputs:
       date:
@@ -54,10 +52,8 @@ jobs:
           # 自動実行は遅れることがあるため、日付をまたいでも対象日がずれないようにする
           day=''
           case "$EVENT_SCHEDULE" in
-            '0 23 * * *') phase=morning ;;
-            '0 7 * * *') phase=archive; day=$(TZ=Asia/Tokyo date -d '6 hours ago' +%F) ;;
-            '0 10 * * *') phase=prefetch; day=$(TZ=Asia/Tokyo date -d '6 hours ago 1 day' +%F) ;;
-            '0 14 * * *') phase=night; day=$(TZ=Asia/Tokyo date -d '6 hours ago' +%F) ;;
+            '0 12 * * *') phase=prefetch; day=$(TZ=Asia/Tokyo date -d '6 hours ago 1 day' +%F) ;;
+            '0 8 * * *') phase=archive; day=$(TZ=Asia/Tokyo date -d '6 hours ago' +%F) ;;
           esac
           if [ -z "$INPUT_DATE" ] && [ "$phase" = prefetch ] && [ -z "$day" ]; then day=$(TZ=Asia/Tokyo date -d tomorrow +%F); fi
           INPUT_DATE="${INPUT_DATE:-$day}"

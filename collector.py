@@ -359,7 +359,8 @@ def merge(old,new,phase):
     for key,v in new.items():
         existing=old.get(key,{})
         # Never erase successfully collected values or morning snapshots with a later failure.
-        if key in FREEZE and existing.get('phase')=='morning': continue
+        # レース前に取れた値は、レース後の値で上書きしない。前日の先取りは当日朝の値でだけ更新できる。
+        if key in FREEZE and existing.get('value') is not None and (existing.get('phase')=='morning' or (existing.get('phase')=='prefetch' and phase not in EARLY_PHASES)): continue
         if existing.get('status') in ('verified','derived') and v['status'] in ('missing','partial','local_only'): continue
         if phase=='morning' or v['status'] not in ('missing','partial') or existing.get('value') is None:
             old[key]=v

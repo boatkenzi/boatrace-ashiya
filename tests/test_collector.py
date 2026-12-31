@@ -77,6 +77,14 @@ class ReliabilityTests(unittest.TestCase):
             with self.assertRaises(ValueError): c.national_odds(None,{},'2026-12-31',1,'live',{})
         self.assertEqual(m.call_count,3)
 
+    def test_prefetch_is_frozen_against_after_race_values(self):
+        import collector as c
+        v=lambda x,ph,s='verified':{'status':s,'value':x,'phase':ph}
+        old=c.merge({'score_rate':v('前日','prefetch')},{'score_rate':v('レース後','archive')},'archive')
+        self.assertEqual(old['score_rate']['value'],'前日')
+        old=c.merge({'score_rate':v(None,'prefetch','missing')},{'score_rate':v('当日','archive')},'archive')
+        self.assertEqual(old['score_rate']['value'],'当日')
+
     def test_morning_replaces_prefetch_but_stays_frozen(self):
         import collector as c
         v=lambda x,ph:{'status':'verified','value':x,'phase':ph}

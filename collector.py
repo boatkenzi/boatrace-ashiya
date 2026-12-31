@@ -1,5 +1,5 @@
 """芦屋公式スマホ優先。未確認値は補完せず、時点と出典を保存する。"""
-import argparse, json, re, unicodedata, time
+import argparse, json, re, unicodedata, time, shutil
 from datetime import datetime, timedelta, timezone
 from itertools import permutations
 from pathlib import Path
@@ -326,7 +326,7 @@ def main():
     datetime.strptime(a.date,'%Y-%m-%d'); path=Path('data')/(a.date+'.json'); path.parent.mkdir(exist_ok=True)
     doc=json.loads(path.read_text()) if path.exists() else {'schema':1,'venue':'芦屋','venue_code':'21','date':a.date,'races':{},'not_applicable':{'tide':'プール水面のため潮位なし'}}
     with sync_playwright() as pw:
-        browser=pw.chromium.launch(headless=True); context=browser.new_context(viewport={'width':390,'height':844},locale='ja-JP',timezone_id='Asia/Tokyo');page=context.new_page();other=context.new_page()
+        browser=pw.chromium.launch(headless=True, **({'channel':'chrome'} if shutil.which('google-chrome') else {})); context=browser.new_context(viewport={'width':390,'height':844},locale='ja-JP',timezone_id='Asia/Tokyo');page=context.new_page();other=context.new_page()
         local_ready=False;url=source_url('yosou-yosou')
         try: status=meeting_status(other,a.date)
         except Exception: status='unknown'

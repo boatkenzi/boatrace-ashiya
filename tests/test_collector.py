@@ -134,6 +134,38 @@ class ExtraItemTests(unittest.TestCase):
         with self.assertRaises(ValueError): extras.extra_rates({'program':{'1':{'1':{'registration':'1'}}},'open_api':None},1,{'1':{'registration':'2'}})
 
 
+class RetryTest(unittest.TestCase):
+    def setUp(self):
+        import collector
+        self.m=collector;self.orig=collector.local_early
+        self.page=type('P',(),{'goto':lambda *a,**k:None})()
+    def tearDown(self): self.m.local_early=self.orig
+    def start(self):
+        d={}
+        self.m.field(d,'entry',{'1':'a'},'u','live');self.m.field(d,'comments','first','u','live')
+        self.m.failure(d,['ability','course_last10'],'u','live','Locator.wait_for: Timeout 12000ms exceeded.')
+        return d
+    def fake(self,names,entry={'1':'a'}):
+        def f(page,d,day,race,phase):
+            self.m.field(d,'comments','second','u',phase)
+            for n in names: self.m.field(d,n,{'1':1},'u',phase)
+            return entry
+        self.m.local_early=f
+    def test_only_timed_out_fields_replaced(self):
+        d=self.start();self.fake(['ability','course_last10'])
+        self.assertEqual(self.m.retry_early(self.page,d,'2027-01-01',3,'live'),[])
+        self.assertEqual(d['ability']['status'],'verified');self.assertEqual(d['comments']['value'],'first')
+    def test_still_missing_is_reported(self):
+        d=self.start();self.fake(['ability'])
+        self.assertEqual(self.m.retry_early(self.page,d,'2027-01-01',3,'live'),['course_last10'])
+    def test_other_roster_rejected(self):
+        d=self.start();self.fake(['ability'],{'1':'b'})
+        with self.assertRaises(ValueError): self.m.retry_early(self.page,d,'2027-01-01',3,'live')
+        self.assertEqual(d['ability']['status'],'missing')
+    def test_non_timeout_not_retried(self):
+        d={};self.m.failure(d,['ability'],'u','live','ability index missing')
+        self.assertEqual(self.m.timed_out(d),[])
+
 def api_doc(course=None):
     ks='123456'
     return {'programs':{'stadiums':{'21':{'races':{'1':{'racers':{k:{'number':4000+int(k)} for k in ks},'preview':{'racers':{k:{'course_number':int(k),'start_timing_source':'F.01' if k=='2' else '.1'+k,'exhibition_time':6.7,'tilt_adjustment':0,'parts':[]} for k in ks}}}}}}}}

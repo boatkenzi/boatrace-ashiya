@@ -198,6 +198,21 @@ def local_early(page,d,day,race,phase):
     except Exception as e: failure(d,['score_rate','qualification_scenarios'],url,phase,e)
     return entry
 
+RETRY=('ability','course_last10')
+def timed_out(d): return [n for n in RETRY if d.get(n,{}).get('status')=='missing' and 'Timeout' in (d[n].get('detail') or '')]
+
+def retry_early(page,d,day,race,phase):
+    """時間切れの項目だけ、ページを開き直して1回取り直す。ほかの項目には触らない。残った項目名を返す。"""
+    names=timed_out(d)
+    if not names: return []
+    again={}
+    page.goto(source_url('yosou-yosou'),wait_until='domcontentloaded',timeout=30000)
+    entry=local_early(page,again,day,race,phase)
+    if entry!=d['entry']['value']: raise ValueError('roster changed on retry')
+    for n in names:
+        if again.get(n,{}).get('value') is not None: d[n]=again[n]
+    return timed_out(d)
+
 def get_weather(rows):
     if len(rows)!=1 or len(rows[0])!=6: raise ValueError('weather layout')
     r=rows[0]; out=dict(zip(('weather','direction','wind','wave','air_temp','water_temp'),[cell(r,i) for i in range(6)]))
@@ -442,11 +457,18 @@ def main():
         except Exception as e: print('統計更新失敗:',str(e)[:200])
         try: src=extras.load_sources(a.date)
         except Exception as e: print('追加データ取得失敗:',str(e)[:200])
+        retries_left=2
         for race in ([a.race] if a.race else range(1,13)):
             rec=doc['races'].setdefault(str(race),{'fields':{},'attempts':[]});old=rec['fields'];new={};entry=old.get('entry',{}).get('value')
             if local_ready:
                 try: entry=local_early(page,new,a.date,race,a.phase)
                 except Exception as e: failure(new,EARLY,url,a.phase,e)
+                if entry and retries_left and timed_out(new):
+                    try: left=retry_early(page,new,a.date,race,a.phase)
+                    except Exception as e: left=timed_out(new);print(f'{race}R 取り直し失敗: {str(e)[:180]}')
+                    print(f'{race}R 取り直し:','残り '+', '.join(left) if left else '成功')
+                    # 公式がまだ載せていないときに全レースで待ち続けないよう、失敗は1回の実行で2レースまで。
+                    if left: retries_left-=1
                 if entry:
                     try: course_stats(other,new,a.date,race,a.phase,entry)
                     except Exception as e: failure(new,['course_stats'],source_url('raceinfo-racecourse',race=race),a.phase,e)

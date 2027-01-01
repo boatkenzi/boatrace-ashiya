@@ -2,7 +2,6 @@ name: 芦屋公式データ収集
 on:
   schedule:
     - cron: '0 12 * * *' # 21:00 JST 翌日分のデータ取り
-    - cron: '30 22 * * *' # 7:30 JST 当日分の朝の取り直し（能力指数・直近10走など）
     - cron: '0 8 * * *'  # 17:00 JST 当日分の集計
   workflow_dispatch:
     inputs:
@@ -54,7 +53,6 @@ jobs:
           day=''
           case "$EVENT_SCHEDULE" in
             '0 12 * * *') phase=prefetch; day=$(TZ=Asia/Tokyo date -d '6 hours ago 1 day' +%F) ;;
-            '30 22 * * *') phase=morning; day=$(TZ=Asia/Tokyo date -d '6 hours ago' +%F) ;;
             '0 8 * * *') phase=archive; day=$(TZ=Asia/Tokyo date -d '6 hours ago' +%F) ;;
           esac
           if [ -z "$INPUT_DATE" ] && [ "$phase" = prefetch ] && [ -z "$day" ]; then day=$(TZ=Asia/Tokyo date -d tomorrow +%F); fi

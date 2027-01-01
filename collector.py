@@ -4,7 +4,7 @@ from datetime import datetime, timedelta, timezone
 from itertools import permutations
 from pathlib import Path
 from urllib.parse import urlencode, urlparse, parse_qs
-import extras, stats
+import extras, scratch, stats, wind
 
 JST=timezone(timedelta(hours=9))
 BASE='https://www.boatrace-ashiya.com/sp/index.php'
@@ -14,7 +14,8 @@ COMBOS={'-'.join(x) for x in permutations('123456',3)}
 EARLY=('entry','racer_stats','motor_rate','comments','motor_history','motor_previous_evaluation','ability','meeting_results','reporter_prediction','course_last10','course_stats','score_rate','qualification_scenarios')
 LATER=('meeting_st','exhibition_st','entry_order','exhibition_time','lap_time','turn_time','straight_time','tilt','parts','exhibition_weather','start_exhibition_evaluation','odds','result','payout','race_weather')
 FREEZE={'comments','score_rate','qualification_scenarios'}
-ALL=EARLY+LATER+extras.EXTRA
+WIND=('venue_wind_stats','wind_match')  # 風と波ごとの芦屋の傾向。wind_matchは展示の風と突き合わせた結果
+ALL=EARLY+LATER+extras.EXTRA+WIND+('scratched',)
 # 出走表など朝までに出る項目だけを集めるモード。prefetchは前日の先取りで、朝の値で更新できる。
 EARLY_PHASES=('prefetch','morning')
 
@@ -426,6 +427,30 @@ def meeting_status(page, day):
     venues={q['jcd'][0] for q in dates if q.get('hd')==[day.replace('-','')] and q.get('jcd')}
     return 'held' if '21' in venues else ('not_held' if venues else 'unknown')
 
+def results_with_weather(day):
+    """競走成績を1回だけ取り、風と波も一緒に保存する。"""
+    text=stats.download('K',day)
+    try: wind.add(text,day)
+    except Exception as e: print('風と波の保存失敗:',day,str(e)[:100])
+    return text
+
+def set_wind(f, table, phase):
+    if not table: failure(f,WIND,stats.OD2,phase,'風と波の記録がない');return
+    field(f,'venue_wind_stats',table,stats.OD2,phase,detail='公式競走成績から自作集計。対象日より前の過去365日。風と波は各レースの公式記録',status='derived')
+    w=f.get('exhibition_weather') or {}
+    if not w.get('value'): failure(f,['wind_match'],stats.OD2,phase,'展示前のため未確定');return
+    try: field(f,'wind_match',wind.match(table,w['value']),stats.OD2,phase,detail='展示時の風(レース中の風ではない)に合う過去の傾向。course1_range は1コース1着率の95%区間',status='derived')
+    except (ValueError,KeyError) as e:
+        f.pop('wind_match',None);failure(f,['wind_match'],stats.OD2,phase,e)
+
+def set_scratched(f, phase):
+    source=(f.get('odds') or {}).get('source') or ''
+    try: boats,why=scratch.find(f)
+    except ValueError as e:
+        if (f.get('scratched') or {}).get('value') is None: f.pop('scratched',None);failure(f,['scratched'],source,phase,e)
+        return
+    field(f,'scratched',boats,source,phase,detail=f'根拠: {why}。空なら欠場なし',status='derived')
+
 def main():
     from playwright.sync_api import sync_playwright
     p=argparse.ArgumentParser();p.add_argument('--date',default=datetime.now(JST).date().isoformat());p.add_argument('--phase',choices=['prefetch','morning','archive','night','live'],default='live');p.add_argument('--race',type=int,choices=range(1,13));a=p.parse_args()
@@ -453,8 +478,11 @@ def main():
             print('先取り: 芦屋公式がまだ翌日分に切り替わっていないため保存しない');browser.close();return
         # 追加項目の元データは1回だけ用意する。失敗しても本体の収集は続ける。
         history=[];venue=None;src={'program':None,'fixed':{},'open_api':None}
-        try: history=stats.update(datetime.now(JST).date().isoformat());venue=stats.venue_stats(history,a.date)
+        try: history=stats.update(datetime.now(JST).date().isoformat(),fetch=results_with_weather);venue=stats.venue_stats(history,a.date)
         except Exception as e: print('統計更新失敗:',str(e)[:200])
+        breeze=None
+        try: breeze=wind.table(history,wind.load(),a.date)
+        except Exception as e: print('風の傾向の計算失敗:',str(e)[:200])
         try: src=extras.load_sources(a.date)
         except Exception as e: print('追加データ取得失敗:',str(e)[:200])
         retries_left=2
@@ -496,6 +524,7 @@ def main():
             except Exception as e: print(f'{race}R 展示の予備: {str(e)[:180]}')
             try: extras.apply(rec['fields'],race,a.phase,src,venue,history,a.date,field)
             except Exception as e: print(f'{race}R 追加項目: {str(e)[:180]}')
+            set_wind(rec['fields'],breeze,a.phase);set_scratched(rec['fields'],a.phase)
             rec['attempts'].append({'at':now(),'phase':a.phase,'statuses':{k:v['status'] for k,v in new.items()}})
             rec['missing']=[k for k in ALL if rec['fields'].get(k,{}).get('status') not in ('verified','derived','backup')]
             rec['missing_rate']=round(len(rec['missing'])/len(ALL),4)

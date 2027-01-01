@@ -47,7 +47,7 @@ class Validation(unittest.TestCase):
         self.assertEqual(fields['pit_report']['collected_at'],'08:00')
         self.assertEqual(fields['pit_report']['value'],original['value'])
         self.assertNotIn('pit_report',ALL)
-        self.assertEqual(len(ALL),35)
+        self.assertEqual(len(ALL),38)
         fields={'comments':{'status':'missing','value':None}}
         sync_pit_report(fields)
         self.assertEqual(fields['pit_report']['status'],'missing')
@@ -196,5 +196,35 @@ class BackupTests(unittest.TestCase):
         m=c.propeller_marks(rows,self.entry);self.assertEqual([k for k in m if m[k]['mark']=='新'],['3'])
         with self.assertRaises(ValueError): c.propeller_marks(rows[:5],self.entry)
 
+
+class WindTests(unittest.TestCase):
+    def test_relation_matches_official_labels(self):
+        import wind
+        self.assertEqual([wind.RELATION[k] for k in ('北西','東','南')],['追い風','向い風','右横風']);self.assertEqual(len(wind.RELATION),9)
+    def test_parse(self):
+        import wind
+        t="21KBGN\n   1R       予選　　　　                 H1800m  晴　  風  北西　 6m  波　  6cm\n  12R       優勝戦　　　                 H1200m  曇り  風  無風　 0m  波　  0cm\n21KEND"
+        self.assertEqual(wind.parse(t,'2026-12-31'),[['2026-12-31','1','晴','北西','6','6'],['2026-12-31','12','曇り','無風','0','0']])
+    def test_label_mismatch_rejected(self):
+        import wind
+        t=wind.table([['2026-12-01','21',str(i),'逃げ']+[f'{4000+c}:{c}:0.10' for c in range(1,7)] for i in range(1,13)],[['2026-12-01',str(i),'晴','北西','6','3'] for i in range(1,13)],'2027-01-01')
+        self.assertEqual(wind.match(t,{'direction':'北西(追い風)','wind':'6m'})['relation'],'追い風');self.assertEqual(wind.match(t,{'direction':'無風(無 風)','wind':'0m'})['relation'],'無風')
+        with self.assertRaises(ValueError): wind.match(t,{'direction':'北西(向い風)','wind':'6m'})
+
+class ScratchTests(unittest.TestCase):
+    def f(self,blank='',empty='',hole=None):
+        c={k:(None if set(k.split('-'))&set(empty) else 10.0) for k in COMBOS}
+        if hole: c[hole]=None
+        return {'exhibition_time':{'value':{k:None if k in blank else 6.8 for k in '123456'}},'odds':{'value':{'combinations':c}}}
+    def test_found_and_none(self):
+        import scratch
+        self.assertEqual(scratch.find(self.f('6','6'))[0],['6']);self.assertEqual(scratch.find(self.f())[0],[])
+    def test_unclear_is_not_guessed(self):
+        import scratch
+        for x in (self.f('123456'),self.f('2',''),self.f('','2'),self.f('','','1-2-3'),{}):
+            with self.assertRaises(ValueError): scratch.find(x)
+    def test_result_wins(self):
+        import scratch,collector as c
+        f=self.f('2','');f['result']={'value':{k:{'finish':'欠' if k=='2' else k} for k in '123456'}};c.set_scratched(f,'archive');self.assertEqual((f['scratched']['value'],f['scratched']['status']),(['2'],'derived'))
 
 if __name__=='__main__': unittest.main()

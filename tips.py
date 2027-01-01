@@ -49,7 +49,9 @@ def parse(raw, race, entry):
 
 def collect(page, f, day, race, phase, field, failure, early):
     entry=(f.get('entry') or {}).get('value')
-    if phase in early or phase=='night' or not entry or all((f.get(n) or {}).get('status')=='verified' for n in NAMES): return
+    if phase in early:
+        failure(f,NAMES,BASE,phase,'レース直前に出る項目');return
+    if phase=='night' or not entry or all((f.get(n) or {}).get('status')=='verified' for n in NAMES): return
     url=f"{BASE}{day.replace('-','')}/{race}"
     for n in NAMES:
         if (f.get(n) or {}).get('value') is None: f.pop(n,None)

@@ -457,7 +457,7 @@ def set_scratched(f, phase):
     field(f,'scratched',boats,source,phase,detail=f'根拠: {why}。空なら欠場なし',status='derived')
 
 DAYS='''()=>{const t=e=>e.textContent.normalize('NFKC').replace(/\\s+/g,'');let m=0,o=[];
-  for(const e of document.querySelectorAll('dt,dd')){const x=t(e),h=x.match(/^(\\d{1,2})\\/$/),v=x.match(/^(\\d{1,2})[日月火水木金土祝]/);
+  for(const e of document.querySelectorAll('dt,dd')){const x=t(e),h=e.tagName==='DT'&&x.match(/^(\\d{1,2})\\/?$/),v=x.match(/^(\\d{1,2})[日月火水木金土祝]/);
     if(h)m=+h[1];else if(v&&m)o.push([m,+v[1]]);else if(o.length)break}
   return o}'''
 
@@ -600,7 +600,7 @@ def main():
         for race in ([a.race] if a.race else range(1,13)):
             rec=doc['races'][str(race)];set_battle(doc,race,points,days,a.phase)
             rec['missing']=[k for k in ALL if rec['fields'].get(k,{}).get('status') not in ('verified','derived','backup')];rec['missing_rate']=round(len(rec['missing'])/len(ALL),4)
-            print(f'{race}R 追加分:',{k:rec['fields'][k]['status'] for k in ADDED})
+            print(f'{race}R 追加分:',{k:(rec['fields'].get(k) or {}).get('status','missing') for k in ADDED})
         tmp=path.with_suffix('.tmp');tmp.write_text(json.dumps(doc,ensure_ascii=False,indent=2));tmp.replace(path)
         browser.close()
     if not any(r.get('fields',{}).get('entry',{}).get('value') for r in doc['races'].values()):

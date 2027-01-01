@@ -48190,7 +48190,7 @@
             }
           },
           "source": "https://www1.mbrace.or.jp/od2/",
-          "collected_at": "2027-01-01T17:59:12+09:00",
+          "collected_at": "2027-01-01T18:01:30+09:00",
           "phase": "archive",
           "detail": "公式競走成績から自作集計。対象日より前の過去365日"
         },
@@ -48694,7 +48694,7 @@
             }
           },
           "source": "https://www1.mbrace.or.jp/od2/",
-          "collected_at": "2027-01-01T17:59:12+09:00",
+          "collected_at": "2027-01-01T18:01:30+09:00",
           "phase": "archive",
           "detail": "全国24場の公式競走成績から自作集計。進入コース別。対象日より前の過去365日"
         },
@@ -48775,7 +48775,7 @@
             }
           },
           "source": "https://raw.githubusercontent.com/BoatraceOpenAPI/api/gh-pages/docs/v1/",
-          "collected_at": "2027-01-01T17:59:12+09:00",
+          "collected_at": "2027-01-01T18:01:30+09:00",
           "phase": "archive",
           "detail": "公式番組表+Open API(非公式)"
         },
@@ -48783,7 +48783,7 @@
           "status": "verified",
           "value": false,
           "source": "https://www1.mbrace.or.jp/od2/",
-          "collected_at": "2027-01-01T17:59:12+09:00",
+          "collected_at": "2027-01-01T18:01:30+09:00",
           "phase": "archive",
           "detail": "公式番組表の見出し"
         },
@@ -48864,7 +48864,7 @@
             }
           },
           "source": "保存済みの各項目",
-          "collected_at": "2027-01-01T17:59:12+09:00",
+          "collected_at": "2027-01-01T18:01:30+09:00",
           "phase": "archive",
           "detail": "6艇内の順位。同じ値は同順位"
         },
@@ -48872,7 +48872,7 @@
           "status": "verified",
           "value": true,
           "source": "https://www.boatrace.jp/owpc/pc/race/beforeinfo?hd=20270101&jcd=21&rno=12",
-          "collected_at": "2027-01-01T17:58:55+09:00",
+          "collected_at": "2027-01-01T18:01:30+09:00",
           "phase": "archive",
           "detail": "全国公式の直前情報に「安定板使用」の表示があるか"
         },
@@ -48887,7 +48887,7 @@
             "6": false
           },
           "source": "https://www.boatrace.jp/owpc/pc/race/beforeinfo?hd=20270101&jcd=21&rno=12",
-          "collected_at": "2027-01-01T17:58:55+09:00",
+          "collected_at": "2027-01-01T18:01:30+09:00",
           "phase": "archive"
         },
         "exhibition_time": {
@@ -49262,7 +49262,7 @@
             }
           },
           "source": "https://www.boatrace.jp/owpc/pc/race/odds3t?hd=20270101&jcd=21&rno=12",
-          "collected_at": "2027-01-01T17:58:38+09:00",
+          "collected_at": "2027-01-01T18:01:12+09:00",
           "phase": "archive",
           "detail": "全国公式補助。取得時点を記録"
         },
@@ -49997,7 +49997,7 @@
             }
           },
           "source": "https://www1.mbrace.or.jp/od2/",
-          "collected_at": "2027-01-01T17:59:12+09:00",
+          "collected_at": "2027-01-01T18:01:30+09:00",
           "phase": "archive",
           "detail": "公式競走成績から自作集計。対象日より前の過去365日。風と波は各レースの公式記録"
         },
@@ -50033,7 +50033,7 @@
             "verdict": "全体と変わらない"
           },
           "source": "https://www1.mbrace.or.jp/od2/",
-          "collected_at": "2027-01-01T17:59:12+09:00",
+          "collected_at": "2027-01-01T18:01:30+09:00",
           "phase": "archive",
           "detail": "展示時の風(レース中の風ではない)に合う過去の傾向。course1_range は1コース1着率の95%区間"
         },
@@ -50041,7 +50041,7 @@
           "status": "derived",
           "value": [],
           "source": "https://www.boatrace.jp/owpc/pc/race/odds3t?hd=20270101&jcd=21&rno=12",
-          "collected_at": "2027-01-01T17:59:12+09:00",
+          "collected_at": "2027-01-01T18:01:30+09:00",
           "phase": "archive",
           "detail": "根拠: 結果の着順。空なら欠場なし"
         },
@@ -50093,7 +50093,7 @@
           "status": "missing",
           "value": null,
           "source": "https://www.boatrace-ashiya.com/sp/index.php?page=raceinfo-tokutenrank",
-          "collected_at": "2027-01-01T17:59:13+09:00",
+          "collected_at": "2027-01-01T18:01:31+09:00",
           "phase": "archive",
           "detail": "レース前に集めていないため計算しない"
         }
@@ -50225,6 +50225,42 @@
             "stabilizer": "verified",
             "new_propeller": "verified"
           }
+        },
+        {
+          "at": "2027-01-01T18:01:30+09:00",
+          "phase": "archive",
+          "statuses": {
+            "entry": "missing",
+            "racer_stats": "missing",
+            "motor_rate": "missing",
+            "comments": "missing",
+            "motor_history": "missing",
+            "motor_previous_evaluation": "missing",
+            "ability": "missing",
+            "meeting_results": "missing",
+            "reporter_prediction": "missing",
+            "course_last10": "missing",
+            "course_stats": "missing",
+            "score_rate": "missing",
+            "qualification_scenarios": "missing",
+            "meeting_st": "missing",
+            "exhibition_st": "missing",
+            "entry_order": "missing",
+            "exhibition_time": "missing",
+            "lap_time": "missing",
+            "turn_time": "missing",
+            "straight_time": "missing",
+            "tilt": "missing",
+            "parts": "missing",
+            "exhibition_weather": "missing",
+            "start_exhibition_evaluation": "missing",
+            "odds": "verified",
+            "result": "missing",
+            "payout": "missing",
+            "race_weather": "missing",
+            "stabilizer": "verified",
+            "new_propeller": "verified"
+          }
         }
       ],
       "missing": [
@@ -50240,5 +50276,5 @@
     "tide": "プール水面のため潮位なし"
   },
   "meeting_status": "held",
-  "updated_at": "2027-01-01T17:59:12+09:00"
+  "updated_at": "2027-01-01T18:01:30+09:00"
 }

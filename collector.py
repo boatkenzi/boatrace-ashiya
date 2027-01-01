@@ -456,10 +456,10 @@ def set_scratched(f, phase):
         return
     field(f,'scratched',boats,source,phase,detail=f'根拠: {why}。空なら欠場なし',status='derived')
 
-DAYS='''()=>{const t=e=>e.textContent.normalize('NFKC').replace(/\\s+/g,'');
-  for(const d of document.querySelectorAll('dl')){const k=[...d.children];if(!k.length||!/^\\d{1,2}\\/$/.test(t(k[0])))continue;
-    let m=0,o=[];for(const e of k){const x=t(e),h=x.match(/^(\\d{1,2})\\/$/),v=x.match(/^(\\d{1,2})/);if(h)m=+h[1];else if(v)o.push([m,+v[1]])}
-    if(o.length>1)return o}return []}'''
+DAYS='''()=>{const t=e=>e.textContent.normalize('NFKC').replace(/\\s+/g,'');let m=0,o=[];
+  for(const e of document.querySelectorAll('dt,dd')){const x=t(e),h=x.match(/^(\\d{1,2})\\/$/),v=x.match(/^(\\d{1,2})[日月火水木金土祝]/);
+    if(h)m=+h[1];else if(v&&m)o.push([m,+v[1]]);else if(o.length)break}
+  return o}'''
 
 def meeting_days(pairs, day):
     """開催日程の帯 [[月,日],…] -> 日付の一覧。年は対象日に近いほうを選ぶ"""

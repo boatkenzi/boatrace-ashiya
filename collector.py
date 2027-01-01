@@ -4,7 +4,7 @@ from datetime import datetime, timedelta, timezone
 from itertools import permutations
 from pathlib import Path
 from urllib.parse import urlencode, urlparse, parse_qs
-import extras, recent, scoring, scratch, stats, tips, wind
+import extras, form, recent, scoring, scratch, stats, tips, wind
 
 JST=timezone(timedelta(hours=9))
 BASE='https://www.boatrace-ashiya.com/sp/index.php'
@@ -15,7 +15,7 @@ EARLY=('entry','racer_stats','motor_rate','comments','motor_history','motor_prev
 LATER=('meeting_st','exhibition_st','entry_order','exhibition_time','lap_time','turn_time','straight_time','tilt','parts','exhibition_weather','start_exhibition_evaluation','odds','result','payout','race_weather')
 FREEZE={'comments'}  # 得点率早見は、公式が対象レースの直前時点で止めるので新しい値に更新する
 WIND=('venue_wind_stats','wind_match')  # 風と波ごとの芦屋の傾向。wind_matchは展示の風と突き合わせた結果
-ADDED=('recent_national','recent_local','qualification_battle','expert_prediction','pit_condition')  # 過去3節・勝負駆け・日刊スポーツの直前予想
+ADDED=('period_stats','recent_national','recent_local','qualification_battle','expert_prediction','pit_condition')  # 過去3節・勝負駆け・日刊スポーツの直前予想
 ALL=EARLY+LATER+extras.EXTRA+WIND+('scratched',)+ADDED
 RANKING='raceinfo-tokutenrank'
 # 出走表など朝までに出る項目だけを集めるモード。prefetchは前日の先取りで、朝の値で更新できる。
@@ -585,7 +585,7 @@ def main():
             except Exception as e: print(f'{race}R 展示の予備: {str(e)[:180]}')
             try: extras.apply(rec['fields'],race,a.phase,src,venue,history,a.date,field)
             except Exception as e: print(f'{race}R 追加項目: {str(e)[:180]}')
-            set_wind(rec['fields'],breeze,a.phase);set_scratched(rec['fields'],a.phase);set_recent(rec['fields'],history,days,a.phase)
+            set_wind(rec['fields'],breeze,a.phase);set_scratched(rec['fields'],a.phase);set_recent(rec['fields'],history,days,a.phase);form.apply(rec['fields'],history,a.date,'21',a.phase,field,failure)
             tips.collect(other,rec['fields'],a.date,race,a.phase,field,failure,EARLY_PHASES)
             rec['attempts'].append({'at':now(),'phase':a.phase,'statuses':{k:v['status'] for k,v in new.items()}})
             rec['missing']=[k for k in ALL if rec['fields'].get(k,{}).get('status') not in ('verified','derived','backup')]

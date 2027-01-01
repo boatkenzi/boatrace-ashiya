@@ -253,9 +253,13 @@ class Added(unittest.TestCase):
     def test_recent_sessions(self):
         import recent
         row=lambda d,v,r,f:[d,v,str(r),'逃げ',f'4001:{f}:0.10','','','','','']
-        rows=[row('2026-12-01','21',3,1),row('2026-12-03','21',2,'K'),row('2026-12-10','24',1,6),row('2026-12-11','24',1,'S'),row('2026-12-29','21',1,2)]
+        rows=[['2026-11-01','01','1','逃げ','4009:1:0.10','','','','',''],row('2026-12-01','21',3,1),row('2026-12-03','21',2,'K'),row('2026-12-10','24',1,6),row('2026-12-11','24',1,'S'),row('2026-12-29','21',1,2)]
         a,b=recent.fields(rows,{'1':self.ENTRY['1']},'2026-12-29')
         self.assertEqual(a['1'],[{'venue':'大村','period':'2026-12-10~2026-12-11','results':'6失'},{'venue':'芦屋','period':'2026-12-01~2026-12-03','results':'1欠'}]);self.assertEqual([x['venue'] for x in b['1']],['芦屋'])
+    def test_recent_drops_session_cut_by_start_of_records(self):
+        import recent
+        rows=[['2025-12-31','21','1','逃げ','4001:1:0.10','','','','',''],['2026-02-01','24','1','逃げ','4001:2:0.10','','','','','']]
+        self.assertEqual([x['venue'] for x in recent.fields(rows,{'1':self.ENTRY['1']},'2026-12-29')[0]['1']],['大村'])
     def test_battle_is_not_made_after_the_race(self):
         import collector as c
         doc={'date':'2027-01-01','races':{'1':{'fields':{'result':{'value':{'1':1}}}}}};c.set_battle(doc,1,{},[],'live');self.assertEqual(doc['races']['1']['fields']['qualification_battle']['status'],'missing')

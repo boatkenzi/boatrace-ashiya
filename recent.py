@@ -13,12 +13,14 @@ def sessions(rows, regs, start):
         for c,x in enumerate(r[4:10],1):
             g,_,rest=x.partition(':')
             if g in runs: runs[g].append((r[0],int(r[2]),r[1],MARK.get(f:=rest.split(':')[0],f)))
-    out={}
+    out={};edge=set();first=date.fromisoformat(min((r[0] for r in rows),default=start))  # 記録の始まりにかかる節は途中からなので捨てる
     for g,v in runs.items():
         s=[]
         for d,n,code,f in sorted(v):
+            if (date.fromisoformat(d)-first).days<=GAP and not s: edge.add(g)
             if s and s[-1]['code']==code and (date.fromisoformat(d)-date.fromisoformat(s[-1]['last'])).days<=GAP: s[-1]['last']=d;s[-1]['results']+=f
             else: s.append({'code':code,'first':d,'last':d,'results':f})
+        if g in edge: s=s[1:]
         out[g]=[{'venue':VENUES[x['code']],'code':x['code'],'period':x['first']+'~'+x['last'],'results':x['results']} for x in reversed(s)]
     return out
 

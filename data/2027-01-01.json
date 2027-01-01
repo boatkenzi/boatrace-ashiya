@@ -24327,9 +24327,9 @@
           "status": "missing",
           "value": null,
           "source": "https://www.boatrace-ashiya.com/sp/index.php?page=yosou-yosou",
-          "collected_at": "2026-12-31T21:53:01+09:00",
-          "phase": "prefetch",
-          "detail": "Locator.wait_for: Timeout 12000ms exceeded.\nCall log:\n  - waiting for locator(\"#js-ajaxYosouTable .nouryoku table\").first\n"
+          "collected_at": "2027-01-01T11:48:49+09:00",
+          "phase": "live",
+          "detail": "win-rate layout mismatch"
         },
         "meeting_results": {
           "status": "verified",
@@ -24742,9 +24742,9 @@
           "status": "missing",
           "value": null,
           "source": "https://www.boatrace-ashiya.com/sp/index.php?page=yosou-yosou",
-          "collected_at": "2026-12-31T21:53:16+09:00",
-          "phase": "prefetch",
-          "detail": "Locator.wait_for: Timeout 15000ms exceeded.\nCall log:\n  - waiting for locator(\"#js-ajaxYosouTable .category-waku10 table\").first\n"
+          "collected_at": "2027-01-01T11:48:49+09:00",
+          "phase": "live",
+          "detail": "win-rate layout mismatch"
         },
         "score_rate": {
           "status": "partial",
@@ -25469,8 +25469,8 @@
             ]
           },
           "source": "https://www.boatrace-ashiya.com/sp/index.php?page=raceinfo-racecourse&race=8",
-          "collected_at": "2026-12-31T21:53:18+09:00",
-          "phase": "prefetch"
+          "collected_at": "2027-01-01T11:48:50+09:00",
+          "phase": "live"
         },
         "pit_report": {
           "status": "derived",
@@ -25579,8 +25579,8 @@
             }
           },
           "source": "https://www1.mbrace.or.jp/od2/",
-          "collected_at": "2026-12-31T21:53:18+09:00",
-          "phase": "prefetch",
+          "collected_at": "2027-01-01T11:49:44+09:00",
+          "phase": "live",
           "detail": "公式競走成績から自作集計。対象日より前の過去365日"
         },
         "racer_techniques": {
@@ -26013,72 +26013,123 @@
             }
           },
           "source": "https://www1.mbrace.or.jp/od2/",
-          "collected_at": "2026-12-31T21:53:18+09:00",
-          "phase": "prefetch",
+          "collected_at": "2027-01-01T11:49:44+09:00",
+          "phase": "live",
           "detail": "全国24場の公式競走成績から自作集計。進入コース別。対象日より前の過去365日"
         },
         "extra_rates": {
-          "status": "partial",
+          "status": "verified",
           "value": {
             "1": {
               "registration": "5093",
-              "weight": 56.0,
+              "weight": 55.5,
               "motor_no": 13,
               "boat_no": 126,
-              "boat_2rate": 37.36
+              "boat_2rate": 37.36,
+              "weight_adjustment": 0,
+              "national_3rate": 28.77,
+              "local_3rate": 46.43,
+              "motor_3rate": 57.14,
+              "boat_3rate": 54.02
             },
             "2": {
               "registration": "4288",
-              "weight": 54.0,
+              "weight": 53.5,
               "motor_no": 37,
               "boat_no": 147,
-              "boat_2rate": 28.67
+              "boat_2rate": 28.67,
+              "weight_adjustment": 0,
+              "national_3rate": 66.67,
+              "local_3rate": 71.3,
+              "motor_3rate": 59.52,
+              "boat_3rate": 42.66
             },
             "3": {
               "registration": "4709",
-              "weight": 56.0,
+              "weight": 53.2,
               "motor_no": 23,
               "boat_no": 120,
-              "boat_2rate": 33.76
+              "boat_2rate": 33.76,
+              "weight_adjustment": 0,
+              "national_3rate": 57.14,
+              "local_3rate": 51.28,
+              "motor_3rate": 49.36,
+              "boat_3rate": 46.5
             },
             "4": {
               "registration": "4861",
-              "weight": 53.0,
+              "weight": 52.4,
               "motor_no": 34,
               "boat_no": 169,
-              "boat_2rate": 31.58
+              "boat_2rate": 31.58,
+              "weight_adjustment": 0,
+              "national_3rate": 56.91,
+              "local_3rate": 56.96,
+              "motor_3rate": 59.49,
+              "boat_3rate": 49.34
             },
             "5": {
               "registration": "3514",
-              "weight": 52.0,
+              "weight": 52,
               "motor_no": 12,
               "boat_no": 133,
-              "boat_2rate": 30.82
+              "boat_2rate": 30.82,
+              "weight_adjustment": 0,
+              "national_3rate": 56.83,
+              "local_3rate": 54.46,
+              "motor_3rate": 52.63,
+              "boat_3rate": 45.28
             },
             "6": {
               "registration": "5494",
-              "weight": 52.0,
+              "weight": 51.5,
               "motor_no": 59,
               "boat_no": 155,
-              "boat_2rate": 40.59
+              "boat_2rate": 40.59,
+              "weight_adjustment": 0.5,
+              "national_3rate": 6.25,
+              "local_3rate": 0,
+              "motor_3rate": 42.14,
+              "boat_3rate": 60.59
             }
           },
-          "source": "https://www1.mbrace.or.jp/od2/",
-          "collected_at": "2026-12-31T21:53:18+09:00",
-          "phase": "prefetch",
-          "detail": "公式番組表"
+          "source": "https://raw.githubusercontent.com/BoatraceOpenAPI/api/gh-pages/docs/v1/",
+          "collected_at": "2027-01-01T11:49:44+09:00",
+          "phase": "live",
+          "detail": "公式番組表+Open API(非公式)"
         },
         "course_fixed": {
           "status": "verified",
           "value": false,
           "source": "https://www1.mbrace.or.jp/od2/",
-          "collected_at": "2026-12-31T21:53:18+09:00",
-          "phase": "prefetch",
+          "collected_at": "2027-01-01T11:49:44+09:00",
+          "phase": "live",
           "detail": "公式番組表の見出し"
         },
         "field_ranks": {
           "status": "derived",
           "value": {
+            "exhibition_time": {
+              "1": 5,
+              "2": 3,
+              "3": 2,
+              "4": 1,
+              "5": 4
+            },
+            "turn_time": {
+              "1": 2,
+              "2": 3,
+              "3": 4,
+              "4": 1,
+              "5": 5
+            },
+            "straight_time": {
+              "1": 3,
+              "2": 4,
+              "3": 2,
+              "4": 1,
+              "5": 5
+            },
             "national_win": {
               "1": 5,
               "2": 1,
@@ -26121,25 +26172,499 @@
             }
           },
           "source": "保存済みの各項目",
-          "collected_at": "2026-12-31T21:53:18+09:00",
-          "phase": "prefetch",
+          "collected_at": "2027-01-01T11:49:44+09:00",
+          "phase": "live",
           "detail": "6艇内の順位。同じ値は同順位"
         },
         "stabilizer": {
-          "status": "missing",
-          "value": null,
-          "source": "",
-          "collected_at": "2026-12-31T21:53:18+09:00",
-          "phase": "prefetch",
-          "detail": "元データ未取得"
+          "status": "verified",
+          "value": true,
+          "source": "https://www.boatrace.jp/owpc/pc/race/beforeinfo?hd=20270101&jcd=21&rno=8",
+          "collected_at": "2027-01-01T11:49:44+09:00",
+          "phase": "live",
+          "detail": "全国公式の直前情報に「安定板使用」の表示があるか"
         },
         "new_propeller": {
+          "status": "verified",
+          "value": {
+            "1": false,
+            "2": false,
+            "3": false,
+            "4": false,
+            "5": false,
+            "6": false
+          },
+          "source": "https://www.boatrace.jp/owpc/pc/race/beforeinfo?hd=20270101&jcd=21&rno=8",
+          "collected_at": "2027-01-01T11:49:44+09:00",
+          "phase": "live"
+        },
+        "exhibition_time": {
+          "status": "partial",
+          "value": {
+            "1": 6.94,
+            "2": 6.89,
+            "3": 6.88,
+            "4": 6.82,
+            "5": 6.9,
+            "6": null
+          },
+          "source": "https://www.boatrace-ashiya.com/sp/index.php?page=yosou-yosou",
+          "collected_at": "2027-01-01T11:48:51+09:00",
+          "phase": "live"
+        },
+        "lap_time": {
+          "status": "partial",
+          "value": {
+            "1": null,
+            "2": null,
+            "3": null,
+            "4": null,
+            "5": null,
+            "6": null
+          },
+          "source": "https://www.boatrace-ashiya.com/sp/index.php?page=yosou-yosou",
+          "collected_at": "2027-01-01T11:48:51+09:00",
+          "phase": "live"
+        },
+        "turn_time": {
+          "status": "partial",
+          "value": {
+            "1": 8.08,
+            "2": 8.11,
+            "3": 8.22,
+            "4": 8.02,
+            "5": 8.28,
+            "6": null
+          },
+          "source": "https://www.boatrace-ashiya.com/sp/index.php?page=yosou-yosou",
+          "collected_at": "2027-01-01T11:48:51+09:00",
+          "phase": "live"
+        },
+        "straight_time": {
+          "status": "partial",
+          "value": {
+            "1": 7.86,
+            "2": 7.88,
+            "3": 7.84,
+            "4": 7.83,
+            "5": 7.91,
+            "6": null
+          },
+          "source": "https://www.boatrace-ashiya.com/sp/index.php?page=yosou-yosou",
+          "collected_at": "2027-01-01T11:48:51+09:00",
+          "phase": "live"
+        },
+        "tilt": {
+          "status": "partial",
+          "value": {
+            "1": 0.0,
+            "2": 0.0,
+            "3": 0.0,
+            "4": 0.0,
+            "5": -0.5,
+            "6": null
+          },
+          "source": "https://www.boatrace-ashiya.com/sp/index.php?page=yosou-yosou",
+          "collected_at": "2027-01-01T11:48:51+09:00",
+          "phase": "live"
+        },
+        "parts": {
+          "status": "verified",
+          "value": {
+            "1": "公式欄空白",
+            "2": "公式欄空白",
+            "3": "公式欄空白",
+            "4": "公式欄空白",
+            "5": "公式欄空白",
+            "6": "公式欄空白"
+          },
+          "source": "https://www.boatrace-ashiya.com/sp/index.php?page=yosou-yosou",
+          "collected_at": "2027-01-01T11:48:51+09:00",
+          "phase": "live"
+        },
+        "meeting_st": {
+          "status": "verified",
+          "value": {
+            "1": {
+              "average_st": 0.27
+            },
+            "2": {
+              "average_st": 0.1
+            },
+            "3": {
+              "average_st": 0.14
+            },
+            "4": {
+              "average_st": 0.14
+            },
+            "5": {
+              "average_st": 0.17
+            },
+            "6": {
+              "average_st": 0.23
+            }
+          },
+          "source": "https://www.boatrace-ashiya.com/sp/index.php?page=yosou-yosou",
+          "collected_at": "2027-01-01T11:48:51+09:00",
+          "phase": "live"
+        },
+        "entry_order": {
+          "status": "verified",
+          "value": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6"
+          ],
+          "source": "https://www.boatrace-ashiya.com/sp/index.php?page=yosou-yosou",
+          "collected_at": "2027-01-01T11:48:51+09:00",
+          "phase": "live"
+        },
+        "exhibition_st": {
+          "status": "verified",
+          "value": {
+            "1": "F.01",
+            "2": 0.04,
+            "3": 0.22,
+            "4": 0.05,
+            "5": 0.12,
+            "6": 0.15
+          },
+          "source": "https://www.boatrace-ashiya.com/sp/index.php?page=yosou-yosou",
+          "collected_at": "2027-01-01T11:48:51+09:00",
+          "phase": "live"
+        },
+        "start_exhibition_evaluation": {
+          "status": "derived",
+          "value": {
+            "order": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6"
+            ],
+            "st": {
+              "1": "F.01",
+              "2": 0.04,
+              "3": 0.22,
+              "4": 0.05,
+              "5": 0.12,
+              "6": 0.15
+            },
+            "method": "official measured data only; no invented grade"
+          },
+          "source": "https://www.boatrace-ashiya.com/sp/index.php?page=yosou-yosou",
+          "collected_at": "2027-01-01T11:48:51+09:00",
+          "phase": "live"
+        },
+        "exhibition_weather": {
+          "status": "partial",
+          "value": {
+            "weather": "晴れ",
+            "direction": "北西(追い風)",
+            "wind": "6m",
+            "wave": "6cm",
+            "air_temp": "2.4°C",
+            "water_temp": "7.3°C"
+          },
+          "source": "https://www.boatrace-ashiya.com/sp/index.php?page=yosou-yosou",
+          "collected_at": "2027-01-01T11:48:51+09:00",
+          "phase": "live",
+          "detail": "水面気象状況（11:04現在）；観測時点が対象レースの展示前と確認できない",
+          "observation_label": "水面気象状況（11:04現在）",
+          "reference_only": true
+        },
+        "result": {
           "status": "missing",
           "value": null,
-          "source": "",
-          "collected_at": "2026-12-31T21:53:18+09:00",
-          "phase": "prefetch",
-          "detail": "元データ未取得"
+          "source": "https://www.boatrace-ashiya.com/sp/index.php?page=yosou-yosou",
+          "collected_at": "2027-01-01T11:49:06+09:00",
+          "phase": "live",
+          "detail": "Locator.wait_for: Timeout 15000ms exceeded.\nCall log:\n  - waiting for locator(\"#js-ajaxYosouTable .seiseki_area table\").first\n"
+        },
+        "payout": {
+          "status": "missing",
+          "value": null,
+          "source": "https://www.boatrace-ashiya.com/sp/index.php?page=yosou-yosou",
+          "collected_at": "2027-01-01T11:49:06+09:00",
+          "phase": "live",
+          "detail": "Locator.wait_for: Timeout 15000ms exceeded.\nCall log:\n  - waiting for locator(\"#js-ajaxYosouTable .seiseki_area table\").first\n"
+        },
+        "race_weather": {
+          "status": "missing",
+          "value": null,
+          "source": "https://www.boatrace-ashiya.com/sp/index.php?page=yosou-yosou",
+          "collected_at": "2027-01-01T11:49:06+09:00",
+          "phase": "live",
+          "detail": "Locator.wait_for: Timeout 15000ms exceeded.\nCall log:\n  - waiting for locator(\"#js-ajaxYosouTable .seiseki_area table\").first\n"
+        },
+        "odds": {
+          "status": "partial",
+          "value": {
+            "type": "snapshot",
+            "combinations": {
+              "1-2-3": 14.5,
+              "2-1-3": 20.4,
+              "3-1-2": 76.9,
+              "4-1-2": 110.0,
+              "5-1-2": 185.7,
+              "6-1-2": null,
+              "1-2-4": 22.4,
+              "2-1-4": 31.0,
+              "3-1-4": 101.1,
+              "4-1-3": 177.3,
+              "5-1-3": 152.3,
+              "6-1-3": null,
+              "1-2-5": 36.3,
+              "2-1-5": 36.8,
+              "3-1-5": 89.6,
+              "4-1-5": 120.0,
+              "5-1-4": 210.3,
+              "6-1-4": null,
+              "1-2-6": null,
+              "2-1-6": null,
+              "3-1-6": null,
+              "4-1-6": null,
+              "5-1-6": null,
+              "6-1-5": null,
+              "1-3-2": 25.2,
+              "2-3-1": 21.6,
+              "3-2-1": 43.4,
+              "4-2-1": 92.4,
+              "5-2-1": 160.6,
+              "6-2-1": null,
+              "1-3-4": 37.3,
+              "2-3-4": 9.1,
+              "3-2-4": 29.5,
+              "4-2-3": 46.3,
+              "5-2-3": 82.8,
+              "6-2-3": null,
+              "1-3-5": 50.4,
+              "2-3-5": 11.8,
+              "3-2-5": 32.9,
+              "4-2-5": 58.8,
+              "5-2-4": 89.6,
+              "6-2-4": null,
+              "1-3-6": null,
+              "2-3-6": null,
+              "3-2-6": null,
+              "4-2-6": null,
+              "5-2-6": null,
+              "6-2-5": null,
+              "1-4-2": 44.5,
+              "2-4-1": 37.8,
+              "3-4-1": 165.0,
+              "4-3-1": 196.4,
+              "5-3-1": 196.4,
+              "6-3-1": null,
+              "1-4-3": 62.2,
+              "2-4-3": 12.9,
+              "3-4-2": 43.1,
+              "4-3-2": 62.5,
+              "5-3-2": 88.3,
+              "6-3-2": null,
+              "1-4-5": 57.8,
+              "2-4-5": 16.2,
+              "3-4-5": 58.1,
+              "4-3-5": 98.2,
+              "5-3-4": 129.1,
+              "6-3-4": null,
+              "1-4-6": null,
+              "2-4-6": null,
+              "3-4-6": null,
+              "4-3-6": null,
+              "5-3-6": null,
+              "6-3-5": null,
+              "1-5-2": 68.5,
+              "2-5-1": 72.9,
+              "3-5-1": 144.9,
+              "4-5-1": 109.0,
+              "5-4-1": 187.1,
+              "6-4-1": null,
+              "1-5-3": 91.4,
+              "2-5-3": 29.1,
+              "3-5-2": 63.3,
+              "4-5-2": 73.1,
+              "5-4-2": 111.5,
+              "6-4-2": null,
+              "1-5-4": 116.5,
+              "2-5-4": 37.5,
+              "3-5-4": 91.0,
+              "4-5-3": 110.0,
+              "5-4-3": 144.0,
+              "6-4-3": null,
+              "1-5-6": null,
+              "2-5-6": null,
+              "3-5-6": null,
+              "4-5-6": null,
+              "5-4-6": null,
+              "6-4-5": null,
+              "1-6-2": null,
+              "2-6-1": null,
+              "3-6-1": null,
+              "4-6-1": null,
+              "5-6-1": null,
+              "6-5-1": null,
+              "1-6-3": null,
+              "2-6-3": null,
+              "3-6-2": null,
+              "4-6-2": null,
+              "5-6-2": null,
+              "6-5-2": null,
+              "1-6-4": null,
+              "2-6-4": null,
+              "3-6-4": null,
+              "4-6-3": null,
+              "5-6-3": null,
+              "6-5-3": null,
+              "1-6-5": null,
+              "2-6-5": null,
+              "3-6-5": null,
+              "4-6-5": null,
+              "5-6-4": null,
+              "6-5-4": null
+            }
+          },
+          "source": "https://www.boatrace.jp/owpc/pc/race/odds3t?hd=20270101&jcd=21&rno=8",
+          "collected_at": "2027-01-01T11:49:27+09:00",
+          "phase": "live",
+          "detail": "全国公式補助。取得時点を記録"
+        },
+        "odds_before": {
+          "status": "partial",
+          "value": {
+            "type": "snapshot",
+            "combinations": {
+              "1-2-3": 14.5,
+              "2-1-3": 20.4,
+              "3-1-2": 76.9,
+              "4-1-2": 110.0,
+              "5-1-2": 185.7,
+              "6-1-2": null,
+              "1-2-4": 22.4,
+              "2-1-4": 31.0,
+              "3-1-4": 101.1,
+              "4-1-3": 177.3,
+              "5-1-3": 152.3,
+              "6-1-3": null,
+              "1-2-5": 36.3,
+              "2-1-5": 36.8,
+              "3-1-5": 89.6,
+              "4-1-5": 120.0,
+              "5-1-4": 210.3,
+              "6-1-4": null,
+              "1-2-6": null,
+              "2-1-6": null,
+              "3-1-6": null,
+              "4-1-6": null,
+              "5-1-6": null,
+              "6-1-5": null,
+              "1-3-2": 25.2,
+              "2-3-1": 21.6,
+              "3-2-1": 43.4,
+              "4-2-1": 92.4,
+              "5-2-1": 160.6,
+              "6-2-1": null,
+              "1-3-4": 37.3,
+              "2-3-4": 9.1,
+              "3-2-4": 29.5,
+              "4-2-3": 46.3,
+              "5-2-3": 82.8,
+              "6-2-3": null,
+              "1-3-5": 50.4,
+              "2-3-5": 11.8,
+              "3-2-5": 32.9,
+              "4-2-5": 58.8,
+              "5-2-4": 89.6,
+              "6-2-4": null,
+              "1-3-6": null,
+              "2-3-6": null,
+              "3-2-6": null,
+              "4-2-6": null,
+              "5-2-6": null,
+              "6-2-5": null,
+              "1-4-2": 44.5,
+              "2-4-1": 37.8,
+              "3-4-1": 165.0,
+              "4-3-1": 196.4,
+              "5-3-1": 196.4,
+              "6-3-1": null,
+              "1-4-3": 62.2,
+              "2-4-3": 12.9,
+              "3-4-2": 43.1,
+              "4-3-2": 62.5,
+              "5-3-2": 88.3,
+              "6-3-2": null,
+              "1-4-5": 57.8,
+              "2-4-5": 16.2,
+              "3-4-5": 58.1,
+              "4-3-5": 98.2,
+              "5-3-4": 129.1,
+              "6-3-4": null,
+              "1-4-6": null,
+              "2-4-6": null,
+              "3-4-6": null,
+              "4-3-6": null,
+              "5-3-6": null,
+              "6-3-5": null,
+              "1-5-2": 68.5,
+              "2-5-1": 72.9,
+              "3-5-1": 144.9,
+              "4-5-1": 109.0,
+              "5-4-1": 187.1,
+              "6-4-1": null,
+              "1-5-3": 91.4,
+              "2-5-3": 29.1,
+              "3-5-2": 63.3,
+              "4-5-2": 73.1,
+              "5-4-2": 111.5,
+              "6-4-2": null,
+              "1-5-4": 116.5,
+              "2-5-4": 37.5,
+              "3-5-4": 91.0,
+              "4-5-3": 110.0,
+              "5-4-3": 144.0,
+              "6-4-3": null,
+              "1-5-6": null,
+              "2-5-6": null,
+              "3-5-6": null,
+              "4-5-6": null,
+              "5-4-6": null,
+              "6-4-5": null,
+              "1-6-2": null,
+              "2-6-1": null,
+              "3-6-1": null,
+              "4-6-1": null,
+              "5-6-1": null,
+              "6-5-1": null,
+              "1-6-3": null,
+              "2-6-3": null,
+              "3-6-2": null,
+              "4-6-2": null,
+              "5-6-2": null,
+              "6-5-2": null,
+              "1-6-4": null,
+              "2-6-4": null,
+              "3-6-4": null,
+              "4-6-3": null,
+              "5-6-3": null,
+              "6-5-3": null,
+              "1-6-5": null,
+              "2-6-5": null,
+              "3-6-5": null,
+              "4-6-5": null,
+              "5-6-4": null,
+              "6-5-4": null
+            }
+          },
+          "source": "https://www.boatrace.jp/owpc/pc/race/odds3t?hd=20270101&jcd=21&rno=8",
+          "collected_at": "2027-01-01T11:49:27+09:00",
+          "phase": "live",
+          "detail": "全国公式補助。取得時点を記録"
         }
       },
       "attempts": [
@@ -26161,6 +26686,42 @@
             "qualification_scenarios": "partial",
             "course_stats": "partial"
           }
+        },
+        {
+          "at": "2027-01-01T11:49:44+09:00",
+          "phase": "live",
+          "statuses": {
+            "entry": "missing",
+            "racer_stats": "missing",
+            "motor_rate": "missing",
+            "comments": "missing",
+            "motor_history": "missing",
+            "motor_previous_evaluation": "missing",
+            "ability": "missing",
+            "meeting_results": "missing",
+            "reporter_prediction": "missing",
+            "course_last10": "missing",
+            "course_stats": "partial",
+            "score_rate": "missing",
+            "qualification_scenarios": "missing",
+            "exhibition_time": "partial",
+            "lap_time": "partial",
+            "turn_time": "partial",
+            "straight_time": "partial",
+            "tilt": "partial",
+            "parts": "verified",
+            "meeting_st": "verified",
+            "entry_order": "verified",
+            "exhibition_st": "verified",
+            "start_exhibition_evaluation": "derived",
+            "exhibition_weather": "partial",
+            "result": "missing",
+            "payout": "missing",
+            "race_weather": "missing",
+            "odds": "partial",
+            "stabilizer": "verified",
+            "new_propeller": "verified"
+          }
         }
       ],
       "missing": [
@@ -26169,26 +26730,18 @@
         "course_stats",
         "score_rate",
         "qualification_scenarios",
-        "meeting_st",
-        "exhibition_st",
-        "entry_order",
         "exhibition_time",
         "lap_time",
         "turn_time",
         "straight_time",
         "tilt",
-        "parts",
         "exhibition_weather",
-        "start_exhibition_evaluation",
         "odds",
         "result",
         "payout",
-        "race_weather",
-        "extra_rates",
-        "stabilizer",
-        "new_propeller"
+        "race_weather"
       ],
-      "missing_rate": 0.6571
+      "missing_rate": 0.4286
     },
     "9": {
       "fields": {
@@ -35080,5 +35633,5 @@
     "tide": "プール水面のため潮位なし"
   },
   "meeting_status": "held",
-  "updated_at": "2027-01-01T11:21:03+09:00"
+  "updated_at": "2027-01-01T11:49:44+09:00"
 }

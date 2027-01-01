@@ -465,7 +465,7 @@ def meeting_days(pairs, day):
     """開催日程の帯 [[月,日],…] -> 日付の一覧。年は対象日に近いほうを選ぶ"""
     t=datetime.strptime(day,'%Y-%m-%d');out=[]
     for m,d in pairs: out.append(min((datetime(y,m,d) for y in (t.year-1,t.year,t.year+1) if not (m==2 and d==29 and y%4)),key=lambda x:abs(x-t)).date().isoformat())
-    if day not in out or out!=sorted(set(out)): raise ValueError('開催日程が読めない')
+    if day not in out or out!=sorted(set(out)): raise ValueError(f'開催日程が読めない {pairs}')
     return out
 
 def ranking(page):
@@ -526,7 +526,7 @@ def main():
                 local_ready=page.locator(f'a.tab_race[data-day="{a.date.replace("-","")}"]').count()==12
                 if local_ready:
                     try: days=meeting_days(page.evaluate(DAYS),a.date)
-                    except Exception as e: print('開催日程:',str(e)[:120])
+                    except Exception as e: print('開催日程:',str(e)[:160],page.evaluate("()=>[...document.querySelectorAll('dt,dd')].slice(0,14).map(e=>e.tagName+':'+e.textContent.trim().replace(/\\s+/g,' ').slice(0,20))"))
                     # Dismiss the site's informational swipe overlay only if it is visible.
                     ok=page.get_by_text('OK',exact=True)
                     if ok.count() and ok.first.is_visible(): ok.first.click(timeout=2000)

@@ -47,7 +47,7 @@ class Validation(unittest.TestCase):
         self.assertEqual(fields['pit_report']['collected_at'],'08:00')
         self.assertEqual(fields['pit_report']['value'],original['value'])
         self.assertNotIn('pit_report',ALL)
-        self.assertEqual(len(ALL),38)
+        self.assertEqual(len(ALL),43)
         fields={'comments':{'status':'missing','value':None}}
         sync_pit_report(fields)
         self.assertEqual(fields['pit_report']['status'],'missing')
@@ -80,8 +80,8 @@ class ReliabilityTests(unittest.TestCase):
     def test_prefetch_is_frozen_against_after_race_values(self):
         import collector as c
         v=lambda x,ph,s='verified':{'status':s,'value':x,'phase':ph}
-        old=c.merge({'score_rate':v('前日','prefetch')},{'score_rate':v('レース後','archive')},'archive')
-        self.assertEqual(old['score_rate']['value'],'前日')
+        old=c.merge({'comments':v('前日','prefetch')},{'comments':v('レース後','archive')},'archive')
+        self.assertEqual(old['comments']['value'],'前日')
         old=c.merge({'score_rate':v(None,'prefetch','missing')},{'score_rate':v('当日','archive')},'archive')
         self.assertEqual(old['score_rate']['value'],'当日')
 
@@ -226,5 +226,38 @@ class ScratchTests(unittest.TestCase):
     def test_result_wins(self):
         import scratch,collector as c
         f=self.f('2','');f['result']={'value':{k:{'finish':'欠' if k=='2' else k} for k in '123456'}};c.set_scratched(f,'archive');self.assertEqual((f['scratched']['value'],f['scratched']['status']),(['2'],'derived'))
+
+class Added(unittest.TestCase):
+    ENTRY={str(i):{'registration':str(4000+i),'name':'選手'+str(i)} for i in range(1,7)}
+    def tok(self,s,wide=()):
+        out=[];x=0
+        for i,ch in enumerate(s):
+            if ch==' ': x+=20;continue
+            out.append([ch,x,x+18,0] if ch.isdigit() else [ch,0,0,0]);x+=18
+        return out
+    def test_picks(self):
+        import tips
+        self.assertEqual(tips.picks(self.tok('1-34-23456 34-1-23456')),['1-34-23456','34-1-23456']);self.assertEqual(tips.picks(self.tok('1=2-3 4-5-6')),['1=2-3','4-5-6'])
+        with self.assertRaises(ValueError): tips.picks(self.tok('1-2-34-5-6'))
+    def test_tips_refuse_other_race_or_racer(self):
+        import tips
+        rows=[{'c':['A','72',k,e['name']],'reg':e['registration']} for k,e in self.ENTRY.items()];raw={'title':'12R あしや特選','rows':rows,'tok':self.tok('1-3-4')}
+        self.assertEqual(tips.parse(raw,12,self.ENTRY),({k:'A' for k in self.ENTRY},['1-3-4']))
+        with self.assertRaises(ValueError): tips.parse(raw,11,self.ENTRY)
+        rows[0]['reg']='9999'
+        with self.assertRaises(ValueError): tips.parse(raw,12,self.ENTRY)
+    def test_meeting_days(self):
+        import collector as c
+        d=c.meeting_days([[12,29],[12,30],[12,31],[1,1],[1,2],[1,3]],'2027-01-01');self.assertEqual((d[0],d[-1]),('2026-12-29','2027-01-03'))
+        with self.assertRaises(ValueError): c.meeting_days([[12,29],[12,30]],'2027-01-01')
+    def test_recent_sessions(self):
+        import recent
+        row=lambda d,v,r,f:[d,v,str(r),'逃げ',f'4001:{f}:0.10','','','','','']
+        rows=[row('2026-12-01','21',3,1),row('2026-12-03','21',2,'K'),row('2026-12-10','24',1,6),row('2026-12-11','24',1,'S'),row('2026-12-29','21',1,2)]
+        a,b=recent.fields(rows,{'1':self.ENTRY['1']},'2026-12-29')
+        self.assertEqual(a['1'],[{'venue':'大村','period':'2026-12-10~2026-12-11','results':'6失'},{'venue':'芦屋','period':'2026-12-01~2026-12-03','results':'1欠'}]);self.assertEqual([x['venue'] for x in b['1']],['芦屋'])
+    def test_battle_is_not_made_after_the_race(self):
+        import collector as c
+        doc={'date':'2027-01-01','races':{'1':{'fields':{'result':{'value':{'1':1}}}}}};c.set_battle(doc,1,{},[],'live');self.assertEqual(doc['races']['1']['fields']['qualification_battle']['status'],'missing')
 
 if __name__=='__main__': unittest.main()

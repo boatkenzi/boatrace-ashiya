@@ -45893,7 +45893,7 @@
             }
           },
           "source": "https://www.boatrace-ashiya.com/sp/index.php?page=yosou-yosou",
-          "collected_at": "2027-01-01T17:55:21+09:00",
+          "collected_at": "2027-01-01T17:58:10+09:00",
           "phase": "archive"
         },
         "racer_stats": {
@@ -45949,7 +45949,7 @@
             }
           },
           "source": "https://www.boatrace-ashiya.com/sp/index.php?page=yosou-yosou",
-          "collected_at": "2027-01-01T17:55:21+09:00",
+          "collected_at": "2027-01-01T17:58:10+09:00",
           "phase": "archive"
         },
         "motor_rate": {
@@ -45981,7 +45981,7 @@
             }
           },
           "source": "https://www.boatrace-ashiya.com/sp/index.php?page=yosou-yosou",
-          "collected_at": "2027-01-01T17:55:21+09:00",
+          "collected_at": "2027-01-01T17:58:10+09:00",
           "phase": "archive"
         },
         "comments": {
@@ -46093,7 +46093,7 @@
             ]
           },
           "source": "https://www.boatrace-ashiya.com/sp/index.php?page=yosou-yosou",
-          "collected_at": "2027-01-01T17:55:21+09:00",
+          "collected_at": "2027-01-01T17:58:10+09:00",
           "phase": "archive"
         },
         "motor_previous_evaluation": {
@@ -46137,7 +46137,7 @@
             }
           },
           "source": "https://www.boatrace-ashiya.com/sp/index.php?page=yosou-yosou",
-          "collected_at": "2027-01-01T17:55:21+09:00",
+          "collected_at": "2027-01-01T17:58:10+09:00",
           "phase": "archive"
         },
         "ability": {
@@ -46547,7 +46547,7 @@
             }
           },
           "source": "https://www.boatrace-ashiya.com/sp/index.php?page=yosou-yosou",
-          "collected_at": "2027-01-01T17:55:21+09:00",
+          "collected_at": "2027-01-01T17:58:10+09:00",
           "phase": "archive"
         },
         "meeting_results": {
@@ -46933,7 +46933,7 @@
             ]
           },
           "source": "https://www.boatrace-ashiya.com/sp/index.php?page=yosou-yosou",
-          "collected_at": "2027-01-01T17:55:21+09:00",
+          "collected_at": "2027-01-01T17:58:10+09:00",
           "phase": "archive"
         },
         "reporter_prediction": {
@@ -46953,7 +46953,7 @@
             ]
           },
           "source": "https://www.boatrace-ashiya.com/sp/index.php?page=yosou-yosou",
-          "collected_at": "2027-01-01T17:55:21+09:00",
+          "collected_at": "2027-01-01T17:58:10+09:00",
           "phase": "archive",
           "detail": "記者予想（前日）の進入・二連単・三連単フォーカス"
         },
@@ -47316,7 +47316,7 @@
             }
           },
           "source": "https://www.boatrace-ashiya.com/sp/index.php?page=yosou-yosou",
-          "collected_at": "2027-01-01T17:55:22+09:00",
+          "collected_at": "2027-01-01T17:58:11+09:00",
           "phase": "archive"
         },
         "score_rate": {
@@ -47354,7 +47354,7 @@
             }
           },
           "source": "https://www.boatrace-ashiya.com/sp/index.php?page=yosou-yosou",
-          "collected_at": "2027-01-01T17:55:23+09:00",
+          "collected_at": "2027-01-01T17:58:12+09:00",
           "phase": "archive",
           "detail": "対象レースの直前までの得点で計算された公式の値。空欄は公式に得点率がない選手"
         },
@@ -47591,7 +47591,7 @@
             ]
           },
           "source": "https://www.boatrace-ashiya.com/sp/index.php?page=yosou-yosou",
-          "collected_at": "2027-01-01T17:55:23+09:00",
+          "collected_at": "2027-01-01T17:58:12+09:00",
           "phase": "archive",
           "detail": "対象レースの直前までの得点で計算された公式の値。空欄は公式に得点率がない選手"
         },
@@ -48080,7 +48080,7 @@
             ]
           },
           "source": "https://www.boatrace-ashiya.com/sp/index.php?page=raceinfo-racecourse&race=12",
-          "collected_at": "2027-01-01T17:55:24+09:00",
+          "collected_at": "2027-01-01T17:58:13+09:00",
           "phase": "archive"
         },
         "pit_report": {
@@ -48190,7 +48190,7 @@
             }
           },
           "source": "https://www1.mbrace.or.jp/od2/",
-          "collected_at": "2027-01-01T17:56:26+09:00",
+          "collected_at": "2027-01-01T17:59:12+09:00",
           "phase": "archive",
           "detail": "公式競走成績から自作集計。対象日より前の過去365日"
         },
@@ -48694,7 +48694,7 @@
             }
           },
           "source": "https://www1.mbrace.or.jp/od2/",
-          "collected_at": "2027-01-01T17:56:26+09:00",
+          "collected_at": "2027-01-01T17:59:12+09:00",
           "phase": "archive",
           "detail": "全国24場の公式競走成績から自作集計。進入コース別。対象日より前の過去365日"
         },
@@ -48775,7 +48775,7 @@
             }
           },
           "source": "https://raw.githubusercontent.com/BoatraceOpenAPI/api/gh-pages/docs/v1/",
-          "collected_at": "2027-01-01T17:56:26+09:00",
+          "collected_at": "2027-01-01T17:59:12+09:00",
           "phase": "archive",
           "detail": "公式番組表+Open API(非公式)"
         },
@@ -48783,7 +48783,7 @@
           "status": "verified",
           "value": false,
           "source": "https://www1.mbrace.or.jp/od2/",
-          "collected_at": "2027-01-01T17:56:26+09:00",
+          "collected_at": "2027-01-01T17:59:12+09:00",
           "phase": "archive",
           "detail": "公式番組表の見出し"
         },
@@ -48864,7 +48864,7 @@
             }
           },
           "source": "保存済みの各項目",
-          "collected_at": "2027-01-01T17:56:26+09:00",
+          "collected_at": "2027-01-01T17:59:12+09:00",
           "phase": "archive",
           "detail": "6艇内の順位。同じ値は同順位"
         },
@@ -48872,7 +48872,7 @@
           "status": "verified",
           "value": true,
           "source": "https://www.boatrace.jp/owpc/pc/race/beforeinfo?hd=20270101&jcd=21&rno=12",
-          "collected_at": "2027-01-01T17:56:05+09:00",
+          "collected_at": "2027-01-01T17:58:55+09:00",
           "phase": "archive",
           "detail": "全国公式の直前情報に「安定板使用」の表示があるか"
         },
@@ -48887,7 +48887,7 @@
             "6": false
           },
           "source": "https://www.boatrace.jp/owpc/pc/race/beforeinfo?hd=20270101&jcd=21&rno=12",
-          "collected_at": "2027-01-01T17:56:05+09:00",
+          "collected_at": "2027-01-01T17:58:55+09:00",
           "phase": "archive"
         },
         "exhibition_time": {
@@ -48901,7 +48901,7 @@
             "6": 6.85
           },
           "source": "https://www.boatrace-ashiya.com/sp/index.php?page=yosou-yosou",
-          "collected_at": "2027-01-01T17:55:25+09:00",
+          "collected_at": "2027-01-01T17:58:14+09:00",
           "phase": "archive"
         },
         "lap_time": {
@@ -48915,7 +48915,7 @@
             "6": null
           },
           "source": "https://www.boatrace-ashiya.com/sp/index.php?page=yosou-yosou",
-          "collected_at": "2027-01-01T17:55:25+09:00",
+          "collected_at": "2027-01-01T17:58:14+09:00",
           "phase": "archive"
         },
         "turn_time": {
@@ -48929,7 +48929,7 @@
             "6": 8.22
           },
           "source": "https://www.boatrace-ashiya.com/sp/index.php?page=yosou-yosou",
-          "collected_at": "2027-01-01T17:55:25+09:00",
+          "collected_at": "2027-01-01T17:58:14+09:00",
           "phase": "archive"
         },
         "straight_time": {
@@ -48943,7 +48943,7 @@
             "6": 7.69
           },
           "source": "https://www.boatrace-ashiya.com/sp/index.php?page=yosou-yosou",
-          "collected_at": "2027-01-01T17:55:25+09:00",
+          "collected_at": "2027-01-01T17:58:14+09:00",
           "phase": "archive"
         },
         "tilt": {
@@ -48957,7 +48957,7 @@
             "6": -0.5
           },
           "source": "https://www.boatrace-ashiya.com/sp/index.php?page=yosou-yosou",
-          "collected_at": "2027-01-01T17:55:25+09:00",
+          "collected_at": "2027-01-01T17:58:14+09:00",
           "phase": "archive"
         },
         "parts": {
@@ -48971,7 +48971,7 @@
             "6": "公式欄空白"
           },
           "source": "https://www.boatrace-ashiya.com/sp/index.php?page=yosou-yosou",
-          "collected_at": "2027-01-01T17:55:25+09:00",
+          "collected_at": "2027-01-01T17:58:14+09:00",
           "phase": "archive"
         },
         "meeting_st": {
@@ -48997,7 +48997,7 @@
             }
           },
           "source": "https://www.boatrace-ashiya.com/sp/index.php?page=yosou-yosou",
-          "collected_at": "2027-01-01T17:55:25+09:00",
+          "collected_at": "2027-01-01T17:58:14+09:00",
           "phase": "archive"
         },
         "entry_order": {
@@ -49011,7 +49011,7 @@
             "6"
           ],
           "source": "https://www.boatrace-ashiya.com/sp/index.php?page=yosou-yosou",
-          "collected_at": "2027-01-01T17:55:25+09:00",
+          "collected_at": "2027-01-01T17:58:14+09:00",
           "phase": "archive"
         },
         "exhibition_st": {
@@ -49025,7 +49025,7 @@
             "6": "F.01"
           },
           "source": "https://www.boatrace-ashiya.com/sp/index.php?page=yosou-yosou",
-          "collected_at": "2027-01-01T17:55:25+09:00",
+          "collected_at": "2027-01-01T17:58:14+09:00",
           "phase": "archive"
         },
         "start_exhibition_evaluation": {
@@ -49050,7 +49050,7 @@
             "method": "official measured data only; no invented grade"
           },
           "source": "https://www.boatrace-ashiya.com/sp/index.php?page=yosou-yosou",
-          "collected_at": "2027-01-01T17:55:25+09:00",
+          "collected_at": "2027-01-01T17:58:14+09:00",
           "phase": "archive"
         },
         "exhibition_weather": {
@@ -49064,7 +49064,7 @@
             "water_temp": "7.3°C"
           },
           "source": "https://www.boatrace-ashiya.com/sp/index.php?page=yosou-yosou",
-          "collected_at": "2027-01-01T17:55:25+09:00",
+          "collected_at": "2027-01-01T17:58:14+09:00",
           "phase": "archive",
           "detail": "水面気象状況（11R終了時点）；公式展示欄の直前レース時点の気象（実際の展示時刻の測定値とは区別）",
           "observation_label": "水面気象状況（11R終了時点）",
@@ -49099,10 +49099,10 @@
             }
           },
           "source": "https://www.boatrace-ashiya.com/sp/index.php?page=yosou-yosou",
-          "collected_at": "2027-01-01T17:55:26+09:00",
+          "collected_at": "2027-01-01T17:58:15+09:00",
           "phase": "archive",
           "crosscheck": "https://www.boatrace.jp/owpc/pc/race/raceresult?hd=20270101&jcd=21&rno=12",
-          "crosschecked_at": "2027-01-01T17:56:26+09:00",
+          "crosschecked_at": "2027-01-01T17:59:12+09:00",
           "detail": "全6艇の艇番・登録番号・氏名・着順・タイムを全国公式と照合"
         },
         "payout": {
@@ -49114,10 +49114,10 @@
             }
           ],
           "source": "https://www.boatrace-ashiya.com/sp/index.php?page=yosou-yosou",
-          "collected_at": "2027-01-01T17:55:26+09:00",
+          "collected_at": "2027-01-01T17:58:15+09:00",
           "phase": "archive",
           "crosscheck": "https://www.boatrace.jp/owpc/pc/race/raceresult?hd=20270101&jcd=21&rno=12",
-          "crosschecked_at": "2027-01-01T17:56:26+09:00",
+          "crosschecked_at": "2027-01-01T17:59:12+09:00",
           "detail": "全国公式の三連単組番・払戻金と一致"
         },
         "race_weather": {
@@ -49131,7 +49131,7 @@
             "water_temp": "7.3°C"
           },
           "source": "https://www.boatrace-ashiya.com/sp/index.php?page=yosou-yosou",
-          "collected_at": "2027-01-01T17:55:26+09:00",
+          "collected_at": "2027-01-01T17:58:15+09:00",
           "phase": "archive"
         },
         "odds": {
@@ -49262,7 +49262,7 @@
             }
           },
           "source": "https://www.boatrace.jp/owpc/pc/race/odds3t?hd=20270101&jcd=21&rno=12",
-          "collected_at": "2027-01-01T17:55:47+09:00",
+          "collected_at": "2027-01-01T17:58:38+09:00",
           "phase": "archive",
           "detail": "全国公式補助。取得時点を記録"
         },
@@ -49997,7 +49997,7 @@
             }
           },
           "source": "https://www1.mbrace.or.jp/od2/",
-          "collected_at": "2027-01-01T17:56:26+09:00",
+          "collected_at": "2027-01-01T17:59:12+09:00",
           "phase": "archive",
           "detail": "公式競走成績から自作集計。対象日より前の過去365日。風と波は各レースの公式記録"
         },
@@ -50033,7 +50033,7 @@
             "verdict": "全体と変わらない"
           },
           "source": "https://www1.mbrace.or.jp/od2/",
-          "collected_at": "2027-01-01T17:56:26+09:00",
+          "collected_at": "2027-01-01T17:59:12+09:00",
           "phase": "archive",
           "detail": "展示時の風(レース中の風ではない)に合う過去の傾向。course1_range は1コース1着率の95%区間"
         },
@@ -50041,7 +50041,7 @@
           "status": "derived",
           "value": [],
           "source": "https://www.boatrace.jp/owpc/pc/race/odds3t?hd=20270101&jcd=21&rno=12",
-          "collected_at": "2027-01-01T17:56:26+09:00",
+          "collected_at": "2027-01-01T17:59:12+09:00",
           "phase": "archive",
           "detail": "根拠: 結果の着順。空なら欠場なし"
         },
@@ -50093,7 +50093,7 @@
           "status": "missing",
           "value": null,
           "source": "https://www.boatrace-ashiya.com/sp/index.php?page=raceinfo-tokutenrank",
-          "collected_at": "2027-01-01T17:56:28+09:00",
+          "collected_at": "2027-01-01T17:59:13+09:00",
           "phase": "archive",
           "detail": "レース前に集めていないため計算しない"
         }
@@ -50189,6 +50189,42 @@
             "stabilizer": "verified",
             "new_propeller": "verified"
           }
+        },
+        {
+          "at": "2027-01-01T17:59:12+09:00",
+          "phase": "archive",
+          "statuses": {
+            "entry": "verified",
+            "racer_stats": "verified",
+            "motor_rate": "verified",
+            "comments": "verified",
+            "motor_history": "verified",
+            "motor_previous_evaluation": "verified",
+            "ability": "verified",
+            "meeting_results": "verified",
+            "reporter_prediction": "verified",
+            "course_last10": "verified",
+            "score_rate": "verified",
+            "qualification_scenarios": "verified",
+            "course_stats": "verified",
+            "exhibition_time": "verified",
+            "lap_time": "partial",
+            "turn_time": "verified",
+            "straight_time": "verified",
+            "tilt": "verified",
+            "parts": "verified",
+            "meeting_st": "verified",
+            "entry_order": "verified",
+            "exhibition_st": "verified",
+            "start_exhibition_evaluation": "derived",
+            "exhibition_weather": "verified",
+            "result": "verified",
+            "payout": "verified",
+            "race_weather": "verified",
+            "odds": "verified",
+            "stabilizer": "verified",
+            "new_propeller": "verified"
+          }
         }
       ],
       "missing": [
@@ -50204,5 +50240,5 @@
     "tide": "プール水面のため潮位なし"
   },
   "meeting_status": "held",
-  "updated_at": "2027-01-01T17:56:27+09:00"
+  "updated_at": "2027-01-01T17:59:12+09:00"
 }

@@ -24327,8 +24327,8 @@
           "status": "missing",
           "value": null,
           "source": "https://www.boatrace-ashiya.com/sp/index.php?page=yosou-yosou",
-          "collected_at": "2027-01-01T11:48:49+09:00",
-          "phase": "live",
+          "collected_at": "2027-01-01T16:27:29+09:00",
+          "phase": "archive",
           "detail": "win-rate layout mismatch"
         },
         "meeting_results": {
@@ -24742,8 +24742,8 @@
           "status": "missing",
           "value": null,
           "source": "https://www.boatrace-ashiya.com/sp/index.php?page=yosou-yosou",
-          "collected_at": "2027-01-01T11:48:49+09:00",
-          "phase": "live",
+          "collected_at": "2027-01-01T16:27:29+09:00",
+          "phase": "archive",
           "detail": "win-rate layout mismatch"
         },
         "score_rate": {
@@ -24990,400 +24990,400 @@
             "1": [
               {
                 "course": "1",
-                "entry_rate": 14.0,
+                "entry_rate": 13.1,
                 "average_st": 0.15,
                 "finish_rates": [
-                  50.0,
-                  16.6,
-                  12.5,
-                  4.1,
-                  8.3,
-                  4.1
+                  45.4,
+                  18.1,
+                  13.6,
+                  0.0,
+                  9.0,
+                  9.0
                 ]
               },
               {
                 "course": "2",
-                "entry_rate": 16.9,
-                "average_st": 0.17,
+                "entry_rate": 16.6,
+                "average_st": 0.18,
                 "finish_rates": [
-                  10.7,
-                  35.7,
-                  3.5,
-                  10.7,
-                  14.2,
-                  25.0
+                  14.8,
+                  29.6,
+                  3.7,
+                  11.1,
+                  14.8,
+                  25.9
                 ]
               },
               {
                 "course": "3",
-                "entry_rate": 15.7,
-                "average_st": 0.17,
+                "entry_rate": 17.2,
+                "average_st": 0.18,
                 "finish_rates": [
                   0.0,
-                  14.8,
-                  18.5,
-                  22.2,
-                  22.2,
-                  22.2
+                  13.7,
+                  17.2,
+                  20.6,
+                  20.6,
+                  27.5
                 ]
               },
               {
                 "course": "4",
-                "entry_rate": 11.1,
-                "average_st": 0.18,
+                "entry_rate": 11.3,
+                "average_st": 0.19,
                 "finish_rates": [
                   0.0,
                   10.5,
                   26.3,
-                  10.5,
+                  15.7,
                   21.0,
-                  31.5
+                  26.3
                 ]
               },
               {
                 "course": "5",
-                "entry_rate": 21.0,
-                "average_st": 0.2,
+                "entry_rate": 19.6,
+                "average_st": 0.21,
                 "finish_rates": [
-                  2.7,
-                  13.8,
-                  8.3,
-                  25.0,
-                  25.0,
-                  19.4
+                  3.2,
+                  12.9,
+                  9.6,
+                  25.8,
+                  22.5,
+                  19.3
                 ]
               },
               {
                 "course": "6",
-                "entry_rate": 21.0,
-                "average_st": 0.25,
+                "entry_rate": 22.0,
+                "average_st": 0.26,
                 "finish_rates": [
                   0.0,
-                  5.7,
-                  5.7,
-                  2.8,
-                  25.7,
-                  60.0
+                  5.5,
+                  5.5,
+                  5.5,
+                  27.7,
+                  55.5
                 ]
               }
             ],
             "2": [
               {
                 "course": "1",
-                "entry_rate": 24.3,
+                "entry_rate": 25.0,
                 "average_st": 0.12,
                 "finish_rates": [
-                  73.1,
-                  14.9,
-                  2.9,
-                  1.4,
-                  1.4,
-                  5.9
+                  74.1,
+                  12.9,
+                  3.2,
+                  1.6,
+                  1.6,
+                  6.4
                 ]
               },
               {
                 "course": "2",
-                "entry_rate": 18.9,
-                "average_st": 0.13,
+                "entry_rate": 17.7,
+                "average_st": 0.14,
                 "finish_rates": [
-                  32.6,
-                  23.0,
-                  17.3,
-                  11.5,
-                  9.6,
-                  3.8
+                  29.5,
+                  27.2,
+                  15.9,
+                  11.3,
+                  11.3,
+                  2.2
                 ]
               },
               {
                 "course": "3",
-                "entry_rate": 13.0,
-                "average_st": 0.12,
+                "entry_rate": 12.9,
+                "average_st": 0.11,
                 "finish_rates": [
-                  27.7,
-                  19.4,
-                  19.4,
                   25.0,
-                  5.5,
-                  2.7
+                  25.0,
+                  21.8,
+                  21.8,
+                  3.1,
+                  3.1
                 ]
               },
               {
                 "course": "4",
-                "entry_rate": 16.0,
+                "entry_rate": 15.7,
                 "average_st": 0.1,
                 "finish_rates": [
-                  31.8,
-                  31.8,
-                  13.6,
-                  0.0,
-                  13.6,
-                  9.0
+                  30.7,
+                  30.7,
+                  15.3,
+                  2.5,
+                  10.2,
+                  10.2
                 ]
               },
               {
                 "course": "5",
-                "entry_rate": 14.5,
+                "entry_rate": 15.3,
                 "average_st": 0.1,
                 "finish_rates": [
-                  20.0,
-                  22.5,
-                  12.5,
-                  27.5,
-                  7.5,
-                  7.5
+                  21.0,
+                  18.4,
+                  13.1,
+                  28.9,
+                  7.8,
+                  7.8
                 ]
               },
               {
                 "course": "6",
-                "entry_rate": 13.0,
+                "entry_rate": 13.3,
                 "average_st": 0.15,
                 "finish_rates": [
-                  11.4,
-                  14.2,
-                  34.2,
-                  22.8,
-                  5.7,
-                  11.4
+                  12.5,
+                  15.6,
+                  28.1,
+                  28.1,
+                  6.2,
+                  9.3
                 ]
               }
             ],
             "3": [
               {
                 "course": "1",
-                "entry_rate": 18.6,
-                "average_st": 0.15,
+                "entry_rate": 18.3,
+                "average_st": 0.14,
                 "finish_rates": [
-                  44.1,
+                  48.8,
                   25.5,
                   11.6,
                   4.6,
                   4.6,
-                  6.9
+                  2.3
                 ]
               },
               {
                 "course": "2",
-                "entry_rate": 15.5,
-                "average_st": 0.16,
+                "entry_rate": 15.7,
+                "average_st": 0.17,
                 "finish_rates": [
-                  13.8,
-                  30.5,
-                  19.4,
-                  13.8,
-                  5.5,
-                  16.6
+                  13.5,
+                  35.1,
+                  18.9,
+                  13.5,
+                  2.7,
+                  16.2
                 ]
               },
               {
                 "course": "3",
-                "entry_rate": 18.1,
+                "entry_rate": 17.0,
                 "average_st": 0.15,
                 "finish_rates": [
-                  14.2,
-                  21.4,
-                  16.6,
-                  11.9,
-                  23.8,
-                  11.9
+                  12.5,
+                  20.0,
+                  17.5,
+                  12.5,
+                  25.0,
+                  12.5
                 ]
               },
               {
                 "course": "4",
-                "entry_rate": 15.5,
+                "entry_rate": 14.0,
                 "average_st": 0.17,
                 "finish_rates": [
-                  2.7,
-                  16.6,
-                  33.3,
-                  19.4,
-                  19.4,
-                  8.3
+                  3.0,
+                  18.1,
+                  30.3,
+                  18.1,
+                  21.2,
+                  9.0
                 ]
               },
               {
                 "course": "5",
-                "entry_rate": 13.8,
+                "entry_rate": 16.1,
                 "average_st": 0.15,
                 "finish_rates": [
-                  12.5,
-                  21.8,
-                  15.6,
-                  18.7,
-                  25.0,
-                  6.2
+                  13.1,
+                  21.0,
+                  23.6,
+                  15.7,
+                  21.0,
+                  5.2
                 ]
               },
               {
                 "course": "6",
-                "entry_rate": 18.1,
+                "entry_rate": 18.7,
                 "average_st": 0.17,
                 "finish_rates": [
                   0.0,
                   0.0,
-                  26.1,
-                  28.5,
-                  19.0,
-                  26.1
+                  20.4,
+                  34.0,
+                  15.9,
+                  29.5
                 ]
               }
             ],
             "4": [
               {
                 "course": "1",
-                "entry_rate": 15.7,
+                "entry_rate": 16.0,
                 "average_st": 0.15,
                 "finish_rates": [
-                  57.1,
-                  22.8,
-                  8.5,
-                  2.8,
-                  2.8,
-                  5.7
+                  56.7,
+                  21.6,
+                  13.5,
+                  2.7,
+                  0.0,
+                  5.4
                 ]
               },
               {
                 "course": "2",
-                "entry_rate": 17.9,
-                "average_st": 0.16,
+                "entry_rate": 16.5,
+                "average_st": 0.15,
                 "finish_rates": [
-                  10.2,
-                  30.7,
-                  17.9,
-                  17.9,
-                  17.9,
-                  5.1
+                  10.8,
+                  27.0,
+                  18.9,
+                  18.9,
+                  16.2,
+                  8.1
                 ]
               },
               {
                 "course": "3",
-                "entry_rate": 16.5,
-                "average_st": 0.15,
+                "entry_rate": 17.3,
+                "average_st": 0.14,
                 "finish_rates": [
-                  13.5,
-                  21.6,
-                  35.1,
-                  10.8,
-                  5.4,
-                  13.5
+                  17.5,
+                  27.5,
+                  25.0,
+                  10.0,
+                  7.5,
+                  12.5
                 ]
               },
               {
                 "course": "4",
-                "entry_rate": 18.8,
+                "entry_rate": 19.1,
                 "average_st": 0.16,
                 "finish_rates": [
-                  7.1,
-                  21.4,
-                  23.8,
-                  21.4,
-                  16.6,
-                  7.1
+                  4.5,
+                  20.4,
+                  27.2,
+                  22.7,
+                  15.9,
+                  6.8
                 ]
               },
               {
                 "course": "5",
-                "entry_rate": 16.1,
-                "average_st": 0.16,
+                "entry_rate": 15.6,
+                "average_st": 0.15,
                 "finish_rates": [
-                  0.0,
-                  13.8,
-                  25.0,
+                  2.7,
+                  8.3,
+                  19.4,
                   36.1,
-                  16.6,
-                  5.5
+                  22.2,
+                  8.3
                 ]
               },
               {
                 "course": "6",
-                "entry_rate": 14.8,
+                "entry_rate": 15.2,
                 "average_st": 0.16,
                 "finish_rates": [
-                  0.0,
-                  6.0,
-                  24.2,
-                  21.2,
-                  21.2,
-                  27.2
+                  2.8,
+                  8.5,
+                  22.8,
+                  22.8,
+                  22.8,
+                  20.0
                 ]
               }
             ],
             "5": [
               {
                 "course": "1",
-                "entry_rate": 21.9,
-                "average_st": 0.15,
+                "entry_rate": 22.7,
+                "average_st": 0.16,
                 "finish_rates": [
-                  66.1,
-                  11.2,
-                  8.0,
-                  3.2,
-                  6.4,
-                  4.8
+                  67.6,
+                  10.7,
+                  9.2,
+                  1.5,
+                  6.1,
+                  4.6
                 ]
               },
               {
                 "course": "2",
-                "entry_rate": 14.1,
+                "entry_rate": 14.3,
                 "average_st": 0.16,
                 "finish_rates": [
-                  25.0,
-                  17.5,
-                  25.0,
-                  20.0,
-                  10.0,
-                  2.5
+                  29.2,
+                  17.0,
+                  21.9,
+                  14.6,
+                  9.7,
+                  7.3
                 ]
               },
               {
                 "course": "3",
-                "entry_rate": 17.0,
-                "average_st": 0.16,
+                "entry_rate": 16.7,
+                "average_st": 0.15,
                 "finish_rates": [
                   20.8,
-                  20.8,
+                  22.9,
                   12.5,
+                  18.7,
+                  14.5,
+                  10.4
+                ]
+              },
+              {
+                "course": "4",
+                "entry_rate": 16.7,
+                "average_st": 0.17,
+                "finish_rates": [
+                  14.5,
+                  20.8,
+                  18.7,
                   18.7,
                   14.5,
                   12.5
                 ]
               },
               {
-                "course": "4",
-                "entry_rate": 17.3,
-                "average_st": 0.17,
-                "finish_rates": [
-                  14.2,
-                  16.3,
-                  18.3,
-                  20.4,
-                  16.3,
-                  14.2
-                ]
-              },
-              {
                 "course": "5",
-                "entry_rate": 14.5,
-                "average_st": 0.19,
+                "entry_rate": 13.9,
+                "average_st": 0.18,
                 "finish_rates": [
-                  9.7,
-                  2.4,
-                  19.5,
-                  26.8,
-                  19.5,
-                  21.9
+                  12.5,
+                  5.0,
+                  20.0,
+                  27.5,
+                  12.5,
+                  22.5
                 ]
               },
               {
                 "course": "6",
-                "entry_rate": 14.8,
+                "entry_rate": 15.3,
                 "average_st": 0.18,
                 "finish_rates": [
-                  2.3,
-                  7.1,
-                  14.2,
-                  16.6,
-                  38.1,
-                  21.4
+                  2.2,
+                  6.8,
+                  18.1,
+                  15.9,
+                  34.0,
+                  22.7
                 ]
               }
             ],
@@ -25456,21 +25456,21 @@
               {
                 "course": "6",
                 "entry_rate": 100.0,
-                "average_st": 0.29,
+                "average_st": 0.22,
                 "finish_rates": [
                   0.0,
                   0.0,
-                  0.0,
-                  0.0,
-                  0.0,
-                  100.0
+                  10.0,
+                  5.0,
+                  15.0,
+                  65.0
                 ]
               }
             ]
           },
           "source": "https://www.boatrace-ashiya.com/sp/index.php?page=raceinfo-racecourse&race=8",
-          "collected_at": "2027-01-01T11:48:50+09:00",
-          "phase": "live"
+          "collected_at": "2027-01-01T16:27:30+09:00",
+          "phase": "archive"
         },
         "pit_report": {
           "status": "derived",
@@ -25579,8 +25579,8 @@
             }
           },
           "source": "https://www1.mbrace.or.jp/od2/",
-          "collected_at": "2027-01-01T11:49:44+09:00",
-          "phase": "live",
+          "collected_at": "2027-01-01T16:28:28+09:00",
+          "phase": "archive",
           "detail": "公式競走成績から自作集計。対象日より前の過去365日"
         },
         "racer_techniques": {
@@ -26013,8 +26013,8 @@
             }
           },
           "source": "https://www1.mbrace.or.jp/od2/",
-          "collected_at": "2027-01-01T11:49:44+09:00",
-          "phase": "live",
+          "collected_at": "2027-01-01T16:28:29+09:00",
+          "phase": "archive",
           "detail": "全国24場の公式競走成績から自作集計。進入コース別。対象日より前の過去365日"
         },
         "extra_rates": {
@@ -26094,16 +26094,16 @@
             }
           },
           "source": "https://raw.githubusercontent.com/BoatraceOpenAPI/api/gh-pages/docs/v1/",
-          "collected_at": "2027-01-01T11:49:44+09:00",
-          "phase": "live",
+          "collected_at": "2027-01-01T16:28:29+09:00",
+          "phase": "archive",
           "detail": "公式番組表+Open API(非公式)"
         },
         "course_fixed": {
           "status": "verified",
           "value": false,
           "source": "https://www1.mbrace.or.jp/od2/",
-          "collected_at": "2027-01-01T11:49:44+09:00",
-          "phase": "live",
+          "collected_at": "2027-01-01T16:28:29+09:00",
+          "phase": "archive",
           "detail": "公式番組表の見出し"
         },
         "field_ranks": {
@@ -26172,16 +26172,16 @@
             }
           },
           "source": "保存済みの各項目",
-          "collected_at": "2027-01-01T11:49:44+09:00",
-          "phase": "live",
+          "collected_at": "2027-01-01T16:28:29+09:00",
+          "phase": "archive",
           "detail": "6艇内の順位。同じ値は同順位"
         },
         "stabilizer": {
           "status": "verified",
           "value": true,
           "source": "https://www.boatrace.jp/owpc/pc/race/beforeinfo?hd=20270101&jcd=21&rno=8",
-          "collected_at": "2027-01-01T11:49:44+09:00",
-          "phase": "live",
+          "collected_at": "2027-01-01T16:28:10+09:00",
+          "phase": "archive",
           "detail": "全国公式の直前情報に「安定板使用」の表示があるか"
         },
         "new_propeller": {
@@ -26195,8 +26195,8 @@
             "6": false
           },
           "source": "https://www.boatrace.jp/owpc/pc/race/beforeinfo?hd=20270101&jcd=21&rno=8",
-          "collected_at": "2027-01-01T11:49:44+09:00",
-          "phase": "live"
+          "collected_at": "2027-01-01T16:28:10+09:00",
+          "phase": "archive"
         },
         "exhibition_time": {
           "status": "partial",
@@ -26209,8 +26209,8 @@
             "6": null
           },
           "source": "https://www.boatrace-ashiya.com/sp/index.php?page=yosou-yosou",
-          "collected_at": "2027-01-01T11:48:51+09:00",
-          "phase": "live"
+          "collected_at": "2027-01-01T16:27:31+09:00",
+          "phase": "archive"
         },
         "lap_time": {
           "status": "partial",
@@ -26223,8 +26223,8 @@
             "6": null
           },
           "source": "https://www.boatrace-ashiya.com/sp/index.php?page=yosou-yosou",
-          "collected_at": "2027-01-01T11:48:51+09:00",
-          "phase": "live"
+          "collected_at": "2027-01-01T16:27:31+09:00",
+          "phase": "archive"
         },
         "turn_time": {
           "status": "partial",
@@ -26237,8 +26237,8 @@
             "6": null
           },
           "source": "https://www.boatrace-ashiya.com/sp/index.php?page=yosou-yosou",
-          "collected_at": "2027-01-01T11:48:51+09:00",
-          "phase": "live"
+          "collected_at": "2027-01-01T16:27:31+09:00",
+          "phase": "archive"
         },
         "straight_time": {
           "status": "partial",
@@ -26251,8 +26251,8 @@
             "6": null
           },
           "source": "https://www.boatrace-ashiya.com/sp/index.php?page=yosou-yosou",
-          "collected_at": "2027-01-01T11:48:51+09:00",
-          "phase": "live"
+          "collected_at": "2027-01-01T16:27:31+09:00",
+          "phase": "archive"
         },
         "tilt": {
           "status": "partial",
@@ -26265,8 +26265,8 @@
             "6": null
           },
           "source": "https://www.boatrace-ashiya.com/sp/index.php?page=yosou-yosou",
-          "collected_at": "2027-01-01T11:48:51+09:00",
-          "phase": "live"
+          "collected_at": "2027-01-01T16:27:31+09:00",
+          "phase": "archive"
         },
         "parts": {
           "status": "verified",
@@ -26279,8 +26279,8 @@
             "6": "公式欄空白"
           },
           "source": "https://www.boatrace-ashiya.com/sp/index.php?page=yosou-yosou",
-          "collected_at": "2027-01-01T11:48:51+09:00",
-          "phase": "live"
+          "collected_at": "2027-01-01T16:27:31+09:00",
+          "phase": "archive"
         },
         "meeting_st": {
           "status": "verified",
@@ -26305,8 +26305,8 @@
             }
           },
           "source": "https://www.boatrace-ashiya.com/sp/index.php?page=yosou-yosou",
-          "collected_at": "2027-01-01T11:48:51+09:00",
-          "phase": "live"
+          "collected_at": "2027-01-01T16:27:31+09:00",
+          "phase": "archive"
         },
         "entry_order": {
           "status": "verified",
@@ -26319,8 +26319,8 @@
             "6"
           ],
           "source": "https://www.boatrace-ashiya.com/sp/index.php?page=yosou-yosou",
-          "collected_at": "2027-01-01T11:48:51+09:00",
-          "phase": "live"
+          "collected_at": "2027-01-01T16:27:31+09:00",
+          "phase": "archive"
         },
         "exhibition_st": {
           "status": "verified",
@@ -26333,8 +26333,8 @@
             "6": 0.15
           },
           "source": "https://www.boatrace-ashiya.com/sp/index.php?page=yosou-yosou",
-          "collected_at": "2027-01-01T11:48:51+09:00",
-          "phase": "live"
+          "collected_at": "2027-01-01T16:27:31+09:00",
+          "phase": "archive"
         },
         "start_exhibition_evaluation": {
           "status": "derived",
@@ -26358,72 +26358,112 @@
             "method": "official measured data only; no invented grade"
           },
           "source": "https://www.boatrace-ashiya.com/sp/index.php?page=yosou-yosou",
-          "collected_at": "2027-01-01T11:48:51+09:00",
-          "phase": "live"
+          "collected_at": "2027-01-01T16:27:31+09:00",
+          "phase": "archive"
         },
         "exhibition_weather": {
-          "status": "partial",
+          "status": "verified",
           "value": {
             "weather": "晴れ",
             "direction": "北西(追い風)",
             "wind": "6m",
             "wave": "6cm",
-            "air_temp": "2.4°C",
-            "water_temp": "7.3°C"
+            "air_temp": "2.5°C",
+            "water_temp": "7.2°C"
           },
           "source": "https://www.boatrace-ashiya.com/sp/index.php?page=yosou-yosou",
-          "collected_at": "2027-01-01T11:48:51+09:00",
-          "phase": "live",
-          "detail": "水面気象状況（11:04現在）；観測時点が対象レースの展示前と確認できない",
-          "observation_label": "水面気象状況（11:04現在）",
+          "collected_at": "2027-01-01T16:27:31+09:00",
+          "phase": "archive",
+          "detail": "水面気象状況（7R終了時点）；公式展示欄の直前レース時点の気象（実際の展示時刻の測定値とは区別）",
+          "observation_label": "水面気象状況（7R終了時点）",
           "reference_only": true
         },
         "result": {
-          "status": "missing",
-          "value": null,
+          "status": "verified",
+          "value": {
+            "3": {
+              "finish": "1",
+              "name_time": "岡村 将也1'12\"2"
+            },
+            "2": {
+              "finish": "2",
+              "name_time": "永田 啓二1'13\"3"
+            },
+            "5": {
+              "finish": "3",
+              "name_time": "山一 鉄也1'14\"4"
+            },
+            "4": {
+              "finish": "4",
+              "name_time": "田中 宏樹1'14\"8"
+            },
+            "1": {
+              "finish": "5",
+              "name_time": "浦野 海"
+            },
+            "6": {
+              "finish": "欠",
+              "name_time": "小林 奏"
+            }
+          },
           "source": "https://www.boatrace-ashiya.com/sp/index.php?page=yosou-yosou",
-          "collected_at": "2027-01-01T11:49:06+09:00",
-          "phase": "live",
-          "detail": "Locator.wait_for: Timeout 15000ms exceeded.\nCall log:\n  - waiting for locator(\"#js-ajaxYosouTable .seiseki_area table\").first\n"
+          "collected_at": "2027-01-01T16:27:32+09:00",
+          "phase": "archive",
+          "crosscheck": "https://www.boatrace.jp/owpc/pc/race/raceresult?hd=20270101&jcd=21&rno=8",
+          "crosschecked_at": "2027-01-01T16:28:28+09:00",
+          "detail": "全6艇の艇番・登録番号・氏名・着順・タイムを全国公式と照合"
         },
         "payout": {
-          "status": "missing",
-          "value": null,
+          "status": "verified",
+          "value": [
+            {
+              "combination": "3-2-5",
+              "yen": 4040
+            }
+          ],
           "source": "https://www.boatrace-ashiya.com/sp/index.php?page=yosou-yosou",
-          "collected_at": "2027-01-01T11:49:06+09:00",
-          "phase": "live",
-          "detail": "Locator.wait_for: Timeout 15000ms exceeded.\nCall log:\n  - waiting for locator(\"#js-ajaxYosouTable .seiseki_area table\").first\n"
+          "collected_at": "2027-01-01T16:27:32+09:00",
+          "phase": "archive",
+          "crosscheck": "https://www.boatrace.jp/owpc/pc/race/raceresult?hd=20270101&jcd=21&rno=8",
+          "crosschecked_at": "2027-01-01T16:28:28+09:00",
+          "detail": "全国公式の三連単組番・払戻金と一致"
         },
         "race_weather": {
-          "status": "missing",
-          "value": null,
+          "status": "verified",
+          "value": {
+            "weather": "晴れ",
+            "direction": "北西(追い風)",
+            "wind": "6m",
+            "wave": "6cm",
+            "air_temp": "2.8°C",
+            "water_temp": "7.3°C"
+          },
           "source": "https://www.boatrace-ashiya.com/sp/index.php?page=yosou-yosou",
-          "collected_at": "2027-01-01T11:49:06+09:00",
-          "phase": "live",
-          "detail": "Locator.wait_for: Timeout 15000ms exceeded.\nCall log:\n  - waiting for locator(\"#js-ajaxYosouTable .seiseki_area table\").first\n"
+          "collected_at": "2027-01-01T16:27:32+09:00",
+          "phase": "archive"
         },
         "odds": {
           "status": "partial",
           "value": {
-            "type": "snapshot",
+            "type": "closing",
             "combinations": {
-              "1-2-3": 14.5,
-              "2-1-3": 20.4,
-              "3-1-2": 76.9,
-              "4-1-2": 110.0,
-              "5-1-2": 185.7,
+              "1-2-3": 16.6,
+              "2-1-3": 19.0,
+              "3-1-2": 93.3,
+              "4-1-2": 86.3,
+              "5-1-2": 254.8,
               "6-1-2": null,
-              "1-2-4": 22.4,
-              "2-1-4": 31.0,
-              "3-1-4": 101.1,
-              "4-1-3": 177.3,
-              "5-1-3": 152.3,
+              "1-2-4": 17.1,
+              "2-1-4": 19.0,
+              "3-1-4": 90.1,
+              "4-1-3": 114.5,
+              "5-1-3": 348.8,
               "6-1-3": null,
-              "1-2-5": 36.3,
-              "2-1-5": 36.8,
-              "3-1-5": 89.6,
-              "4-1-5": 120.0,
-              "5-1-4": 210.3,
+              "1-2-5": 42.1,
+              "2-1-5": 35.9,
+              "3-1-5": 174.7,
+              "4-1-5": 118.1,
+              "5-1-4": 313.6,
               "6-1-4": null,
               "1-2-6": null,
               "2-1-6": null,
@@ -26431,23 +26471,23 @@
               "4-1-6": null,
               "5-1-6": null,
               "6-1-5": null,
-              "1-3-2": 25.2,
-              "2-3-1": 21.6,
-              "3-2-1": 43.4,
-              "4-2-1": 92.4,
-              "5-2-1": 160.6,
+              "1-3-2": 35.7,
+              "2-3-1": 25.4,
+              "3-2-1": 77.2,
+              "4-2-1": 58.8,
+              "5-2-1": 219.8,
               "6-2-1": null,
-              "1-3-4": 37.3,
-              "2-3-4": 9.1,
-              "3-2-4": 29.5,
-              "4-2-3": 46.3,
-              "5-2-3": 82.8,
+              "1-3-4": 41.5,
+              "2-3-4": 8.8,
+              "3-2-4": 28.8,
+              "4-2-3": 33.5,
+              "5-2-3": 129.1,
               "6-2-3": null,
-              "1-3-5": 50.4,
-              "2-3-5": 11.8,
-              "3-2-5": 32.9,
-              "4-2-5": 58.8,
-              "5-2-4": 89.6,
+              "1-3-5": 81.8,
+              "2-3-5": 12.8,
+              "3-2-5": 40.4,
+              "4-2-5": 37.8,
+              "5-2-4": 128.5,
               "6-2-4": null,
               "1-3-6": null,
               "2-3-6": null,
@@ -26455,23 +26495,23 @@
               "4-2-6": null,
               "5-2-6": null,
               "6-2-5": null,
-              "1-4-2": 44.5,
-              "2-4-1": 37.8,
-              "3-4-1": 165.0,
-              "4-3-1": 196.4,
-              "5-3-1": 196.4,
+              "1-4-2": 35.5,
+              "2-4-1": 23.8,
+              "3-4-1": 116.8,
+              "4-3-1": 136.6,
+              "5-3-1": 409.7,
               "6-3-1": null,
-              "1-4-3": 62.2,
-              "2-4-3": 12.9,
-              "3-4-2": 43.1,
-              "4-3-2": 62.5,
-              "5-3-2": 88.3,
+              "1-4-3": 50.9,
+              "2-4-3": 10.7,
+              "3-4-2": 45.7,
+              "4-3-2": 56.1,
+              "5-3-2": 195.5,
               "6-3-2": null,
-              "1-4-5": 57.8,
-              "2-4-5": 16.2,
-              "3-4-5": 58.1,
-              "4-3-5": 98.2,
-              "5-3-4": 129.1,
+              "1-4-5": 78.0,
+              "2-4-5": 13.4,
+              "3-4-5": 75.6,
+              "4-3-5": 86.3,
+              "5-3-4": 278.0,
               "6-3-4": null,
               "1-4-6": null,
               "2-4-6": null,
@@ -26479,23 +26519,23 @@
               "4-3-6": null,
               "5-3-6": null,
               "6-3-5": null,
-              "1-5-2": 68.5,
-              "2-5-1": 72.9,
-              "3-5-1": 144.9,
-              "4-5-1": 109.0,
-              "5-4-1": 187.1,
+              "1-5-2": 124.9,
+              "2-5-1": 72.7,
+              "3-5-1": 250.5,
+              "4-5-1": 99.5,
+              "5-4-1": 251.0,
               "6-4-1": null,
-              "1-5-3": 91.4,
-              "2-5-3": 29.1,
-              "3-5-2": 63.3,
-              "4-5-2": 73.1,
-              "5-4-2": 111.5,
+              "1-5-3": 179.7,
+              "2-5-3": 33.2,
+              "3-5-2": 98.2,
+              "4-5-2": 50.8,
+              "5-4-2": 131.4,
               "6-4-2": null,
-              "1-5-4": 116.5,
-              "2-5-4": 37.5,
-              "3-5-4": 91.0,
-              "4-5-3": 110.0,
-              "5-4-3": 144.0,
+              "1-5-4": 173.4,
+              "2-5-4": 36.2,
+              "3-5-4": 134.8,
+              "4-5-3": 76.4,
+              "5-4-3": 211.9,
               "6-4-3": null,
               "1-5-6": null,
               "2-5-6": null,
@@ -26530,8 +26570,8 @@
             }
           },
           "source": "https://www.boatrace.jp/owpc/pc/race/odds3t?hd=20270101&jcd=21&rno=8",
-          "collected_at": "2027-01-01T11:49:27+09:00",
-          "phase": "live",
+          "collected_at": "2027-01-01T16:27:52+09:00",
+          "phase": "archive",
           "detail": "全国公式補助。取得時点を記録"
         },
         "odds_before": {
@@ -26665,6 +26705,787 @@
           "collected_at": "2027-01-01T11:49:27+09:00",
           "phase": "live",
           "detail": "全国公式補助。取得時点を記録"
+        },
+        "venue_wind_stats": {
+          "status": "derived",
+          "value": {
+            "全体": {
+              "races": 2256,
+              "win_rates": {
+                "1": 61.9,
+                "2": 9.5,
+                "3": 11.1,
+                "4": 9.6,
+                "5": 6.3,
+                "6": 1.6
+              },
+              "course1_range": [
+                59.9,
+                63.9
+              ],
+              "techniques": {
+                "逃げ": 58.7,
+                "差し": 7.9,
+                "まくり": 14.8,
+                "まくり差し": 11.4,
+                "抜き": 6.2,
+                "恵まれ": 0.9
+              }
+            },
+            "方角:北": {
+              "races": 237,
+              "win_rates": {
+                "1": 67.5,
+                "2": 7.6,
+                "3": 8.9,
+                "4": 8.0,
+                "5": 6.3,
+                "6": 1.7
+              },
+              "course1_range": [
+                61.3,
+                73.2
+              ],
+              "techniques": {
+                "逃げ": 65.0,
+                "差し": 7.6,
+                "まくり": 11.8,
+                "まくり差し": 10.5,
+                "抜き": 3.0,
+                "恵まれ": 2.1
+              }
+            },
+            "方角:北東": {
+              "races": 195,
+              "win_rates": {
+                "1": 63.1,
+                "2": 7.7,
+                "3": 11.3,
+                "4": 9.7,
+                "5": 5.6,
+                "6": 2.6
+              },
+              "course1_range": [
+                56.1,
+                69.5
+              ],
+              "techniques": {
+                "逃げ": 60.5,
+                "差し": 5.1,
+                "まくり": 15.9,
+                "まくり差し": 12.3,
+                "抜き": 5.6,
+                "恵まれ": 0.5
+              }
+            },
+            "方角:北西": {
+              "races": 431,
+              "win_rates": {
+                "1": 61.0,
+                "2": 13.7,
+                "3": 11.6,
+                "4": 8.4,
+                "5": 4.6,
+                "6": 0.7
+              },
+              "course1_range": [
+                56.3,
+                65.5
+              ],
+              "techniques": {
+                "逃げ": 56.8,
+                "差し": 10.9,
+                "まくり": 15.5,
+                "まくり差し": 7.2,
+                "抜き": 7.7,
+                "恵まれ": 1.9
+              }
+            },
+            "方角:南": {
+              "races": 266,
+              "win_rates": {
+                "1": 65.4,
+                "2": 6.4,
+                "3": 8.3,
+                "4": 10.9,
+                "5": 7.1,
+                "6": 1.9
+              },
+              "course1_range": [
+                59.5,
+                70.9
+              ],
+              "techniques": {
+                "逃げ": 62.4,
+                "差し": 4.5,
+                "まくり": 15.0,
+                "まくり差し": 12.4,
+                "抜き": 4.9,
+                "恵まれ": 0.8
+              }
+            },
+            "方角:南東": {
+              "races": 27,
+              "win_rates": {
+                "1": 55.6,
+                "2": 7.4,
+                "3": 11.1,
+                "4": 18.5,
+                "5": 7.4,
+                "6": 0.0
+              },
+              "course1_range": [
+                37.3,
+                72.4
+              ],
+              "techniques": {
+                "逃げ": 55.6,
+                "差し": 3.7,
+                "まくり": 22.2,
+                "まくり差し": 11.1,
+                "抜き": 7.4
+              }
+            },
+            "方角:南西": {
+              "races": 166,
+              "win_rates": {
+                "1": 60.8,
+                "2": 11.4,
+                "3": 14.5,
+                "4": 9.6,
+                "5": 3.6,
+                "6": 0.0
+              },
+              "course1_range": [
+                53.3,
+                67.9
+              ],
+              "techniques": {
+                "逃げ": 56.6,
+                "差し": 10.2,
+                "まくり": 16.9,
+                "まくり差し": 9.0,
+                "抜き": 7.2
+              }
+            },
+            "方角:東": {
+              "races": 547,
+              "win_rates": {
+                "1": 59.2,
+                "2": 7.1,
+                "3": 12.2,
+                "4": 11.0,
+                "5": 8.4,
+                "6": 2.0
+              },
+              "course1_range": [
+                55.1,
+                63.3
+              ],
+              "techniques": {
+                "逃げ": 56.1,
+                "差し": 6.9,
+                "まくり": 14.8,
+                "まくり差し": 15.0,
+                "抜き": 6.8,
+                "恵まれ": 0.4
+              }
+            },
+            "方角:無風": {
+              "races": 185,
+              "win_rates": {
+                "1": 66.5,
+                "2": 7.6,
+                "3": 7.6,
+                "4": 8.1,
+                "5": 8.1,
+                "6": 2.2
+              },
+              "course1_range": [
+                59.4,
+                72.9
+              ],
+              "techniques": {
+                "逃げ": 63.2,
+                "差し": 5.4,
+                "まくり": 10.8,
+                "まくり差し": 15.1,
+                "抜き": 5.4
+              }
+            },
+            "方角:西": {
+              "races": 202,
+              "win_rates": {
+                "1": 56.4,
+                "2": 15.8,
+                "3": 13.4,
+                "4": 8.9,
+                "5": 4.0,
+                "6": 1.5
+              },
+              "course1_range": [
+                49.5,
+                63.1
+              ],
+              "techniques": {
+                "逃げ": 54.0,
+                "差し": 12.9,
+                "まくり": 16.3,
+                "まくり差し": 7.9,
+                "抜き": 7.9,
+                "恵まれ": 1.0
+              }
+            },
+            "波高:4cm以下": {
+              "races": 1978,
+              "win_rates": {
+                "1": 62.7,
+                "2": 9.3,
+                "3": 10.6,
+                "4": 9.8,
+                "5": 6.1,
+                "6": 1.5
+              },
+              "course1_range": [
+                60.6,
+                64.8
+              ],
+              "techniques": {
+                "逃げ": 59.7,
+                "差し": 7.7,
+                "まくり": 14.3,
+                "まくり差し": 11.6,
+                "抜き": 5.8,
+                "恵まれ": 1.0
+              }
+            },
+            "波高:5cm以上": {
+              "races": 278,
+              "win_rates": {
+                "1": 56.1,
+                "2": 11.5,
+                "3": 14.7,
+                "4": 8.3,
+                "5": 7.6,
+                "6": 1.8
+              },
+              "course1_range": [
+                50.2,
+                61.8
+              ],
+              "techniques": {
+                "逃げ": 52.2,
+                "差し": 9.7,
+                "まくり": 18.3,
+                "まくり差し": 10.1,
+                "抜き": 9.4,
+                "恵まれ": 0.4
+              }
+            },
+            "風向き:右横風": {
+              "races": 266,
+              "win_rates": {
+                "1": 65.4,
+                "2": 6.4,
+                "3": 8.3,
+                "4": 10.9,
+                "5": 7.1,
+                "6": 1.9
+              },
+              "course1_range": [
+                59.5,
+                70.9
+              ],
+              "techniques": {
+                "逃げ": 62.4,
+                "差し": 4.5,
+                "まくり": 15.0,
+                "まくり差し": 12.4,
+                "抜き": 4.9,
+                "恵まれ": 0.8
+              }
+            },
+            "風向き:向い風": {
+              "races": 769,
+              "win_rates": {
+                "1": 60.1,
+                "2": 7.3,
+                "3": 12.0,
+                "4": 10.9,
+                "5": 7.7,
+                "6": 2.1
+              },
+              "course1_range": [
+                56.6,
+                63.5
+              ],
+              "techniques": {
+                "逃げ": 57.2,
+                "差し": 6.4,
+                "まくり": 15.3,
+                "まくり差し": 14.2,
+                "抜き": 6.5,
+                "恵まれ": 0.4
+              }
+            },
+            "風向き:左横風": {
+              "races": 237,
+              "win_rates": {
+                "1": 67.5,
+                "2": 7.6,
+                "3": 8.9,
+                "4": 8.0,
+                "5": 6.3,
+                "6": 1.7
+              },
+              "course1_range": [
+                61.3,
+                73.2
+              ],
+              "techniques": {
+                "逃げ": 65.0,
+                "差し": 7.6,
+                "まくり": 11.8,
+                "まくり差し": 10.5,
+                "抜き": 3.0,
+                "恵まれ": 2.1
+              }
+            },
+            "風向き:無風": {
+              "races": 185,
+              "win_rates": {
+                "1": 66.5,
+                "2": 7.6,
+                "3": 7.6,
+                "4": 8.1,
+                "5": 8.1,
+                "6": 2.2
+              },
+              "course1_range": [
+                59.4,
+                72.9
+              ],
+              "techniques": {
+                "逃げ": 63.2,
+                "差し": 5.4,
+                "まくり": 10.8,
+                "まくり差し": 15.1,
+                "抜き": 5.4
+              }
+            },
+            "風向き:追い風": {
+              "races": 799,
+              "win_rates": {
+                "1": 59.8,
+                "2": 13.8,
+                "3": 12.6,
+                "4": 8.8,
+                "5": 4.3,
+                "6": 0.8
+              },
+              "course1_range": [
+                56.4,
+                63.2
+              ],
+              "techniques": {
+                "逃げ": 56.1,
+                "差し": 11.3,
+                "まくり": 16.0,
+                "まくり差し": 7.8,
+                "抜き": 7.6,
+                "恵まれ": 1.3
+              }
+            },
+            "風向きと風速:右横風 0〜2m": {
+              "races": 255,
+              "win_rates": {
+                "1": 65.9,
+                "2": 6.3,
+                "3": 8.2,
+                "4": 10.6,
+                "5": 7.5,
+                "6": 1.6
+              },
+              "course1_range": [
+                59.9,
+                71.4
+              ],
+              "techniques": {
+                "逃げ": 62.7,
+                "差し": 4.3,
+                "まくり": 14.1,
+                "まくり差し": 12.9,
+                "抜き": 5.1,
+                "恵まれ": 0.8
+              }
+            },
+            "風向きと風速:右横風 3〜4m": {
+              "races": 11,
+              "win_rates": {
+                "1": 54.5,
+                "2": 9.1,
+                "3": 9.1,
+                "4": 18.2,
+                "5": 0.0,
+                "6": 9.1
+              },
+              "course1_range": [
+                28.0,
+                78.7
+              ],
+              "techniques": {
+                "逃げ": 54.5,
+                "差し": 9.1,
+                "まくり": 36.4
+              }
+            },
+            "風向きと風速:向い風 0〜2m": {
+              "races": 323,
+              "win_rates": {
+                "1": 62.8,
+                "2": 8.7,
+                "3": 9.6,
+                "4": 10.8,
+                "5": 7.1,
+                "6": 0.9
+              },
+              "course1_range": [
+                57.5,
+                67.9
+              ],
+              "techniques": {
+                "逃げ": 60.1,
+                "差し": 7.1,
+                "まくり": 11.8,
+                "まくり差し": 13.0,
+                "抜き": 7.4,
+                "恵まれ": 0.6
+              }
+            },
+            "風向きと風速:向い風 3〜4m": {
+              "races": 320,
+              "win_rates": {
+                "1": 58.4,
+                "2": 6.2,
+                "3": 14.7,
+                "4": 11.6,
+                "5": 5.9,
+                "6": 3.1
+              },
+              "course1_range": [
+                53.0,
+                63.7
+              ],
+              "techniques": {
+                "逃げ": 55.6,
+                "差し": 5.6,
+                "まくり": 18.1,
+                "まくり差し": 15.6,
+                "抜き": 4.7,
+                "恵まれ": 0.3
+              }
+            },
+            "風向きと風速:向い風 5m以上": {
+              "races": 126,
+              "win_rates": {
+                "1": 57.1,
+                "2": 6.3,
+                "3": 11.1,
+                "4": 9.5,
+                "5": 13.5,
+                "6": 2.4
+              },
+              "course1_range": [
+                48.4,
+                65.4
+              ],
+              "techniques": {
+                "逃げ": 54.0,
+                "差し": 6.3,
+                "まくり": 17.5,
+                "まくり差し": 13.5,
+                "抜き": 8.7
+              }
+            },
+            "風向きと風速:左横風 0〜2m": {
+              "races": 111,
+              "win_rates": {
+                "1": 68.5,
+                "2": 8.1,
+                "3": 9.0,
+                "4": 9.0,
+                "5": 3.6,
+                "6": 1.8
+              },
+              "course1_range": [
+                59.3,
+                76.4
+              ],
+              "techniques": {
+                "逃げ": 67.6,
+                "差し": 9.0,
+                "まくり": 10.8,
+                "まくり差し": 8.1,
+                "抜き": 1.8,
+                "恵まれ": 2.7
+              }
+            },
+            "風向きと風速:左横風 3〜4m": {
+              "races": 107,
+              "win_rates": {
+                "1": 66.4,
+                "2": 7.5,
+                "3": 9.3,
+                "4": 5.6,
+                "5": 10.3,
+                "6": 0.9
+              },
+              "course1_range": [
+                57.0,
+                74.6
+              ],
+              "techniques": {
+                "逃げ": 62.6,
+                "差し": 6.5,
+                "まくり": 13.1,
+                "まくり差し": 13.1,
+                "抜き": 2.8,
+                "恵まれ": 1.9
+              }
+            },
+            "風向きと風速:左横風 5m以上": {
+              "races": 19,
+              "win_rates": {
+                "1": 68.4,
+                "2": 5.3,
+                "3": 5.3,
+                "4": 15.8,
+                "5": 0.0,
+                "6": 5.3
+              },
+              "course1_range": [
+                46.0,
+                84.6
+              ],
+              "techniques": {
+                "逃げ": 63.2,
+                "差し": 5.3,
+                "まくり": 10.5,
+                "まくり差し": 10.5,
+                "抜き": 10.5
+              }
+            },
+            "風向きと風速:無風 0〜2m": {
+              "races": 185,
+              "win_rates": {
+                "1": 66.5,
+                "2": 7.6,
+                "3": 7.6,
+                "4": 8.1,
+                "5": 8.1,
+                "6": 2.2
+              },
+              "course1_range": [
+                59.4,
+                72.9
+              ],
+              "techniques": {
+                "逃げ": 63.2,
+                "差し": 5.4,
+                "まくり": 10.8,
+                "まくり差し": 15.1,
+                "抜き": 5.4
+              }
+            },
+            "風向きと風速:追い風 0〜2m": {
+              "races": 269,
+              "win_rates": {
+                "1": 63.6,
+                "2": 12.6,
+                "3": 9.3,
+                "4": 8.9,
+                "5": 4.8,
+                "6": 0.7
+              },
+              "course1_range": [
+                57.7,
+                69.1
+              ],
+              "techniques": {
+                "逃げ": 61.0,
+                "差し": 8.2,
+                "まくり": 13.8,
+                "まくり差し": 9.3,
+                "抜き": 6.7,
+                "恵まれ": 1.1
+              }
+            },
+            "風向きと風速:追い風 3〜4m": {
+              "races": 397,
+              "win_rates": {
+                "1": 59.4,
+                "2": 13.4,
+                "3": 12.6,
+                "4": 9.6,
+                "5": 4.3,
+                "6": 0.8
+              },
+              "course1_range": [
+                54.5,
+                64.2
+              ],
+              "techniques": {
+                "逃げ": 55.2,
+                "差し": 12.6,
+                "まくり": 16.1,
+                "まくり差し": 7.1,
+                "抜き": 7.6,
+                "恵まれ": 1.5
+              }
+            },
+            "風向きと風速:追い風 5m以上": {
+              "races": 133,
+              "win_rates": {
+                "1": 53.4,
+                "2": 17.3,
+                "3": 19.5,
+                "4": 6.0,
+                "5": 3.0,
+                "6": 0.8
+              },
+              "course1_range": [
+                44.9,
+                61.6
+              ],
+              "techniques": {
+                "逃げ": 48.9,
+                "差し": 13.5,
+                "まくり": 20.3,
+                "まくり差し": 6.8,
+                "抜き": 9.8,
+                "恵まれ": 0.8
+              }
+            },
+            "風速:0〜2m": {
+              "races": 1143,
+              "win_rates": {
+                "1": 64.8,
+                "2": 8.8,
+                "3": 8.8,
+                "4": 9.7,
+                "5": 6.5,
+                "6": 1.3
+              },
+              "course1_range": [
+                62.0,
+                67.5
+              ],
+              "techniques": {
+                "逃げ": 62.1,
+                "差し": 6.6,
+                "まくり": 12.5,
+                "まくり差し": 12.0,
+                "抜き": 5.9,
+                "恵まれ": 0.9
+              }
+            },
+            "風速:3〜4m": {
+              "races": 835,
+              "win_rates": {
+                "1": 59.9,
+                "2": 9.8,
+                "3": 12.9,
+                "4": 9.9,
+                "5": 5.6,
+                "6": 1.8
+              },
+              "course1_range": [
+                56.5,
+                63.2
+              ],
+              "techniques": {
+                "逃げ": 56.3,
+                "差し": 9.1,
+                "まくり": 16.8,
+                "まくり差し": 11.0,
+                "抜き": 5.7,
+                "恵まれ": 1.1
+              }
+            },
+            "風速:5m以上": {
+              "races": 278,
+              "win_rates": {
+                "1": 56.1,
+                "2": 11.5,
+                "3": 14.7,
+                "4": 8.3,
+                "5": 7.6,
+                "6": 1.8
+              },
+              "course1_range": [
+                50.2,
+                61.8
+              ],
+              "techniques": {
+                "逃げ": 52.2,
+                "差し": 9.7,
+                "まくり": 18.3,
+                "まくり差し": 10.1,
+                "抜き": 9.4,
+                "恵まれ": 0.4
+              }
+            }
+          },
+          "source": "https://www1.mbrace.or.jp/od2/",
+          "collected_at": "2027-01-01T16:28:29+09:00",
+          "phase": "archive",
+          "detail": "公式競走成績から自作集計。対象日より前の過去365日。風と波は各レースの公式記録"
+        },
+        "wind_match": {
+          "status": "derived",
+          "value": {
+            "wind": "北西 6m",
+            "relation": "追い風",
+            "condition": "風向き:追い風",
+            "races": 799,
+            "win_rates": {
+              "1": 59.8,
+              "2": 13.8,
+              "3": 12.6,
+              "4": 8.8,
+              "5": 4.3,
+              "6": 0.8
+            },
+            "course1_range": [
+              56.4,
+              63.2
+            ],
+            "techniques": {
+              "逃げ": 56.1,
+              "差し": 11.3,
+              "まくり": 16.0,
+              "まくり差し": 7.8,
+              "抜き": 7.6,
+              "恵まれ": 1.3
+            },
+            "course1_overall": 61.9,
+            "course1_difference": -2.1,
+            "verdict": "全体と変わらない"
+          },
+          "source": "https://www1.mbrace.or.jp/od2/",
+          "collected_at": "2027-01-01T16:28:29+09:00",
+          "phase": "archive",
+          "detail": "展示時の風(レース中の風ではない)に合う過去の傾向。course1_range は1コース1着率の95%区間"
+        },
+        "scratched": {
+          "status": "derived",
+          "value": [
+            "6"
+          ],
+          "source": "https://www.boatrace.jp/owpc/pc/race/odds3t?hd=20270101&jcd=21&rno=8",
+          "collected_at": "2027-01-01T16:28:29+09:00",
+          "phase": "archive",
+          "detail": "根拠: 結果の着順。空なら欠場なし"
         }
       },
       "attempts": [
@@ -26722,6 +27543,42 @@
             "stabilizer": "verified",
             "new_propeller": "verified"
           }
+        },
+        {
+          "at": "2027-01-01T16:28:29+09:00",
+          "phase": "archive",
+          "statuses": {
+            "entry": "missing",
+            "racer_stats": "missing",
+            "motor_rate": "missing",
+            "comments": "missing",
+            "motor_history": "missing",
+            "motor_previous_evaluation": "missing",
+            "ability": "missing",
+            "meeting_results": "missing",
+            "reporter_prediction": "missing",
+            "course_last10": "missing",
+            "course_stats": "partial",
+            "score_rate": "missing",
+            "qualification_scenarios": "missing",
+            "exhibition_time": "partial",
+            "lap_time": "partial",
+            "turn_time": "partial",
+            "straight_time": "partial",
+            "tilt": "partial",
+            "parts": "verified",
+            "meeting_st": "verified",
+            "entry_order": "verified",
+            "exhibition_st": "verified",
+            "start_exhibition_evaluation": "derived",
+            "exhibition_weather": "verified",
+            "result": "verified",
+            "payout": "verified",
+            "race_weather": "verified",
+            "odds": "partial",
+            "stabilizer": "verified",
+            "new_propeller": "verified"
+          }
         }
       ],
       "missing": [
@@ -26735,13 +27592,9 @@
         "turn_time",
         "straight_time",
         "tilt",
-        "exhibition_weather",
-        "odds",
-        "result",
-        "payout",
-        "race_weather"
+        "odds"
       ],
-      "missing_rate": 0.4286
+      "missing_rate": 0.2895
     },
     "9": {
       "fields": {
@@ -37421,5 +38274,5 @@
     "tide": "プール水面のため潮位なし"
   },
   "meeting_status": "held",
-  "updated_at": "2027-01-01T12:56:10+09:00"
+  "updated_at": "2027-01-01T16:28:29+09:00"
 }

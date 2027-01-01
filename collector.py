@@ -502,7 +502,9 @@ def set_recent(f, history, days, phase):
     try:
         if not entry or not history or not days: raise ValueError('出走表・競走成績・開催日程のどれかが未取得')
         a,b=recent.fields(history,entry,days[0])
-    except Exception as e: failure(f,names,stats.OD2,phase,e);return
+    except Exception as e:
+        for n in names: f.pop(n,None)
+        failure(f,names,stats.OD2,phase,e);return
     note='公式競走成績から自作集計。今節より前、記録のある約1年分。失は転覆・落水・妨害など'
     field(f,'recent_national',a,stats.OD2,phase,detail='全国の過去3節。'+note,status='derived');field(f,'recent_local',b,stats.OD2,phase,detail='芦屋の過去3節。'+note,status='derived')
 
@@ -533,6 +535,8 @@ def main():
             except Exception as e: print('local init:',str(e)[:200])
         if a.phase=='prefetch' and not local_ready:
             print('先取り: 芦屋公式がまだ翌日分に切り替わっていないため保存しない');browser.close();return
+        if days: doc['meeting_days']=days
+        else: days=doc.get('meeting_days') or []
         # 追加項目の元データは1回だけ用意する。失敗しても本体の収集は続ける。
         history=[];venue=None;src={'program':None,'fixed':{},'open_api':None}
         try: history=stats.update(datetime.now(JST).date().isoformat(),fetch=results_with_weather);venue=stats.venue_stats(history,a.date)

@@ -13,10 +13,19 @@ LANES=set(str(i) for i in range(1,7))
 COMBOS={'-'.join(x) for x in permutations('123456',3)}
 EARLY=('entry','racer_stats','motor_rate','comments','motor_history','motor_previous_evaluation','ability','meeting_results','reporter_prediction','course_last10','course_stats','score_rate','qualification_scenarios')
 LATER=('meeting_st','exhibition_st','entry_order','exhibition_time','lap_time','turn_time','straight_time','tilt','parts','exhibition_weather','start_exhibition_evaluation','odds','result','payout','race_weather')
-FREEZE={'comments'}  # 得点率早見は、公式が対象レースの直前時点で止めるので新しい値に更新する
+FREEZE={'comments','leg_evaluation'}  # 得点率早見は、公式が対象レースの直前時点で止めるので新しい値に更新する。leg_evaluationは大村に準じて凍結
 WIND=('venue_wind_stats','wind_match')  # 風と波ごとの芦屋の傾向。wind_matchは展示の風と突き合わせた結果
 ADDED=('period_stats','recent_national','recent_local','qualification_battle','expert_prediction','pit_condition')  # 過去3節・勝負駆け・日刊スポーツの直前予想
-ALL=EARLY+LATER+extras.EXTRA+WIND+('scratched',)+ADDED
+# 大村にあって芦屋になかった項目。項目の顔ぶれをそろえるためALLに入れる
+VENUE_EARLY=('pre_inspection_time','leg_evaluation')
+VENUE_LATER=('exhibition_rating','latest_comments')
+ALL=EARLY+LATER+extras.EXTRA+WIND+('scratched',)+ADDED+VENUE_EARLY+VENUE_LATER
+# 芦屋公式に欄がなく取れない項目。推測で埋めず、missingのまま理由を記録する(2027-01-02実測)
+UNAVAILABLE={
+ 'leg_evaluation':('yosou-yosou','芦屋公式に足の評価(出足・伸び足・回り足)とモーター評価の欄がない。出走表のモーター・選手コメント表、直前情報、日刊スポーツ直前予想を確認した(2027-01-02実測)'),
+ 'exhibition_rating':('yosou-yosou','芦屋公式の直前情報表に展示評価列がない(展示タイム・一周・まわり足・直線のみ)。日刊スポーツの直前気配(A〜E)はpit_conditionとして収集する(2027-01-02実測)'),
+ 'latest_comments':('raceinfo-racer_comment','芦屋公式の選手コメントは前日のもののみで当日コメント欄がない。選手コメントページに「コメントは前日のものになります」と明記されている(2027-01-02実測)'),
+}
 RANKING='raceinfo-tokutenrank'
 # 出走表など朝までに出る項目だけを集めるモード。prefetchは前日の先取りで、朝の値で更新できる。
 EARLY_PHASES=('prefetch','morning')
@@ -158,14 +167,15 @@ def reporter_blocks(blocks):
     if not values or any(v!=values[0] for v in values): raise ValueError('reporter section missing or inconsistent copies')
     return values[0]
 
-def local_early(page,d,day,race,phase):
+def local_early(page,d,day,race,phase,pre=None,pre_error=''):
     url=source_url('yosou-yosou')
     pick(page,day,race,'syussou',ROOT+'.syussou1 table')
     entry,stats=parse_entry(page)
     field(d,'entry',entry,url,phase);field(d,'racer_stats',stats,url,phase)
     if any(v is None for row in stats.values() for k,v in row.items() if k!='f_l'): d['racer_stats']['status']='partial'
+    motors={}
     try:
-        motors={};comments={}
+        comments={}
         for k,g in grouped(table_rows(page,ROOT+'.syussou2 table')).items():
             a,b=g
             if compact(a[2]['reg'])!=entry[k]['registration']: raise ValueError('motor roster mismatch')
@@ -173,6 +183,10 @@ def local_early(page,d,day,race,phase):
         field(d,'motor_rate',motors,url,phase,status='verified' if all(all(v is not None for v in x.values()) for x in motors.values()) else 'partial')
         field(d,'comments',comments,url,phase,status='verified' if all(v not in ('','-','--') for v in comments.values()) else 'partial')
     except Exception as e: failure(d,['motor_rate','comments'],url,phase,e)
+    try:
+        v=pre_for_entry(pre,entry,motors,pre_error)
+        field(d,'pre_inspection_time',v,source_url('raceinfo-timerank'),phase,detail='モーター抽選結果・前検タイムランキング。登録番号・選手名・モーター番号を出走表と照合',status='verified' if all(x['time'] is not None for x in v.values()) else 'partial')
+    except Exception as e: failure(d,['pre_inspection_time'],source_url('raceinfo-timerank'),phase,e)
     for name,selector,parser in [('motor_history','.motor_history1 table',lambda rows:{k:[[c['text'] for c in x] for x in g] for k,g in grouped(rows).items()}),('motor_previous_evaluation','.motor_history2 table',lambda rows:{k:{'grade':cell(g[0],1),'previous_racer':cell(g[0],2),'previous_results':cell(g[0],3),'evaluation':cell(g[1],0)} for k,g in grouped(rows).items()}),('ability','.nouryoku table',ability_rows),('meeting_results','.setsukan table',lambda rows:{k:[[c['text'] for c in x] for x in g] for k,g in grouped(rows).items()})]:
         try:
             value=parser(table_rows(page,ROOT+selector)); field(d,name,value,url,phase)
@@ -207,13 +221,13 @@ def local_early(page,d,day,race,phase):
 RETRY=('ability','course_last10')
 def timed_out(d): return [n for n in RETRY if d.get(n,{}).get('status')=='missing' and 'Timeout' in (d[n].get('detail') or '')]
 
-def retry_early(page,d,day,race,phase):
+def retry_early(page,d,day,race,phase,pre=None,pre_error=''):
     """時間切れの項目だけ、ページを開き直して1回取り直す。ほかの項目には触らない。残った項目名を返す。"""
     names=timed_out(d)
     if not names: return []
     again={}
     page.goto(source_url('yosou-yosou'),wait_until='domcontentloaded',timeout=30000)
-    entry=local_early(page,again,day,race,phase)
+    entry=local_early(page,again,day,race,phase,pre,pre_error)
     if entry!=d['entry']['value']: raise ValueError('roster changed on retry')
     for n in names:
         if again.get(n,{}).get('value') is not None: d[n]=again[n]
@@ -479,6 +493,43 @@ def ranking(page):
     if len(out)<18: raise ValueError('得点率ランキングが読めない')
     return out
 
+def pre_inspection_rows(rows, pairs, day):
+    """モーター抽選結果・前検タイムランキングの行 -> {登録番号: 値}。表示中の開催期間に対象日がない表は使わない。"""
+    meeting_days(pairs,day)
+    out={}
+    for r in rows:
+        if len(r)!=7: continue
+        m=re.match(r'(\d{4})\s*/\s*([AB][12])\s+(.+)',clean(r[1]))
+        if not m: continue
+        out[m[1]]={'rank':number(r[0],1,100),'name':clean(m[3]),'motor_no':number(r[2],1,999),'motor_2rate':number(compact(r[3]).rstrip('%'),0,100),'boat_no':number(r[4],1,999),'boat_2rate':number(compact(r[5]).rstrip('%'),0,100),'time':number(r[6],5,9)}
+    if len(out)<18: raise ValueError('前検タイムが読めない')
+    return out
+
+def pre_inspection(page, day):
+    page.goto(source_url('raceinfo-timerank'),wait_until='domcontentloaded',timeout=30000)
+    page.locator('table').first.wait_for(state='attached',timeout=12000)
+    rows=page.locator('table').evaluate_all('''ts=>{const t=ts.find(t=>/前検/.test(t.textContent)&&/順位/.test(t.textContent));return t?[...t.querySelectorAll('tr')].map(r=>[...r.cells].map(c=>c.textContent.normalize('NFKC').replace(/\\s+/g,' ').trim())):[]}''')
+    return pre_inspection_rows(rows,page.evaluate(DAYS),day)
+
+def pre_for_entry(pre, entry, motors, pre_error=''):
+    """前検表を出走表に突き合わせる。登録番号・選手名・モーター番号が合わない値は使わない。"""
+    if not pre: raise ValueError(pre_error or '前検タイム未取得')
+    out={}
+    for k,e in entry.items():
+        v=pre.get(e['registration'])
+        if not v: raise ValueError('対象選手が前検表にいない')
+        if compact(v['name'])!=compact(e['name']): raise ValueError('前検表の選手名が出走表と違う')
+        no=(motors.get(k) or {}).get('no')
+        if no is not None and v['motor_no']!=no: raise ValueError('前検表のモーター番号が出走表と違う')
+        out[k]=v
+    return out
+
+def set_unavailable(f, phase):
+    """公式に欄がない項目を、missingのまま理由つきで記録する。値があるときは消さない。"""
+    for name,(page_name,why) in UNAVAILABLE.items():
+        if (f.get(name) or {}).get('value') is None:
+            f.pop(name,None);failure(f,[name],source_url(page_name),phase,why)
+
 def set_battle(doc, race, points, days, phase):
     """勝負駆け。レースより前に集めた得点率だけを使い、レース後は計算しない。"""
     f=doc['races'][str(race)]['fields'];val=lambda x,n:(x['fields'].get(n) or {}).get('value');url=source_url(RANKING)
@@ -546,14 +597,18 @@ def main():
         except Exception as e: print('風の傾向の計算失敗:',str(e)[:200])
         try: src=extras.load_sources(a.date)
         except Exception as e: print('追加データ取得失敗:',str(e)[:200])
+        pre=None;pre_error=''
+        if local_ready:
+            try: pre=pre_inspection(other,a.date)
+            except Exception as e: pre_error=str(e)[:200];print('前検タイムの取得失敗:',pre_error)
         retries_left=2
         for race in ([a.race] if a.race else range(1,13)):
             rec=doc['races'].setdefault(str(race),{'fields':{},'attempts':[]});old=rec['fields'];new={};entry=old.get('entry',{}).get('value')
             if local_ready:
-                try: entry=local_early(page,new,a.date,race,a.phase)
-                except Exception as e: failure(new,EARLY,url,a.phase,e)
+                try: entry=local_early(page,new,a.date,race,a.phase,pre,pre_error)
+                except Exception as e: failure(new,EARLY+VENUE_EARLY,url,a.phase,e)
                 if entry and retries_left and timed_out(new):
-                    try: left=retry_early(page,new,a.date,race,a.phase)
+                    try: left=retry_early(page,new,a.date,race,a.phase,pre,pre_error)
                     except Exception as e: left=timed_out(new);print(f'{race}R 取り直し失敗: {str(e)[:180]}')
                     print(f'{race}R 取り直し:','残り '+', '.join(left) if left else '成功')
                     # 公式がまだ載せていないときに全レースで待ち続けないよう、失敗は1回の実行で2レースまで。
@@ -564,7 +619,7 @@ def main():
                 if a.phase not in EARLY_PHASES and entry:
                     try: local_later(page,new,a.date,race,a.phase,entry)
                     except Exception as e: failure(new,LATER,url,a.phase,e)
-            elif a.phase!='night': failure(new,EARLY+LATER,url,a.phase,'local current day differs or source unavailable; no substitution')
+            elif a.phase!='night': failure(new,EARLY+LATER+VENUE_EARLY+VENUE_LATER,url,a.phase,'local current day differs or source unavailable; no substitution')
             if a.phase not in EARLY_PHASES and entry:
                 try: national_odds(other,new,a.date,race,a.phase,entry)
                 except Exception as e: failure(new,['odds'],national_url('odds3t',a.date,race),a.phase,e)
@@ -585,7 +640,7 @@ def main():
             except Exception as e: print(f'{race}R 展示の予備: {str(e)[:180]}')
             try: extras.apply(rec['fields'],race,a.phase,src,venue,history,a.date,field)
             except Exception as e: print(f'{race}R 追加項目: {str(e)[:180]}')
-            set_wind(rec['fields'],breeze,a.phase);set_scratched(rec['fields'],a.phase);set_recent(rec['fields'],history,days,a.phase);form.apply(rec['fields'],history,a.date,'21',a.phase,field,failure)
+            set_wind(rec['fields'],breeze,a.phase);set_scratched(rec['fields'],a.phase);set_recent(rec['fields'],history,days,a.phase);form.apply(rec['fields'],history,a.date,'21',a.phase,field,failure);set_unavailable(rec['fields'],a.phase)
             tips.collect(other,rec['fields'],a.date,race,a.phase,field,failure,EARLY_PHASES)
             rec['attempts'].append({'at':now(),'phase':a.phase,'statuses':{k:v['status'] for k,v in new.items()}})
             rec['missing']=[k for k in ALL if rec['fields'].get(k,{}).get('status') not in ('verified','derived','backup')]
@@ -600,7 +655,7 @@ def main():
         for race in ([a.race] if a.race else range(1,13)):
             rec=doc['races'][str(race)];set_battle(doc,race,points,days,a.phase)
             rec['missing']=[k for k in ALL if rec['fields'].get(k,{}).get('status') not in ('verified','derived','backup')];rec['missing_rate']=round(len(rec['missing'])/len(ALL),4)
-            print(f'{race}R 追加分:',{k:(rec['fields'].get(k) or {}).get('status','missing') for k in ADDED})
+            print(f'{race}R 追加分:',{k:(rec['fields'].get(k) or {}).get('status','missing') for k in ADDED+VENUE_EARLY+VENUE_LATER})
         tmp=path.with_suffix('.tmp');tmp.write_text(json.dumps(doc,ensure_ascii=False,indent=2));tmp.replace(path)
         browser.close()
     if not any(r.get('fields',{}).get('entry',{}).get('value') for r in doc['races'].values()):

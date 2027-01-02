@@ -13,6 +13,8 @@
 
 `data/YYYY-MM-DD.json` に当日の全レースを統合。`fields` は項目ごとの値、status、出典、収集時刻、モードを保持。`attempts` は収集履歴、`missing` と `missing_rate` は未検証項目を表示。公式の開催一覧で非開催を確認できた日は欠損率対象外。芦屋の潮位は対象外。コメントは前日21時の取得値を保存し、手動で `morning` を動かしたときだけ更新する。得点率早見は公式が対象レースの直前時点で止めているので、新しい値に更新する。
 
+項目は全部で48項目（`odds_before` は欠損率に数えない）。大村（45項目）に合わせて `pre_inspection_time`、`leg_evaluation`、`exhibition_rating`、`latest_comments` を追加した。芦屋だけの `recent_national`、`recent_local`、`pit_condition` も残すため、大村より3項目多い。
+
 ## 追加項目（予想用）
 
 - `venue_course_stats`: 芦屋のコース別1着・2連・3連率と決まり手。公式の競走成績から自作集計。
@@ -24,6 +26,8 @@
 - `period_stats` 期間ごとのコース別成績: 直近1か月・3か月・6か月・1年と当地1年の、1着率・2連率・3連率・平均ST・ST順位。1コースは逃げ率と負けたときの決まり手、2コースは1コースに逃げられた率も持つ。全国24場の公式競走成績から自作し、対象日より前だけを使う。進入は展示が出るまで枠なりとみなす。
 - `recent_national` 全国の過去3節、`recent_local` 芦屋の過去3節: 公式に表示がないため、全国24場の公式競走成績から自作する。今節より前、記録のある約1年分。
 - `pit_condition` 直前気配と `expert_prediction` 直前予想の買い目: 芦屋公式の「直前予想」からつながる日刊スポーツのページ。転載が禁じられているため、記者の文章は保存しない。足の評価(出足・伸び足・回り足)は芦屋公式にない。
+- `pre_inspection_time` 前検タイム: 芦屋公式の「モーター抽選結果・前検タイムランキング」を出走表に突き合わせる。表示中の開催期間に対象日がない表は使わず、登録番号・選手名・モーター番号が合わない値も使わない。
+- 大村に合わせて項目だけ追加し、芦屋公式に欄がないため `missing` のまま理由を記録するもの（2027-01-02実測）: `leg_evaluation` 足の評価とモーター評価（出走表・直前情報・日刊直前予想のどこにも欄がない）、`exhibition_rating` 展示評価（直前情報表に評価列がない。日刊の直前気配A〜Eは `pit_condition` で収集）、`latest_comments` 当日コメント（選手コメントは前日のもののみと公式に明記）。推測で埋めない。
 - 展示の予備: 芦屋公式で取れなかった展示タイム・チルト・部品交換・進入・展示STだけを Open API(非公式)で補い、`status` を `backup` にする。1周・まわり足・直線は補えない。
 - `scratched`: 欠場の艇番（空なら欠場なし）。公式に一覧がないため、展示タイムと3連単オッズの両方が空の艇だけを欠場とする。手がかりが食い違えば未確定。結果が出たら着順の「欠」で確定する。
 - `venue_wind_stats`: 風向き・風速・波高ごとのコース別1着率と決まり手。`wind_match`: 展示の風に合う傾向。`stats/ashiya_weather.csv` に各レースの公式の風と波を残す。件数が150に満たない条件は広い条件で見る。
@@ -45,6 +49,7 @@
 - https://www.boatrace-ashiya.com/sp/index.php?page=raceinfo-racecourse
 - https://www.boatrace-ashiya.com/sp/index.php?page=raceinfo-racer_comment
 - https://www.boatrace-ashiya.com/sp/index.php?page=raceinfo-tokutenrank
+- https://www.boatrace-ashiya.com/sp/index.php?page=raceinfo-timerank
 - https://www.boatrace.jp/owpc/pc/race/index
 
 ## ローカル検証

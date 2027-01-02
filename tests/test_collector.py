@@ -47,7 +47,8 @@ class Validation(unittest.TestCase):
         self.assertEqual(fields['pit_report']['collected_at'],'08:00')
         self.assertEqual(fields['pit_report']['value'],original['value'])
         self.assertNotIn('pit_report',ALL)
-        self.assertEqual(len(ALL),44)
+        self.assertEqual(len(ALL),48)
+        self.assertEqual(len(ALL),len(set(ALL)))
         fields={'comments':{'status':'missing','value':None}}
         sync_pit_report(fields)
         self.assertEqual(fields['pit_report']['status'],'missing')
@@ -146,7 +147,7 @@ class RetryTest(unittest.TestCase):
         self.m.failure(d,['ability','course_last10'],'u','live','Locator.wait_for: Timeout 12000ms exceeded.')
         return d
     def fake(self,names,entry={'1':'a'}):
-        def f(page,d,day,race,phase):
+        def f(page,d,day,race,phase,*args):
             self.m.field(d,'comments','second','u',phase)
             for n in names: self.m.field(d,n,{'1':1},'u',phase)
             return entry
@@ -260,6 +261,34 @@ class Added(unittest.TestCase):
         import recent
         rows=[['2025-12-31','21','1','逃げ','4001:1:0.10','','','','',''],['2026-02-01','24','1','逃げ','4001:2:0.10','','','','','']]
         self.assertEqual([x['venue'] for x in recent.fields(rows,{'1':self.ENTRY['1']},'2026-12-29')[0]['1']],['大村'])
+    def test_pre_inspection_rows_and_entry_match(self):
+        import collector as c
+        # 2027-01-02の芦屋公式「モーター抽選結果・前検タイムランキング」の行の形
+        rows=[['順位','登番 / 級別 選手名','モーター','ボート','前検 タイム'],['番号','2連対率','番号','2連対率']]
+        rows+=[[str(i),f'{4000+i} / A1 選手{i}',str(10+i),'40.0%',str(100+i),'30.0%','6.7'+str(i)] for i in range(1,25)]
+        pairs=[[12,29],[12,30],[12,31],[1,1],[1,2],[1,3]]
+        pre=c.pre_inspection_rows(rows,pairs,'2027-01-02')
+        self.assertEqual(pre['4001'],{'rank':1,'name':'選手1','motor_no':11,'motor_2rate':40.0,'boat_no':101,'boat_2rate':30.0,'time':6.71})
+        entry={str(i):{'registration':str(4000+i),'name':'選手'+str(i)} for i in range(1,7)}
+        motors={str(i):{'no':10+i} for i in range(1,7)}
+        self.assertEqual(c.pre_for_entry(pre,entry,motors)['6']['time'],6.76)
+        motors['6']['no']=99
+        with self.assertRaises(ValueError): c.pre_for_entry(pre,entry,motors)
+        with self.assertRaises(ValueError): c.pre_for_entry(None,entry,motors,'前検表がない')
+        # 表示中の開催期間に対象日がない表は使わない
+        with self.assertRaises(ValueError): c.pre_inspection_rows(rows,pairs,'2027-01-10')
+    def test_unavailable_items_stay_missing_with_reason(self):
+        import collector as c
+        f={}
+        c.set_unavailable(f,'archive')
+        for name in ('leg_evaluation','exhibition_rating','latest_comments'):
+            self.assertEqual(f[name]['status'],'missing');self.assertIsNone(f[name]['value']);self.assertIn('2027-01-02実測',f[name]['detail'])
+            self.assertIn(name,c.ALL)
+        f['leg_evaluation']={'status':'verified','value':{'1':1},'phase':'morning'}
+        c.set_unavailable(f,'archive');self.assertEqual(f['leg_evaluation']['status'],'verified')
+        # leg_evaluationは大村に準じて、レース前に取れた値をレース後の値で上書きしない
+        old=c.merge({'leg_evaluation':{'status':'verified','value':'朝','phase':'morning'}},{'leg_evaluation':{'status':'verified','value':'後','phase':'archive'}},'archive')
+        self.assertEqual(old['leg_evaluation']['value'],'朝')
     def test_battle_is_not_made_after_the_race(self):
         import collector as c
         doc={'date':'2027-01-01','races':{'1':{'fields':{'result':{'value':{'1':1}}}}}};c.set_battle(doc,1,{},[],'live');self.assertEqual(doc['races']['1']['fields']['qualification_battle']['status'],'missing')
